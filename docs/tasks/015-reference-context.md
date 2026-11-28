@@ -1,5 +1,7 @@
 Pain: a reply that doesn't carry full context sends the reader hunting for references, opening files, checking lines or scrolling back, before the point makes sense or a response is possible. The result is frustration and lost momentum.
 
+- Supporting files: `docs/tasks/015-audit-link-rules.md`, `docs/tasks/015-check-resolve.md`.
+
 ## Instruction, draft
 
 - Each reply carries full context, so the reader never hunts for references by opening files, checking lines or scrolling back before the point makes sense or a response is possible. Missing context costs frustration and momentum.
