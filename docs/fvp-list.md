@@ -13,7 +13,7 @@
 - [ ] Pain: closing the expanded internal details is very cumbersome. [#016](tasks/016-close-expanded-details.md)
 - [ ] Pain: approving destructive actions, even when claude asks multiple times because fatigue, claude producing verbose output which hides signal into noise. [#017](tasks/017-approval-fatigue.md)
 - [ ] Pain: Quick notes (QN): Why is progress blocked? and what is the state of backups, can it be trusted?, the `quick-notes-v2` project: the secondary aim in `CLAUDE.md`. [#018](tasks/018-qn-progress.md)
-- [ ] Pain: do we need it? quick read and update. Apply the collaboration plan, `docs/tasks/003-collaboration.md`, the ideas of 2026-11-10 on how the user and Claude work together. Then delete its file. [#003](tasks/003-collaboration.md)
+- [x] Pain: do we need it? quick read and update. Apply the collaboration plan, `docs/tasks/003-collaboration.md`, the ideas of 2026-11-10 on how the user and Claude work together. Then delete its file. [#003](tasks/003-collaboration.md)
 - [ ] Pain: unsent comments are lost whenever a new turn starts from the terminal: a dialog answer, or typed text and Enter. Seen 2026-11-24 after "No" on a permission prompt. Related: comments are page based, in the task "go back to a previous reply". [#004](tasks/004-comments-every-page.md)
 - [ ] Pain: when we want to end and send response, if we use quick response, then we have to press another button / click. unlike popup shortcut to save and send. [#019](tasks/019-quick-response-send.md)
 - [ ] Pain: we are not recording which popup pills we are using, and missing. [#020](tasks/020-popup-pill-usage.md)
@@ -62,3 +62,6 @@
 - Pain: xterm displays the file write diff, which adds too much friction, especially I have to keep resizing it. 
 - Clicking a markdown link in the peek view should open that file and location in the peek view. Navigation is critical for my workflow.
 - Map each transcript line and field the page uses to the mod event that gives it, then decide mod only, hybrid, or tail only. From [#012](tasks/012-mods-vs-tail.md).
+- Ask before irreversible actions: deleting branches or worktrees, rewriting git history, releasing, publishing, sending data outside. From [#003](tasks/003-collaboration.md), item 1.
+- Time box for long tool runs: a hook counts calls and minutes, and stops the run with a report at the limit. From [#003](tasks/003-collaboration.md), item 6.
+- Banner in the page when Claude refuses a message, so it can be resent. From [#003](tasks/003-collaboration.md), item 7.
