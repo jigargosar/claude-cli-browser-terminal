@@ -5,7 +5,7 @@
 - [x] Pain: nothing shows the project's strengths at a glance. Plain screenshots and GIFs are boring, and I close them. [#010](tasks/010-showcase.md)
 - [ ] Pain: sometimes I want to go back to a previous reply and send information from it. On older pages, click and F do nothing. They work on the latest page only. Same for my response. [#011](tasks/011-older-pages-comments.md)
 - [ ] Pain: cleanup this tasks, too much Pain. :P Pain: the reading pane reshapes the transcript, so I can't tell what is really going on. Where is the thinking? It says Running when it is waiting. [#001](tasks/001-response-info.md)
-- [ ] Parallel? Pain: the page learns about each conversation row by tailing the transcript file. Is a mod's `session.append` hook faster? [#012](tasks/012-mods-vs-tail.md)
+- [x] Parallel? Pain: the page learns about each conversation row by tailing the transcript file. Is a mod's `session.append` hook faster? [#012](tasks/012-mods-vs-tail.md)
 - [x] Pain: impossible to view/review line number content when referenced in your reply. [#002](tasks/002-file-refs.md)
 - [ ] Pain: three or four files get modified, and I can't tell which ones or what changed. [#013](tasks/013-modified-files-list.md)
 - [x] Pain: `docs/mods/raw/` holds all of the Claude Code docs, the CLI reference included, so a path to a general doc reads as a mods doc. [#014](tasks/014-mods-raw-docs.md)
@@ -62,3 +62,4 @@
 - Pain: Claude adds unasked connections to other items, and when naming a mistake it adds reasons and conclusions. [#007](tasks/007-unasked-connections.md)
 - Pain: xterm displays the file write diff, which adds too much friction, especially I have to keep resizing it. 
 - Clicking a markdown link in the peek view should open that file and location in the peek view. Navigation is critical for my workflow.
+- Map each transcript line and field the page uses to the mod event that gives it, then decide mod only, hybrid, or tail only. From [#012](tasks/012-mods-vs-tail.md).
