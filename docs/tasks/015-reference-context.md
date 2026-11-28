@@ -1,6 +1,6 @@
 Pain: Referencing to some point in prev or other response, causes friction, lack of context.
 
-- Solution: the system prompt at `server.mjs:54-57` becomes:
+- Stale, the current prompt is `server.mjs:54-61`. Solution: the system prompt at `server.mjs:54-57` becomes:
 - every file reference is written as `path:line` or `path:start-end`, and a whole file as `path:1`
 - every line number matches the file as it is now
 - every reference resolves on its own: a file reference, or the referenced content carried forward inline
@@ -20,3 +20,35 @@ Pain: Referencing to some point in prev or other response, causes friction, lack
 10. Moved or deleted files can't be linked. No clear way to reference their old paths.
 11. Line references in docs drift when lines above them change. Example: `docs/fvp-list.md:98` in `docs/tasks/006-self-sufficient-replies.md:6`.
 12. Paths in code comments, such as `server.mjs:27`. The rule covers replies. Open: whether comments use `path:line`.
+
+## From #006, 2026-11-28
+
+Pain: when a reply isn't self-sufficient, I have to assemble the picture myself before I can respond.
+
+- Found 2026-11-26, while asking why replies wrote bare "line 19" instead of `path:line`.
+- Not decided: replace the pain line of task [#015](015-reference-context.md) with this one, and drop its stale Solution lines. Or keep both.
+- Not split on purpose. A partial solution leaves the task partly done.
+- Levels found so far:
+    - The reply is self-sufficient.
+    - The information inside the reply flows well.
+    - Pieces needed together sit together. Failure: distance, across files, replies, or parts of one reply.
+    - Pieces are the right size. Failure: too coarse, the change drowns. Too fine, it can't be placed.
+- Two kinds of context:
+    - Needed: what must be seen together to answer, such as a before next to its after.
+    - Surrounding: what places the change. Needed only when the focus isn't clear.
+- Poor rendering is a third problem: a code block in the pane wraps, and its buttons cover the text.
+- Done: `server.mjs:54-61` now says "every mention of a file or a line", with a Bad and Good example.
+- Not verified that it works. Pending: restart the server, then watch replies for bare line numbers.
+- Open: the third rule of that prompt, "every reference resolves on its own: a file reference, or the referenced content carried forward inline". Its "or" lets quoted content replace the link. Drafts were rejected as confusing.
+
+## From #002, 2026-11-28
+
+- [x] Pain: "Where is the reference? Right now you are talking about a file, and I can't even figure out what you are talking about."
+    - Solution: ccw starts claude with `--append-system-prompt` and this prompt, in `server.mjs:53-58`:
+      ```
+      In your responses:
+      - every file reference is written as `path:line` or `path:start-end`
+      - every line number matches the file as it is now
+      - every reference to removed text is shown as a verbatim quote of that text
+      ```
+    - Checked by Claude on 2026-11-22: the running claude has the prompt in its start arguments. Not checked: what a reply looks like in a session that never heard of the rule.

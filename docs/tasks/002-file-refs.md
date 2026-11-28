@@ -17,15 +17,6 @@ Closed on 2026-11-22. The user checked the items below in the page that day.
     - Solution: it stays red, and it peeks and opens like any other.
 - [x] Pain: the peek's place changes with the reference, which makes it painful to read.
     - Solution: the peek covers the terminal pane, full height, always in the same place. The referenced lines sit in the middle. A range taller than the view starts at its top.
-- [x] Pain: "Where is the reference? Right now you are talking about a file, and I can't even figure out what you are talking about."
-    - Solution: ccw starts claude with `--append-system-prompt` and this prompt, in `server.mjs:53-58`:
-      ```
-      In your responses:
-      - every file reference is written as `path:line` or `path:start-end`
-      - every line number matches the file as it is now
-      - every reference to removed text is shown as a verbatim quote of that text
-      ```
-    - Checked by Claude on 2026-11-22: the running claude has the prompt in its start arguments. Not checked: what a reply looks like in a session that never heard of the rule.
 
 ## Left over
 
