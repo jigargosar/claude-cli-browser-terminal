@@ -1,5 +1,7 @@
-Pain: Referencing to some point in prev or other response, causes friction, lack of context.
+Pain: a reply that doesn't carry full context sends the reader hunting for references, opening files, checking lines or scrolling back, before the point makes sense or a response is possible. The result is frustration and lost momentum.
 
+- Earlier pain: Referencing to some point in prev or other response, causes friction, lack of context.
+- Draft instruction: Each reply carries full context, so the reader never hunts for references by opening files, checking lines or scrolling back before the point makes sense or a response is possible. Missing context costs frustration and momentum.
 - Stale, the current prompt is `server.mjs:54-61`. Solution: the system prompt at `server.mjs:54-57` becomes:
 - every file reference is written as `path:line` or `path:start-end`, and a whole file as `path:1`
 - every line number matches the file as it is now
