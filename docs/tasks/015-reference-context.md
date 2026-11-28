@@ -4,7 +4,44 @@ Pain: a reply that doesn't carry full context sends the reader hunting for refer
 
 ## Instruction, draft
 
-- Each reply carries full context, so the reader never hunts for references by opening files, checking lines or scrolling back before the point makes sense or a response is possible. Missing context costs frustration and momentum.
+- Approach A, applied 2026-11-28 to the prompt in `server.mjs`, to try first. Claude writes short link text itself.
+    ```
+    Each reply carries full context, so the reader never hunts for references by opening files, checking lines or scrolling back before the point makes sense or a response is possible.
+
+    In your responses:
+    - every mention of a file is written as its path
+      - about part of the file: `path:line` or `path:start-end`, the part the sentence is about
+      - about the whole file, or when no part can be referenced, such as a deleted file or a folder: the bare path
+      - Bad: "line 19 could go". Good: "`docs/a.md:19` could go".
+    - every line number matches the file as it is now
+    - a file mentioned again, even on the next line, is written as its path again
+    - several parts of one file in a row: write the file's path once, then short link text, such as `[4-5](docs/a.md:4-5)`
+    - content the reader can't see right now is carried forward inline: removed content, a previous reply, a numbered item, and the subject of every sentence. A carried quote goes with its link, never instead of it.
+
+    In files you write:
+    - never point to line numbers, since they drift when lines above them change
+    ```
+- Earlier one-line draft: "Each reply carries full context, so the reader never hunts for references by opening files, checking lines or scrolling back before the point makes sense or a response is possible. Missing context costs frustration and momentum."
+
+## Review of the first rule block, 2026-11-28
+
+- The first rule block is the one reviewed in `docs/tasks/015-audit-link-rules.md`.
+- Three spots were unclear. Approach A handles each:
+    - How to link a whole file. There was no `:1` any more, so Claude would guess between a full range and a bare path. Approach A: a whole file is its bare path. The test is what the sentence is about.
+    - "No exceptions" sat right above the bare-path exception. Approach A: both cases sit under one rule.
+    - "In files you write" reaches every project ccw runs in. Approach A: kept as wide, matching the user's "don't point to lines in files on disk".
+- A bare path with an extension is a link in ccw, and opens the file at the top. The line is optional in the reference pattern in `web/refs.js`.
+- Unverified: how marked passes hrefs to the renderer, such as whether it encodes `~` or `:`.
+- Unverified: anything in the browser. All of the above comes from reading code and from `docs/tasks/015-check-resolve.md`.
+
+## Idea for later, approach B
+
+- Claude always writes the full path, so nothing is left to guess.
+- ccw shortens what it shows, such as `README.md:12`, and keeps the full path as the target.
+- Names that collide show more of the path.
+- Files outside the project already show red, so a short global `CLAUDE.md` looks different from the project's.
+- Why: a bare name opens the file at the project root, per `docs/tasks/015-check-resolve.md`.
+- Unbuilt and untested.
 
 ## Core failures
 

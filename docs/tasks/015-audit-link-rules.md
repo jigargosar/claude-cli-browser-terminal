@@ -68,6 +68,8 @@ Differences in the target:
 
 ## Proposed diff for `server.mjs`
 
+- Replaced by approach A in `docs/tasks/015-reference-context.md`. Kept as history.
+
 ```diff
  const REPLY_PROMPT = `<critical-rule-you-must-always-follow>
 +Each reply carries full context, so the reader never hunts for references by opening files, checking lines or scrolling back before the point makes sense or a response is possible.
