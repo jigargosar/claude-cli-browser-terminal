@@ -8,7 +8,7 @@
 - [ ] Parallel? Pain: the page learns about each conversation row by tailing the transcript file. Is a mod's `session.append` hook faster? [#012](tasks/012-mods-vs-tail.md)
 - [x] Pain: impossible to view/review line number content when referenced in your reply. [#002](tasks/002-file-refs.md)
 - [ ] Pain: three or four files get modified, and I can't tell which ones or what changed. [#013](tasks/013-modified-files-list.md)
-- [ ] Pain: `docs/mods/raw/` holds all of the Claude Code docs, the CLI reference included, so a path to a general doc reads as a mods doc. [#014](tasks/014-mods-raw-docs.md)
+- [x] Pain: `docs/mods/raw/` holds all of the Claude Code docs, the CLI reference included, so a path to a general doc reads as a mods doc. [#014](tasks/014-mods-raw-docs.md)
 - [ ] Pain: Referencing to some point in prev or other response, causes friction, lack of context. [#015](tasks/015-reference-context.md)
 - [ ] Pain: closing the expanded internal details is very cumbersome. [#016](tasks/016-close-expanded-details.md)
 - [ ] Pain: approving destructive actions, even when claude asks multiple times because fatigue, claude producing verbose output which hides signal into noise. [#017](tasks/017-approval-fatigue.md)
@@ -23,7 +23,7 @@
 - [ ] Pain: Response formatting is poor. [#024](tasks/024-response-formatting.md)
 - [ ] Inbox Prossing (exempt from pain poiny)
 - [ ] Weeding (exempt from pain point)
-- [ ] Pain: urgent. The file peek hides the popup, so I can't see what is being typed. [#025](tasks/025-peek-hides-popup.md)
+- [x] Pain: urgent. The file peek hides the popup, so I can't see what is being typed. [#025](tasks/025-peek-hides-popup.md)
 - [ ] Pain: F is both jump (find mode) and "Fix it". With the grid open, an F meant to jump presses "Fix it". [#026](tasks/026-f-key-conflict.md)
 - [x] Pain: details are everywhere, and the IDE can't fold, search or edit the tracking file without friction. [#005](tasks/005-task-list-view.md)
 
