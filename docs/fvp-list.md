@@ -65,3 +65,5 @@
 - Ask before irreversible actions: deleting branches or worktrees, rewriting git history, releasing, publishing, sending data outside. From [#003](tasks/003-collaboration.md), item 1.
 - Time box for long tool runs: a hook counts calls and minutes, and stops the run with a report at the limit. From [#003](tasks/003-collaboration.md), item 6.
 - Banner in the page when Claude refuses a message, so it can be resent. From [#003](tasks/003-collaboration.md), item 7.
+- Time limits on background commands, when do they help?
+    - Example: `timeout 3600 pnpm fvp` stops the dotting server mid-pass, and the skips are lost.
