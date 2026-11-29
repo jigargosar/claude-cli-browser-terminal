@@ -18,6 +18,7 @@
 - [ ] Pain: A quick response needs an extra click to send. The popup's shortcut saves and sends at once. [#019](tasks/019-quick-response-send.md)
 - [ ] Pain: I don't know which popup pills I use and which ones I miss. Nothing records it. [#020](tasks/020-popup-pill-usage.md)
 - [ ] Pain: Editing the line I see in the peek is cumbersome. [#021](tasks/021-edit-in-peek.md)
+- [ ] Pain: No vim bindings in peek or pane, very inconvinent. (can code mirror help) [#022](tasks/022-vim-bindings.md)
 - [ ] Pain: I suspect we write custom code that CodeMirror already solves. [#023](tasks/023-codemirror-reuse.md)
 - [ ] Pain: Response formatting is poor. [#024](tasks/024-response-formatting.md)
 - [ ] Inbox Prossing (exempt from pain poiny)
