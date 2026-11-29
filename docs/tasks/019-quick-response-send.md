@@ -1,1 +1,1 @@
-Pain: when we want to end and send response, if we use quick response, then we have to press another button / click. unlike popup shortcut to save and send.
+Pain: A quick response needs an extra click to send. The popup's shortcut saves and sends at once.

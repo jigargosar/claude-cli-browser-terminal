@@ -1,1 +1,1 @@
-Pain: question, are we writing too much custom stuff that codemirror already solves
+Pain: I suspect we write custom code that CodeMirror already solves.

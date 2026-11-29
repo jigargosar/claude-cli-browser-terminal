@@ -1,6 +1,8 @@
 # Comments on every page
 
-Pain: unsent comments are lost whenever a new turn starts from the terminal: a dialog answer, or typed text and Enter. Seen 2026-11-24 after "No" on a permission prompt. Related: comments are page based, in the task "go back to a previous reply".
+Pain: Sending comments to the terminal isn't always safe. When a dialog is open there, the comments land in it.
+
+- Earlier pain, kept word for word: unsent comments are lost whenever a new turn starts from the terminal: a dialog answer, or typed text and Enter. Seen 2026-11-24 after "No" on a permission prompt. Related: comments are page based, in the task "go back to a previous reply".
 
 Task in `docs/fvp-list.md`: "Pain: unsent comments are lost whenever a new turn starts from the terminal".
 

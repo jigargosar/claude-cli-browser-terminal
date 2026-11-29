@@ -1,1 +1,1 @@
-Pain: closing the expanded internal details is very cumbersome.
+Pain: Closing expanded internal details is cumbersome.

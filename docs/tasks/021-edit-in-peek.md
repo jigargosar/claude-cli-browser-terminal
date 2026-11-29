@@ -1,1 +1,1 @@
-Pain: edit at line seen in peek is cumbersome.
+Pain: Editing the line I see in the peek is cumbersome.

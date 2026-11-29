@@ -1,1 +1,1 @@
-Pain: comment window too small to read or right
+Pain: The comment window is too small. I can't read or write a long comment in it.
