@@ -1,6 +1,6 @@
-# Plan: choose which entry types show in comment pane
-
 Pain: The reading pane doesn't show what happens between replies, such as confirmations, responses and retries. I can't tell what is really going on.
+
+# Plan: choose which entry types show in comment pane
 
 - Earlier pain, kept word for word: cleanup this tasks, too much Pain. :P Pain: the reading pane reshapes the transcript, so I can't tell what is really going on. Where is the thinking? It says Running when it is waiting.
 

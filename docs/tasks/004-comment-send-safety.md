@@ -1,6 +1,6 @@
-# Comments on every page
-
 Pain: Sending comments to the terminal isn't always safe. When a dialog is open there, the comments land in it.
+
+# Comments on every page
 
 - Earlier pain, kept word for word: unsent comments are lost whenever a new turn starts from the terminal: a dialog answer, or typed text and Enter. Seen 2026-11-24 after "No" on a permission prompt. Related: comments are page based, in the task "go back to a previous reply".
 
