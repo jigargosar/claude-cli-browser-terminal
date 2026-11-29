@@ -1,6 +1,6 @@
 # Task List
 
-- [ ] Pain: comment window too small to read or right [#008](tasks/008-comment-window-size.md)
+- [.] Pain: comment window too small to read or right [#008](tasks/008-comment-window-size.md)
 - [ ] Pain: pane top navigate elements not visible mixes with stuff, the sticky header not sure if its needed, and it doesnt even do proper show hide. Too much clutter. [#009](tasks/009-pane-top-clutter.md)
 - [x] Pain: nothing shows the project's strengths at a glance. Plain screenshots and GIFs are boring, and I close them. [#010](tasks/010-showcase.md)
 - [ ] Pain: sometimes I want to go back to a previous reply and send information from it. On older pages, click and F do nothing. They work on the latest page only. Same for my response. [#011](tasks/011-older-pages-comments.md)
