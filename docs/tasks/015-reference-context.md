@@ -1,4 +1,4 @@
-Pain: a reply that doesn't carry full context sends the reader hunting for references, opening files, checking lines or scrolling back, before the point makes sense or a response is possible. The result is frustration and lost momentum.
+Pain: A reply without full context sends me hunting through files, lines and earlier replies before I can respond. I lose momentum.
 
 - Supporting files: `docs/tasks/015-audit-link-rules.md`, `docs/tasks/015-check-resolve.md`.
 

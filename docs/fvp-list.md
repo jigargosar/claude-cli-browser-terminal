@@ -9,7 +9,7 @@
 - [x] Pain: impossible to view/review line number content when referenced in your reply. [#002](tasks/002-file-refs.md)
 - [ ] Pain: three or four files get modified, and I can't tell which ones or what changed. [#013](tasks/013-modified-files-list.md)
 - [x] Pain: `docs/mods/raw/` holds all of the Claude Code docs, the CLI reference included, so a path to a general doc reads as a mods doc. [#014](tasks/014-mods-raw-docs.md)
-- [ ] Pain: a reply that doesn't carry full context sends the reader hunting for references, opening files, checking lines or scrolling back, before the point makes sense or a response is possible. The result is frustration and lost momentum. [#015](tasks/015-reference-context.md)
+- [ ] Pain: A reply without full context sends me hunting through files, lines and earlier replies before I can respond. I lose momentum. [#015](tasks/015-reference-context.md)
 - [ ] Pain: closing the expanded internal details is very cumbersome. [#016](tasks/016-close-expanded-details.md)
 - [ ] Pain: approving destructive actions, even when claude asks multiple times because fatigue, claude producing verbose output which hides signal into noise. [#017](tasks/017-approval-fatigue.md)
 - [ ] Pain: Quick notes (QN): Why is progress blocked? and what is the state of backups, can it be trusted?, the `quick-notes-v2` project: the secondary aim in `CLAUDE.md`. [#018](tasks/018-qn-progress.md)
@@ -54,6 +54,16 @@
 - move workflow to seperate file. 
 - The intermideate claude processing might take some time to complete. Meanwhile I want to see, thinking blocks clearly. UX Friendly
 - we need to come up with a glossary, `docs/glossary.md`. Example: "other pane" is not a name. There is only one pane/page, markdown by default.
+    - Contenders, as the code names them. The code has two panes.
+        - Terminal pane: the left side, with xterm.
+        - Reply pane: the right side, labelled "Last reply".
+        - Divider: the bar between the two panes.
+        - Peek: the read-only file view over the terminal pane.
+        - Turn navigation: the ‹ › buttons at the top of the reply pane.
+        - Turn status: the sticky header at the top of the reply.
+        - Group: the tools and thoughts between two texts, folded into one line.
+        - Phrase grid: the icon buttons at a selection.
+        - Comment box: the text box for a comment. Not "comment popup", since "popup" already means both the phrase grid and the comment box.
 - Static app info, written into the code at release: version, changelog with Unreleased, known issues, and help such as the keyboard shortcuts.
     - Pain: in another project I can't tell whether its ccw copy is stale, or what it is missing.
 - In replies, Claude wrote "You approve it, then Claude implements." The workflow says "the user approves". No "you" for me.
