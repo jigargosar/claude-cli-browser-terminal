@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dotting</title>
+<link rel="stylesheet" href="../../node_modules/@fontsource/atkinson-hyperlegible-next/400.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource/atkinson-hyperlegible-next/600.css">
+<style>
+  :root {
+    --fog: #e8ecef;
+    --paper: #f6f8f9;
+    --ink: #22303b;
+    --quiet: #4f5d68;
+    --line: #c6d0d7;
+    --lake: #2e6e8e;
+    --lake-deep: #245a75;
+    --font: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  * { box-sizing: border-box; }
+  html { scrollbar-color: var(--line) transparent; }
+  ::selection { background: rgba(46, 110, 142, 0.22); color: var(--ink); }
+  body { margin: 0; background: var(--fog); color: var(--ink); font: 17px/1.6 var(--font); }
+
+  /* The reading column and the rail sit side by side, centred together. */
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 40rem) 15rem;
+    gap: 4rem;
+    justify-content: center;
+    padding: 3.5rem 2rem 4rem;
+  }
+
+  /* The chain: a thin line in the gutter links the last dot to the task asked about. */
+  .chain { position: relative; padding-left: 3rem; }
+  .chain::before {
+    content: ""; position: absolute; left: 0.8rem; top: 1.1rem; bottom: calc(100% - var(--chain-end, 100%));
+    width: 2px; background: var(--line);
+  }
+  .task { position: relative; padding: 0 0 2.75rem; transition: opacity 200ms var(--ease); }
+  .task + .task { padding-top: 2.75rem; border-top: 1px solid var(--line); }
+  .task.fading { opacity: 0; }
+  .dot {
+    position: absolute; left: -3rem; top: 0.3rem;
+    width: 1.6rem; height: 1.6rem; border-radius: 50%;
+    border: 2px solid var(--lake); background: var(--fog);
+    transition: background 260ms var(--ease), transform 260ms var(--ease);
+  }
+  .task + .task .dot { top: calc(2.75rem + 0.3rem); }
+  .task.held .dot, .task.picked .dot { background: var(--lake); }
+  .task.picked .dot { transform: scale(1.15); }
+  .role { font-size: 15px; color: var(--quiet); margin: 0 0 0.35rem; }
+  .pain { font-size: 20px; line-height: 1.5; margin: 0 0 1rem; max-width: 60ch; text-wrap: pretty; }
+  .details { color: var(--quiet); max-width: 65ch; font-size: 18px; }
+  .details h3 { font-size: 18px; font-weight: 600; color: var(--ink); margin: 1.1rem 0 0.15rem; }
+  .details ul, .details ol { padding-left: 1.25rem; margin: 0.25rem 0; }
+  .details code { font-size: 15px; background: rgba(34, 48, 59, 0.06); padding: 1px 4px; border-radius: 3px; }
+  .details .none { font-style: italic; margin: 0; }
+
+  /* The rail: the question, the answers, undo and progress. It stays in view while the column scrolls. */
+  .rail { position: sticky; top: 3.5rem; align-self: start; }
+  .rail h2 { font-size: 15px; font-weight: 400; color: var(--quiet); line-height: 1.4; margin: 0 0 0.75rem; text-wrap: balance; }
+  .answers { display: grid; gap: 0.4rem; }
+  .answers button, .undo {
+    display: flex; justify-content: space-between; align-items: center;
+    font: 600 15px var(--font); border-radius: 6px; padding: 0.35rem 0.7rem; cursor: pointer;
+    border: 2px solid var(--lake); transition: background 160ms var(--ease), color 160ms var(--ease);
+  }
+  .yes { background: var(--lake); color: var(--paper); }
+  .yes:hover { background: var(--lake-deep); border-color: var(--lake-deep); }
+  .no { background: transparent; color: var(--lake); }
+  .no:hover { background: rgba(46, 110, 142, 0.08); }
+  .undo { margin-top: 1rem; width: 100%; border-color: var(--line); background: transparent; color: var(--quiet); font-weight: 400; }
+  .undo:hover:not(:disabled) { border-color: var(--quiet); }
+  .undo:disabled { opacity: 0.45; cursor: default; }
+  button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  kbd { font: 600 12px var(--font); border: 1px solid currentColor; border-radius: 4px; padding: 0 6px; opacity: 0.85; }
+
+  .progress { margin-top: 2rem; color: var(--quiet); font-size: 15px; }
+  .track { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0.5rem; }
+  .track span { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+  .track span.done { background: #9fb0bc; }
+  .track span.dotted { background: var(--lake); }
+  .track span.now { outline: 2px solid var(--lake); outline-offset: 2px; }
+
+  .end { display: none; padding-left: 3rem; position: relative; }
+  .end .dot { top: 0.2rem; background: var(--lake); }
+  .end .pain { margin-top: 0.35rem; }
+  body.finished .end { display: block; }
+  body.finished .chain, body.finished .answers, body.finished .rail h2 { display: none; }
+
+  @media (max-width: 820px) {
+    .page { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 2rem 1.25rem 12rem; }
+    .rail { position: fixed; left: 0; right: 0; bottom: 0; top: auto; background: var(--paper); padding: 1rem 1.25rem; box-shadow: 0 -6px 18px rgba(34, 48, 59, 0.08); }
+    .rail h2 { font-size: 17px; margin-bottom: 0.6rem; }
+    .answers { grid-template-columns: 1fr 1fr; }
+    .undo, .progress { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .task, .dot, button { transition: none; } }
+</style>
+</head>
+<body>
+  <div class="page">
+    <main>
+      <div class="chain" id="chain">
+        <article class="task held" id="held"></article>
+        <article class="task" id="next"></article>
+      </div>
+      <section class="end" id="end">
+        <span class="dot"></span>
+        <p class="role">Work on this next</p>
+        <p class="pain" id="end-pain"></p>
+        <p class="role">Every dot is saved in docs/fvp-list.md.</p>
+      </section>
+    </main>
+
+    <aside class="rail">
+      <h2>Do you want the new task more than the last dot?</h2>
+      <div class="answers">
+        <button class="yes" id="yes">Dot it <kbd>K</kbd></button>
+        <button class="no" id="no">Skip <kbd>J</kbd></button>
+      </div>
+      <button class="undo" id="undo" disabled>Undo last answer <kbd>Z</kbd></button>
+      <div class="progress">
+        <span id="count"></span>
+        <div class="track" id="track" aria-hidden="true"></div>
+      </div>
+    </aside>
+  </div>
+
+<script>
+  // Mockup data: real tasks from docs/fvp-list.md and their details files, shortened.
+  const tasks = [
+    { id: "008", pain: "comment window too small to read or right", details: "" },
+    { id: "009", pain: "pane top navigate elements not visible mixes with stuff, the sticky header not sure if its needed, and it doesnt even do proper show hide. Too much clutter.",
+      details: "<ul><li>Keep only imp stuff or toggle in advance settings</li></ul>" },
+    { id: "011", pain: "sometimes I want to go back to a previous reply and send information from it. On older pages, click and F do nothing. They work on the latest page only. Same for my response.",
+      details: "<ul><li>Solution: not decided. Direction: commenting works on older pages the same as on the latest page.</li><li>Since comments are page based, they clear as page changes.</li></ul>" },
+    { id: "001", pain: "cleanup this tasks, too much Pain. :P Pain: the reading pane reshapes the transcript, so I can't tell what is really going on. Where is the thinking? It says Running when it is waiting.",
+      details: "<h3>Decided</h3><ul><li>Prompts and Claude's text are always visible</li><li>Defaults are hardcoded in <code>web/entry-types.js</code></li><li>An \"All\" group sits at the bottom of each Events group. It starts closed.</li></ul><h3>Open</h3><ol><li>Where ticks are saved: one file for all projects, or the per-project page settings.</li><li>A fold whose content repeats its title.</li><li>How Request and Response blocks show.</li></ol>" },
+    { id: "013", pain: "three or four files get modified, and I can't tell which ones or what changed.",
+      details: "<ul><li>Solution: each reply ends with a list of the files modified, outside the project first, in red, then inside the project.</li><li>Not decided: how to find the modified files and their diff.</li><li>Idea: the server finds the writes in the transcript.</li></ul>" },
+  ];
+
+  // The last dot, the task asked about, and the answers so far for undo. In the real page each answer is saved at once.
+  let held = 0, next = 1;
+  const dotted = new Set([0]);
+  const history = [];
+  const $ = (id) => document.getElementById(id);
+
+  const taskHtml = (t, role) => `
+    <span class="dot"></span>
+    <p class="role">${role}, #${t.id}</p>
+    <p class="pain">${t.pain}</p>
+    <div class="details">${t.details || '<p class="none">No details yet.</p>'}</div>`;
+
+  const draw = () => {
+    $("track").innerHTML = tasks
+      .map((_, i) => `<span class="${[dotted.has(i) ? "dotted" : i < next ? "done" : "", i === next ? "now" : ""].join(" ")}"></span>`)
+      .join("");
+    $("undo").disabled = history.length === 0;
+    if (next >= tasks.length) {
+      document.body.classList.add("finished");
+      $("count").textContent = `All ${tasks.length} tasks seen`;
+      $("end-pain").textContent = `#${tasks[held].id}: ${tasks[held].pain}`;
+      return;
+    }
+    document.body.classList.remove("finished");
+    $("count").textContent = `Task ${next + 1} of ${tasks.length}`;
+    $("held").innerHTML = taskHtml(tasks[held], "Last dot");
+    $("next").innerHTML = taskHtml(tasks[next], "New task");
+    // The chain line ends at the new task's dot.
+    const chain = $("chain"), nextDot = $("next").querySelector(".dot");
+    chain.style.setProperty("--chain-end", `${nextDot.offsetTop + $("next").offsetTop + 12}px`);
+  };
+
+  const answer = (yes) => {
+    if (next >= tasks.length) return;
+    const nextTask = $("next");
+    history.push({ held, next, dotted: new Set(dotted) });
+    if (yes) nextTask.classList.add("picked");
+    setTimeout(() => {
+      $("held").classList.add("fading"); nextTask.classList.add("fading");
+      setTimeout(() => {
+        if (yes) { held = next; dotted.add(next); }
+        next += 1;
+        nextTask.classList.remove("picked");
+        draw();
+        window.scrollTo({ top: 0 });
+        $("held").classList.remove("fading"); nextTask.classList.remove("fading");
+      }, 200);
+    }, yes ? 260 : 0);
+  };
+
+  const undo = () => {
+    const last = history.pop();
+    if (!last) return;
+    ({ held, next } = last);
+    dotted.clear(); last.dotted.forEach((i) => dotted.add(i));
+    draw();
+  };
+
+  $("yes").addEventListener("click", () => answer(true));
+  $("no").addEventListener("click", () => answer(false));
+  $("undo").addEventListener("click", undo);
+  document.addEventListener("keydown", (e) => {
+    const k = e.key.toLowerCase();
+    if (k === "k" || k === "y") answer(true);
+    if (k === "j" || k === "n") answer(false);
+    if (k === "z") undo();
+  });
+  window.addEventListener("resize", draw);
+
+  draw();
+</script>
+</body>
+</html>
