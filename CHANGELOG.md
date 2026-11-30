@@ -4,6 +4,8 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.1.20] - 2026-11-30
 ### Added
 - F now labels links as well as sentences. Type a link's label to view the file. Hold Shift on the label's last letter to open the file in your editor instead.
 - Hold Shift on a sentence label's last letter to start a comment on that sentence right away, skipping the quick responses.
@@ -92,8 +94,22 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Changed
 - The terminal font is Atkinson Hyperlegible Mono at weight 300, with bold at 500. The font ships inside the package.
 - Links in a reply show as plain text, so a click can no longer leave the page and lose the comments.
+  
+  [Unreleased]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.19...HEAD
+  [0.1.19]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.18...v0.1.19
+  [0.1.18]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.17...v0.1.18
+  [0.1.17]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.16...v0.1.17
+  [0.1.16]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.15...v0.1.16
+  [0.1.15]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.14...v0.1.15
+  [0.1.14]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.13...v0.1.14
+  [0.1.13]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.12...v0.1.13
+  [0.1.12]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.11...v0.1.12
+  [0.1.11]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.10...v0.1.11
+  [0.1.10]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.9...v0.1.10
+  [0.1.9]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.8...v0.1.9
 
-[Unreleased]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.19...HEAD
+[Unreleased]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.20...HEAD
+[0.1.20]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.19...v0.1.20
 [0.1.19]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.18...v0.1.19
 [0.1.18]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.17...v0.1.18
 [0.1.17]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.16...v0.1.17
