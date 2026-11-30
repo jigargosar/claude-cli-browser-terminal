@@ -27,6 +27,7 @@
 - [x] ~~Wont Fix: It is not really a problem, and not worth implementing. Pain: F is both jump (find mode) and "Fix it". With the grid open, an F meant to jump presses "Fix it".~~ [#026](tasks/026-f-key-conflict.md)
 - [x] ~~Pain: details are everywhere, and the IDE can't fold, search or edit the tracking file without friction.~~ [#005](tasks/005-task-list-view.md)
 - [x] ~~Pain: Navigating links in the peek and the reading pane either doesn't work or requires the mouse.~~ [#027](tasks/027-link-navigation.md)
+- [ ] Pain: Pane traversal is frustrating. It uses a poor shortcut. [#028](tasks/028-pane-traversal.md)
 
 
 
@@ -81,7 +82,6 @@
 - we need strong indicator of what this window. so any window cleary visible what project is it, and we also choose some color so I dont mistankly type in it. perhaps also write the name of the session.
 - when a response comes, I have to scroll to its start. some button/keyboard shortcut that navigates to start of response.
 - we need to record shortcuts. Example: Shift on a label's last letter opens the editor, and nothing on screen says so.
-- shift+f doesnt cancel current displayed hints.
 - Key presses have side effects in particular cases. Too many combinations to test by hand. From #027.
 - Peek navigation: scrolling the peek, following its links, going back, and giving it the keys. From #027.
 - Browser tests through puppeteer and Chrome's CDP, to cover the key combinations. From #027.
