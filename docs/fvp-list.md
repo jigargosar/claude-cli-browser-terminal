@@ -86,3 +86,4 @@
 - Peek navigation: scrolling the peek, following its links, going back, and giving it the keys. From #027.
 - Browser tests through puppeteer and Chrome's CDP, to cover the key combinations. From #027.
 - [.] Pain: Replies don't follow the context and link rules, or the output rules on long paragraphs. Losing the signal is extremely painful. [#029](tasks/029-reply-rules-ignored.md)
+- salvage what might be useful from the scripts project: the one that finds my common replies, so I don't have to type them all the time.
