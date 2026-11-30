@@ -66,7 +66,13 @@
 - We discuss each remaining item and decide where it goes.
 - What changed gets a line under Unreleased in `CHANGELOG.md`, following the changelog rules in Releasing.
 - A partly done task can close for the part that is done. Each open part goes to the Inbox and gets processed like any new item.
-- Once approved, tick the task and commit. The ticked task stays in the Task List, so weeding has its context.
+- Once approved, tick the task, strike it through and commit. The ticked task stays in the Task List, so weeding has its context.
+- A task that won't be fixed closes the same way, after the checks in Details.
+    - "Wont Fix:" and a one-sentence reason go before its Pain.
+- Its details file gets the identical line.
+
+> - [x] ~~Pain: <desc>~~ [#<id>](tasks/<id>-<name>.md)
+> - [x] ~~Wont Fix: <reason> Pain: <desc>~~ [#<id>](tasks/<id>-<name>.md)
 
 ## Weeding
 

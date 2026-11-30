@@ -1,4 +1,4 @@
-Pain: nothing shows the project's strengths at a glance. Plain screenshots and GIFs are boring, and I close them.
+~~Pain: nothing shows the project's strengths at a glance. Plain screenshots and GIFs are boring, and I close them.~~
 
 - Solution: a one-minute animated walkthrough, mocked, not a screen recording. Eight scenes from the README draft: the pain, the page, click to reply, one key, keyboard only, send all, the tagline.
 - Source and render steps: `docs/mockups/showcase-video/`. Output: `docs/media/ccw-showcase.gif` and `.mp4`, shown at the top of `README.md`.
