@@ -26,6 +26,7 @@
 - [x] ~~Pain: urgent. The file peek hides the popup, so I can't see what is being typed.~~ [#025](tasks/025-peek-hides-popup.md)
 - [x] ~~Wont Fix: It is not really a problem, and not worth implementing. Pain: F is both jump (find mode) and "Fix it". With the grid open, an F meant to jump presses "Fix it".~~ [#026](tasks/026-f-key-conflict.md)
 - [x] ~~Pain: details are everywhere, and the IDE can't fold, search or edit the tracking file without friction.~~ [#005](tasks/005-task-list-view.md)
+- [.] Pain: Navigating links in the peek and the reading pane either doesn't work or requires the mouse. [#027](tasks/027-link-navigation.md)
 
 
 
