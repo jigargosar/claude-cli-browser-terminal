@@ -4,8 +4,18 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- F now labels links as well as sentences. Type a link's label to view the file. Hold Shift on the label's last letter to open the file in your editor instead.
+- Hold Shift on a sentence label's last letter to start a comment on that sentence right away, skipping the quick responses.
+- Press Shift+F to choose what F labels: sentences and links, sentences only, or links only. The top bar shows the current choice.
+- Hold Shift with a quick response's key to add it and send all comments at once.
+
+### Changed
+- Tab and clicks no longer put the focus on the reply's folds, code buttons or links, so Space keeps scrolling the reply.
+
 ### Fixed
 - The comment box shows above the file view. Before, the file view hid what was being typed.
+- Labels no longer cover each other.
 
 ## [0.1.19] - 2026-11-24
 ### Changed

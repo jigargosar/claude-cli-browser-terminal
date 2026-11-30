@@ -15,7 +15,7 @@
 - [.] Pain: ccw work keeps me from moving on to QN. Only critical ccw issues should be fixed first. [#018](tasks/018-wrap-up-ccw.md)
 - [x] ~~Pain: do we need it? quick read and update. Apply the collaboration plan, `docs/tasks/003-collaboration.md`, the ideas of 2026-11-10 on how the user and Claude work together. Then delete its file.~~ [#003](tasks/003-collaboration.md)
 - [ ] Pain: Sending comments to the terminal isn't always safe. When a dialog is open there, the comments land in it. [#004](tasks/004-comment-send-safety.md)
-- [.] Pain: A quick response needs an extra click to send. The popup's shortcut saves and sends at once. [#019](tasks/019-quick-response-send.md)
+- [x] ~~Pain: A quick response needs an extra click to send. The popup's shortcut saves and sends at once.~~ [#019](tasks/019-quick-response-send.md)
 - [.] Pain: I don't know which popup pills I use and which ones I miss. Nothing records it. [#020](tasks/020-popup-pill-usage.md)
 - [.] Pain: Editing the line I see in the peek is cumbersome. [#021](tasks/021-edit-in-peek.md)
 - [ ] Pain: No vim bindings in peek or pane, very inconvinent. (can code mirror help) [#022](tasks/022-vim-bindings.md)
@@ -26,7 +26,7 @@
 - [x] ~~Pain: urgent. The file peek hides the popup, so I can't see what is being typed.~~ [#025](tasks/025-peek-hides-popup.md)
 - [x] ~~Wont Fix: It is not really a problem, and not worth implementing. Pain: F is both jump (find mode) and "Fix it". With the grid open, an F meant to jump presses "Fix it".~~ [#026](tasks/026-f-key-conflict.md)
 - [x] ~~Pain: details are everywhere, and the IDE can't fold, search or edit the tracking file without friction.~~ [#005](tasks/005-task-list-view.md)
-- [.] Pain: Navigating links in the peek and the reading pane either doesn't work or requires the mouse. [#027](tasks/027-link-navigation.md)
+- [x] ~~Pain: Navigating links in the peek and the reading pane either doesn't work or requires the mouse.~~ [#027](tasks/027-link-navigation.md)
 
 
 
@@ -81,3 +81,7 @@
 - we need strong indicator of what this window. so any window cleary visible what project is it, and we also choose some color so I dont mistankly type in it. perhaps also write the name of the session.
 - when a response comes, I have to scroll to its start. some button/keyboard shortcut that navigates to start of response.
 - we need to record shortcuts. Example: Shift on a label's last letter opens the editor, and nothing on screen says so.
+- shift+f doesnt cancel current displayed hints.
+- Key presses have side effects in particular cases. Too many combinations to test by hand. From #027.
+- Peek navigation: scrolling the peek, following its links, going back, and giving it the keys. From #027.
+- Browser tests through puppeteer and Chrome's CDP, to cover the key combinations. From #027.

@@ -1,4 +1,4 @@
-Pain: Navigating links in the peek and the reading pane either doesn't work or requires the mouse.
+~~Pain: Navigating links in the peek and the reading pane either doesn't work or requires the mouse.~~
 
 ## Scope
 
@@ -16,7 +16,7 @@ Pain: Navigating links in the peek and the reading pane either doesn't work or r
 ### Reading: nothing open
 
 - F shows labels, in the current label mode.
-- L rotates the label mode: sentences + links, sentences, links, then around again.
+- Shift+F rotates the label mode: sentences + links, sentences, links, then around again.
     - The mode is saved, so it survives a reload.
     - The turn bar shows it, such as "F: sentences + links".
 - Esc closes the peek.
@@ -69,7 +69,7 @@ Pain: Navigating links in the peek and the reading pane either doesn't work or r
 
 ### Fewer labels
 
-- The labels crowd the reply. Press L until the turn bar shows "F: links" or "F: sentences".
+- The labels crowd the reply. Press Shift+F until the turn bar shows "F: links" or "F: sentences".
 - F now labels only those.
 
 ## Won't Fix

@@ -160,7 +160,7 @@ body[data-focus="none"] #focus-mark {
 .hint b { font-weight: 600; color: var(--link); }
 .hint.link { transform: translate(3px, -55%); background: var(--link); color: var(--paper); }
 .hint.link b { color: var(--thumb); }
-/* What F labels (views/comments.js), in the turn bar. L changes it. */
+/* What F labels (views/comments.js), in the turn bar. Shift+F changes it. */
 #label-mode { margin-right: 8px; }
 #comment-box {
   width: 320px; padding: 8px; box-sizing: border-box;
