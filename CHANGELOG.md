@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Changed
 - Tab and clicks no longer put the focus on the reply's folds, code buttons or links, so Space keeps scrolling the reply.
+- ccw's reply instructions to Claude are stricter and marked as a critical rule. A whole file is written as its bare path, not `path:1`. A file mentioned again is written as its path again. Content the reader can't see is carried inline, with its link. Files Claude writes never point to line numbers.
 
 ### Fixed
 - The comment box shows above the file view. Before, the file view hid what was being typed.
