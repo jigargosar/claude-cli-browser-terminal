@@ -138,6 +138,9 @@ body[data-focus="none"] #focus-mark {
 .ref-peek .cm-editor { flex: 1; min-width: 0; font-size: 13px; }
 .ref-peek .cm-scroller { font-family: var(--mono); scrollbar-width: thin; scrollbar-color: #3a3f4b transparent; }
 .ref-peek .cm-ref-line { background: rgb(255 216 107 / 0.16); }
+/* A reference in the peeked file that the server found: it keeps its syntax color, the underline marks it. */
+.ref-peek .file-ref.ok { cursor: pointer; text-decoration: underline dotted 1px; text-underline-offset: 3px; }
+.ref-peek .file-ref.ok:hover { text-decoration-style: solid; }
 /* Ink on paper, flipped, so the popup stands out from the sepia reply. */
 /* The phrase grid: 2 rows of icons, 6 then 5, each its own raised ink button with its key tiny at the bottom right. */
 #comment-pick:not([hidden]) { display: grid; grid-template-columns: repeat(6, 34px); gap: 4px; }
@@ -149,9 +152,10 @@ body[data-focus="none"] #focus-mark {
 #comment-pick button:hover, #comment-pick button:focus-visible { background: var(--quote); outline: none; }
 #comment-pick svg { width: 18px; height: 18px; }
 #comment-pick .key { position: absolute; right: 3px; bottom: 2px; font: 600 9px/1 var(--sans); opacity: 0.75; }
-/* Find mode (views/hints.js): a mid-tone label at the start of each sentence in view. Typed letters turn link blue. */
+/* Label modes (views/hints.js): a mid-tone label at the start of each sentence or link in view. Typed letters turn
+   link blue. Above the file peek (8), since links in the peek get labels too. */
 .hint {
-  position: fixed; z-index: 8; transform: translate(-3px, -55%); pointer-events: none;
+  position: fixed; z-index: 9; transform: translate(-3px, -55%); pointer-events: none;
   padding: 0 4px; border-radius: 3px; background: var(--thumb); color: var(--ink); font: 600 10.5px/15px var(--sans);
 }
 .hint[hidden] { display: none; }

@@ -79,7 +79,7 @@ terminal.focus();
 
 // Focus: Alt+` is the only way between the panes (capture phase, so xterm never sees the key). Into the reply pane,
 // it lands on the pane's first stop, e.g. a Send or Copy button; with no stop, on the reply text, so the keys still
-// scroll it.
+// scroll it. A file reference is a stop too (web/refs.js), but it is skipped here, so the reply never scrolls to it.
 const terminalPane = document.getElementById("terminal-pane");
 const replyPane = document.getElementById("reply-pane");
 const reply = document.getElementById("reply");
@@ -90,7 +90,7 @@ document.addEventListener(
     e.preventDefault();
     e.stopPropagation();
     if (!terminalPane.contains(document.activeElement)) terminal.focus();
-    else (tabbable(replyPane)[0] ?? reply).focus();
+    else (tabbable(replyPane).find((stop) => !stop.matches(".file-ref")) ?? reply).focus();
   },
   true,
 );

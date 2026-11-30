@@ -1,24 +1,23 @@
-// Find mode: F labels every sentence in view, and typing a label picks that sentence. F or Esc ends it. Approved
-// mockup: docs/mockups/label-hints.html. Scrolling, or opening or closing a fold, also ends it: the sentences move.
-// views/comments.js decides when a key belongs here.
-import { sentencesIn } from "../sentence.js";
-
-const pane = document.getElementById("reply-pane");
+// Label modes: a key labels every target in view, and typing a label picks that target. The same key, or Esc, ends it.
+// F labels sentences, L labels links. Approved mockup: docs/mockups/label-hints.html. Scrolling, or opening or closing a
+// fold, also ends it: the targets move. views/comments.js decides when a key belongs here.
 const reply = document.getElementById("reply");
 
-// Home row first, without f, which starts and ends the mode.
-const LETTERS = "asdjklghqwertyuiopzxcvbnm";
+// Home row first. The mode's own key is left out, since it ends the mode.
+const LETTERS = "asdjklfghqwertyuiopzxcvbnm";
 // One letter each when they suffice; otherwise two letters each, so no label is the start of another.
-const labelsFor = (n) => {
-  if (n <= LETTERS.length) return [...LETTERS.slice(0, n)];
+const labelsFor = (n, letters) => {
+  if (n <= letters.length) return [...letters.slice(0, n)];
   const out = [];
-  for (const a of LETTERS) for (const b of LETTERS) out.push(a + b);
+  for (const a of letters) for (const b of letters) out.push(a + b);
   return out.slice(0, n);
 };
 
 let hints = null;
 let typed = "";
 let onPick = null;
+let toggle = null;
+let letters = "";
 
 export const active = () => hints !== null;
 
@@ -28,23 +27,28 @@ export const hide = () => {
   typed = "";
 };
 
-// Labels the sentences whose first line is in view. pick gets the Range a label names.
-export const show = (pick) => {
+// A target, a Range or an element, is in view when its first line shows inside its scroller.
+export const inView = (target, scroller) => {
+  const first = target.getClientRects()[0];
+  const view = scroller.getBoundingClientRect();
+  return Boolean(first) && first.width > 0 && first.bottom > view.top && first.top < view.bottom;
+};
+
+// Labels the targets, which are in view, at their first line. pick gets the target a label names. key ends the mode.
+export const show = (targets, pick, key) => {
+  if (!targets.length) return;
   onPick = pick;
-  const view = reply.getBoundingClientRect();
-  const inView = sentencesIn(reply).filter((range) => {
-    const first = range.getClientRects()[0];
-    return first && first.width > 0 && first.bottom > view.top && first.top < view.bottom;
-  });
-  const labels = labelsFor(inView.length);
-  hints = inView.map((range, i) => {
-    const first = range.getClientRects()[0];
+  toggle = key;
+  letters = LETTERS.replace(key, "");
+  const labels = labelsFor(targets.length, letters);
+  hints = targets.map((target, i) => {
+    const first = target.getClientRects()[0];
     const el = document.createElement("span");
     el.className = "hint";
     el.textContent = labels[i].toUpperCase();
     Object.assign(el.style, { left: `${first.left}px`, top: `${first.top}px` });
-    pane.append(el);
-    return { range, label: labels[i], el };
+    document.body.append(el);
+    return { target, label: labels[i], el };
   });
 };
 
@@ -52,15 +56,15 @@ export const show = (pick) => {
 export const key = (event) => {
   event.preventDefault();
   const k = event.key.toLowerCase();
-  if (k === "escape" || k === "f") return hide();
-  if (!LETTERS.includes(k)) return;
+  if (k === "escape" || k === toggle) return hide();
+  if (!letters.includes(k)) return;
   typed += k;
   const left = hints.filter((h) => h.label.startsWith(typed));
   if (left.length === 0) return hide();
   if (left.length === 1 && left[0].label === typed) {
-    const { range } = left[0];
+    const { target } = left[0];
     hide();
-    return onPick(range);
+    return onPick(target);
   }
   for (const h of hints) {
     const on = h.label.startsWith(typed);
@@ -69,5 +73,12 @@ export const key = (event) => {
   }
 };
 
-reply.addEventListener("scroll", hide);
+// Scroll events don't bubble, so they are caught on the way down. Only the reply and the peek hold targets.
+document.addEventListener(
+  "scroll",
+  (event) => {
+    if (hints && (event.target === reply || event.target.closest?.(".ref-peek"))) hide();
+  },
+  true,
+);
 reply.addEventListener("toggle", hide, true);

@@ -4,8 +4,9 @@
 // sent or not.
 import { computePosition, offset, flip, shift, inline } from "@floating-ui/dom";
 import { createElement } from "lucide";
-import { sentenceAt } from "../sentence.js";
+import { sentenceAt, sentencesIn } from "../sentence.js";
 import { PHRASES } from "../phrases.js";
+import { follow, linksInView } from "../refs.js";
 import * as hints from "./hints.js";
 
 const pane = document.getElementById("reply-pane");
@@ -198,12 +199,18 @@ const pickLabeled = (range) => {
 };
 
 // Every key checks the mode first, and each mode owns its keys. Only keys that reach the pane, so a focused terminal
-// keeps its keys. Box: the textarea owns every key (below). Find: the labels show (views/hints.js). Grid: a sentence
-// is picked; each entry's key presses it, and Esc closes the grid and drops the pick. Reading: F starts find mode.
+// keeps its keys. Box: the textarea owns every key (below). Labels: they show (views/hints.js). Grid: a sentence is
+// picked; each entry's key presses it, and Esc closes the grid and drops the pick. Reading: F labels the sentences,
+// L labels the links in the reply and the peek. L works on older pages too, since following a link changes no comment.
 pane.addEventListener("keydown", (event) => {
-  if (readOnly || !box.hidden || event.ctrlKey || event.altKey || event.metaKey) return;
+  if (!box.hidden || event.ctrlKey || event.altKey || event.metaKey) return;
   if (hints.active()) return hints.key(event);
   const key = event.key.toLowerCase();
+  if (key === "l" && pick.hidden) {
+    event.preventDefault();
+    return hints.show(linksInView(), follow, "l");
+  }
+  if (readOnly) return;
   if (!pick.hidden) {
     if (key === "escape") {
       event.preventDefault();
@@ -217,7 +224,7 @@ pane.addEventListener("keydown", (event) => {
   }
   if (key !== "f") return;
   event.preventDefault();
-  return hints.show(pickLabeled);
+  return hints.show(sentencesIn(reply).filter((range) => hints.inView(range, reply)), pickLabeled, "f");
 });
 
 input.addEventListener("keydown", (event) => {
