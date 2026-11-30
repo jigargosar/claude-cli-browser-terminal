@@ -6,7 +6,8 @@ import { computePosition, offset, flip, shift, inline } from "@floating-ui/dom";
 import { createElement } from "lucide";
 import { sentenceAt, sentencesIn } from "../sentence.js";
 import { PHRASES } from "../phrases.js";
-import { follow, linksInView } from "../refs.js";
+import { edit, follow, linksInView } from "../refs.js";
+import * as settings from "../settings.js";
 import * as hints from "./hints.js";
 
 const pane = document.getElementById("reply-pane");
@@ -191,26 +192,48 @@ document.addEventListener("mousedown", (event) => {
   else hideAll();
 });
 
-// A label names a sentence: pick it as a click near its start would.
-const pickLabeled = (range) => {
+// A label names a sentence: pick it as a click near its start would. A capital last letter skips the grid and opens
+// the comment box.
+const pickLabeled = async (range, secondary) => {
   getSelection().removeAllRanges();
   const first = range.getClientRects()[0];
-  return pickRange(range, near(range, first.left + 8, first.top + first.height / 2));
+  await pickRange(range, near(range, first.left + 8, first.top + first.height / 2));
+  if (secondary) return openBox(current, pickAnchor);
+};
+// A label names a sentence or a link. A link's capital last letter opens the editor instead of the peek.
+const pickTarget = (target, secondary) => {
+  if (target instanceof Range) return pickLabeled(target, secondary);
+  return secondary ? edit(target) : follow(target);
+};
+
+// What F labels: sentences and links, sentences only, or links only. L moves to the next mode. The mode is saved
+// (settings.js) and shows in the turn bar. An older page has no picks, so F labels its links only, in any mode.
+const MODES = { mixed: "sentences + links", sentences: "sentences", links: "links" };
+const modeLabel = document.getElementById("label-mode");
+const labelMode = () => (Object.hasOwn(MODES, settings.get("labelMode")) ? settings.get("labelMode") : "mixed");
+const showMode = () => (modeLabel.textContent = `F: ${MODES[labelMode()]}`);
+settings.onLoad(showMode);
+showMode();
+const nextMode = () => {
+  const names = Object.keys(MODES);
+  settings.set("labelMode", names[(names.indexOf(labelMode()) + 1) % names.length]);
+  showMode();
+};
+const labelTargets = () => {
+  const mode = readOnly ? "links" : labelMode();
+  const sentences = mode === "links" ? [] : sentencesIn(reply).filter((range) => hints.inView(range, reply));
+  const links = mode === "sentences" ? [] : linksInView();
+  return [...sentences, ...links];
 };
 
 // Every key checks the mode first, and each mode owns its keys. Only keys that reach the pane, so a focused terminal
 // keeps its keys. Box: the textarea owns every key (below). Labels: they show (views/hints.js). Grid: a sentence is
-// picked; each entry's key presses it, and Esc closes the grid and drops the pick. Reading: F labels the sentences,
-// L labels the links in the reply and the peek. L works on older pages too, since following a link changes no comment.
+// picked; each entry's key presses it, Shift with the key also sends all comments, and Esc closes the grid and drops
+// the pick. Reading: F shows the labels, L changes what F labels. Both work on older pages too.
 pane.addEventListener("keydown", (event) => {
   if (!box.hidden || event.ctrlKey || event.altKey || event.metaKey) return;
   if (hints.active()) return hints.key(event);
   const key = event.key.toLowerCase();
-  if (key === "l" && pick.hidden) {
-    event.preventDefault();
-    return hints.show(linksInView(), follow, "l");
-  }
-  if (readOnly) return;
   if (!pick.hidden) {
     if (key === "escape") {
       event.preventDefault();
@@ -220,11 +243,18 @@ pane.addEventListener("keydown", (event) => {
     const phrase = byKey.get(key);
     if (!phrase) return;
     event.preventDefault();
-    return run(phrase);
+    run(phrase);
+    // Reply has no text: it opens the box, where Alt+Enter sends.
+    if (event.shiftKey && phrase.text) sendAll();
+    return;
+  }
+  if (key === "l") {
+    event.preventDefault();
+    return nextMode();
   }
   if (key !== "f") return;
   event.preventDefault();
-  return hints.show(sentencesIn(reply).filter((range) => hints.inView(range, reply)), pickLabeled, "f");
+  return hints.show(labelTargets(), pickTarget, "f");
 });
 
 input.addEventListener("keydown", (event) => {
@@ -258,13 +288,17 @@ export const clear = () => {
   render();
 };
 
-export const init = ({ send }) => {
-  const sendAll = () => {
-    if (readOnly || comments.length === 0) return;
-    send(message());
-    comments.length = 0;
-    render();
-  };
+// Sends every comment to claude as one message. Set by init.
+let send = null;
+const sendAll = () => {
+  if (readOnly || comments.length === 0) return;
+  send(message());
+  comments.length = 0;
+  render();
+};
+
+export const init = (wiring) => {
+  send = wiring.send;
   submit.addEventListener("click", sendAll);
   // Alt+Enter or Ctrl+Enter anywhere in the reply pane sends. In the comment box it saves that comment first.
   // Alt+Enter, because right Ctrl is the speech-to-text key.

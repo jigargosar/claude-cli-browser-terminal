@@ -1,12 +1,12 @@
 // File references in Claude's replies, e.g. `web/main.js:83`, become links. A click peeks at the lines, a double click
-// opens the file at that line in the editor. Tab reaches them, Enter peeks. The server resolves, reads and opens them
-// (server.mjs, /refs/*). The page never navigates. A span wraps each reference before its node is on the page, so no
-// text node on the page is replaced later and the comments' ranges survive (views/last.js). Resolving only adds
-// attributes.
+// opens the file at that line in the editor. Tab reaches them: Enter peeks, Shift+Enter opens the editor. The server
+// resolves, reads and opens them (server.mjs, /refs/*). The page never navigates. A span wraps each reference before
+// its node is on the page, so no text node on the page is replaced later and the comments' ranges survive
+// (views/last.js). Resolving only adds attributes.
 import { LanguageDescription } from "@codemirror/language";
 import { languages } from "@codemirror/language-data";
 import { unifiedMergeView } from "@codemirror/merge";
-import { Compartment, EditorSelection, EditorState, RangeSetBuilder, Text } from "@codemirror/state";
+import { EditorSelection, EditorState, RangeSetBuilder, Text } from "@codemirror/state";
 import { oneDark } from "@codemirror/theme-one-dark";
 import { Decoration, EditorView, lineNumbers } from "@codemirror/view";
 import { inView } from "./views/hints.js";
@@ -82,7 +82,7 @@ const resolve = async (root) => {
   }
 };
 
-// A link, in the reply or in the peek, as the file and lines it names. No line is 0.
+// A reply link as the file and lines it names. No line is 0.
 const refOf = (link) => ({
   path: link.dataset.path,
   line: Number(link.dataset.line) || 0,
@@ -91,20 +91,9 @@ const refOf = (link) => ({
 
 const label = ({ path, line, end }) => (line ? `${path}:${line}${end ? `-${end}` : ""}` : path);
 
-// A reference as written in a file, read from the file's folder, the way a markdown link reads. Drive, root and home
-// paths read the same from anywhere.
-const besides = (dir, ref) => {
-  if (!dir || /^(?:[A-Za-z]:|[\\/~])/.test(ref)) return ref;
-  const fromRoot = dir.startsWith("/");
-  const joined = decodeURIComponent(new URL(ref, `file://${fromRoot ? "" : "/"}${dir}/`).pathname);
-  return fromRoot ? joined : joined.slice(1);
-};
-
 // The peek: the whole file in a read-only CodeMirror view, wrapped, scrolled to the referenced lines, which are marked.
 // It covers the terminal pane, so it is always in the same place and the reply stays readable beside it. A click on a
 // reference opens it. A click outside, or Esc, closes it. A double click on a reference opens the file in the editor.
-// Its own references are links too: a click shows that file in the peek. A double click on any line opens the editor
-// there.
 const peek = document.createElement("div");
 peek.className = "ref-peek";
 peek.hidden = true;
@@ -115,7 +104,6 @@ const peekBody = peek.querySelector(".ref-peek-body");
 // What the peek shows, or is loading: the ref, and the reply link it was opened from, so a second click closes it.
 let shown = null;
 let view = null;
-const links = new Compartment();
 
 const markedLine = Decoration.line({ class: "cm-ref-line" });
 const markLines = (doc, line, end) => {
@@ -129,26 +117,6 @@ const closePeek = () => {
   shown = null;
   view?.destroy();
   view = null;
-};
-
-// Every reference in the file that the server finds becomes a link, read from the file's folder first.
-const linkPeek = async (at, text) => {
-  const found = [...text.matchAll(REF)];
-  if (!found.length) return;
-  const dir = at.ref.path.split("/").slice(0, -1).join("/");
-  const written = [...new Set(found.map((m) => m[1]))];
-  const resolved = await resolveRefs(written.flatMap((ref) => [besides(dir, ref), ref]));
-  if (shown !== at) return;
-  const byRef = new Map(written.map((ref, i) => [ref, resolved[2 * i]?.path ?? resolved[2 * i + 1]?.path]));
-  const marks = new RangeSetBuilder();
-  for (const m of found) {
-    const [whole, ref, line, end] = m;
-    const path = byRef.get(ref);
-    if (!path) continue;
-    const attributes = { "data-path": path, ...(line && { "data-line": line }), ...(end && { "data-end": end }) };
-    marks.add(m.index, m.index + whole.length, Decoration.mark({ class: "file-ref ok", attributes }));
-  }
-  view.dispatch({ effects: links.reconfigure(EditorView.decorations.of(marks.finish())) });
 };
 
 // The old file stays on view until the new one is ready, so the terminal never shows in between.
@@ -167,7 +135,7 @@ const openPeek = async (ref, owner = null) => {
   const doc = Text.of(text.split("\n"));
   const line = Math.min(ref.line, doc.lines);
   const end = Math.min(Math.max(ref.end || line, line), doc.lines);
-  peekHead.textContent = `${label(ref)}${changed ? " · uncommitted changes" : ""} · L labels links · double click a line to open it in the editor · Esc closes`;
+  peekHead.textContent = `${label(ref)}${changed ? " · uncommitted changes" : ""} · double click the link to open it in the editor · Esc closes`;
   view?.destroy();
   // Shown before the view is made, so the view measures real sizes and its first scroll lands right.
   peek.hidden = false;
@@ -188,14 +156,12 @@ const openPeek = async (ref, owner = null) => {
         oneDark,
         language ?? [],
         line ? markLines(doc, line, end) : [],
-        links.of([]),
         // Off until the diff is readable: a heavily changed file shows as one wall of green. Task in
         // docs/tasks/002-file-refs.md.
         // changed ? unifiedMergeView({ original, mergeControls: false }) : [],
       ],
     }),
   });
-  return linkPeek(at, text);
 };
 
 const openInEditor = async ({ path, line }) => {
@@ -203,56 +169,40 @@ const openInEditor = async ({ path, line }) => {
   if (!res.ok) throw new Error(await res.text());
 };
 
-// A reply link toggles the peek. A peek link shows its file in the peek.
-export const follow = (link) => {
-  if (!reply.contains(link)) return openPeek(refOf(link));
-  if (shown?.owner === link) return closePeek();
-  return openPeek(refOf(link), link);
+// The two actions on a reply link. follow toggles the peek. edit opens the editor at the line, and closes the peek.
+export const follow = (link) => (shown?.owner === link ? closePeek() : openPeek(refOf(link), link));
+export const edit = (link) => {
+  closePeek();
+  return openInEditor(refOf(link));
 };
 
-// Link labels (views/hints.js, started in views/comments.js): the links in view, in the reply and in the peek.
-export const linksInView = () =>
-  [...document.querySelectorAll("#reply .file-ref.ok, .ref-peek .file-ref.ok")].filter((link) =>
-    inView(link, link.closest("#reply, .cm-scroller")),
-  );
+// Link labels (views/hints.js, started in views/comments.js): the reply's links in view.
+export const linksInView = () => [...reply.querySelectorAll(".file-ref.ok")].filter((link) => inView(link, reply));
 
 // A click follows a link once the double-click window has passed, so a double click only opens the editor.
 const DOUBLE_CLICK_MS = 250;
 let pendingClick = null;
-const onClick = (event) => {
+reply.addEventListener("click", (event) => {
   const link = event.target.closest(".file-ref.ok");
   // A drag that ends on a reference selects text. Only a plain click follows it.
   if (!link || event.detail !== 1 || !getSelection().isCollapsed) return;
   clearTimeout(pendingClick);
   pendingClick = setTimeout(() => follow(link), DOUBLE_CLICK_MS);
-};
-reply.addEventListener("click", onClick);
-peekBody.addEventListener("click", onClick);
+});
 reply.addEventListener("dblclick", (event) => {
   const link = event.target.closest(".file-ref.ok");
   if (!link) return;
   clearTimeout(pendingClick);
   // A double click selects the word under it.
   getSelection().removeAllRanges();
-  closePeek();
-  return openInEditor(refOf(link));
+  return edit(link);
 });
-// In the peek, a double click on a link opens the linked file. On any other line, it opens that line of the shown
-// file. The peek stays open.
-peekBody.addEventListener("dblclick", (event) => {
-  clearTimeout(pendingClick);
-  getSelection().removeAllRanges();
-  const link = event.target.closest(".file-ref.ok");
-  if (link) return openInEditor(refOf(link));
-  const line = view.state.doc.lineAt(view.posAtCoords({ x: event.clientX, y: event.clientY }, false)).number;
-  return openInEditor({ path: shown.ref.path, line });
-});
-// Enter on a reply link that has the focus, e.g. by Tab, follows it as a click does.
+// On a link that has the focus, e.g. by Tab: Enter follows it, Shift+Enter opens the editor.
 reply.addEventListener("keydown", (event) => {
   const link = event.target.closest(".file-ref.ok");
-  if (!link || event.key !== "Enter" || event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
+  if (!link || event.key !== "Enter" || event.ctrlKey || event.altKey || event.metaKey) return;
   event.preventDefault();
-  return follow(link);
+  return event.shiftKey ? edit(link) : follow(link);
 });
 document.addEventListener("mousedown", (event) => {
   if (peek.hidden || peek.contains(event.target) || event.target.closest(".file-ref.ok")) return;
