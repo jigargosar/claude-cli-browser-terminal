@@ -85,3 +85,4 @@
 - Key presses have side effects in particular cases. Too many combinations to test by hand. From #027.
 - Peek navigation: scrolling the peek, following its links, going back, and giving it the keys. From #027.
 - Browser tests through puppeteer and Chrome's CDP, to cover the key combinations. From #027.
+- [.] Pain: Replies don't follow the context and link rules, or the output rules on long paragraphs. Losing the signal is extremely painful. [#029](tasks/029-reply-rules-ignored.md)
