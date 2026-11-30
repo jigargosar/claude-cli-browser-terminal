@@ -78,11 +78,21 @@ last.init({ readOnly: comments.setReadOnly });
 terminal.focus();
 
 // Focus: Alt+` is the only way between the panes (capture phase, so xterm never sees the key). Into the reply pane,
-// it lands on the pane's first stop, e.g. a Send or Copy button; with no stop, on the reply text, so the keys still
-// scroll it. A file reference is a stop too (web/refs.js), but it is skipped here, so the reply never scrolls to it.
+// it lands on the pane's first stop, e.g. the Send button; with no stop, on the reply text, so the keys still scroll
+// it.
 const terminalPane = document.getElementById("terminal-pane");
 const replyPane = document.getElementById("reply-pane");
 const reply = document.getElementById("reply");
+// The reply's content is read, never focused: its folds, their checkboxes, code buttons and links are many, and focus
+// on them would scroll the reply and take keys such as Space. Tab skips everything inside the reply. A click on any of
+// them still works, but the focus goes to the reply itself, as a click on its text does, so Space still scrolls and F
+// still labels.
+const paneStops = () => tabbable(replyPane).filter((stop) => !reply.contains(stop));
+reply.addEventListener("mousedown", (e) => {
+  if (!e.target.closest("summary, button, input, a")) return;
+  e.preventDefault();
+  reply.focus({ preventScroll: true });
+});
 document.addEventListener(
   "keydown",
   (e) => {
@@ -90,12 +100,12 @@ document.addEventListener(
     e.preventDefault();
     e.stopPropagation();
     if (!terminalPane.contains(document.activeElement)) terminal.focus();
-    else (tabbable(replyPane).find((stop) => !stop.matches(".file-ref")) ?? reply).focus();
+    else (paneStops()[0] ?? reply).focus();
   },
   true,
 );
-// Tab and Shift+Tab cycle the reply pane's stops and wrap at either end, so focus stays trapped in the pane. The
-// reply text is no stop. From it, or from nowhere, Tab picks the first stop and Shift+Tab the last. With no stop,
+// Tab and Shift+Tab cycle the reply pane's stops and wrap at either end, so focus stays trapped in the pane. Nothing in
+// the reply is a stop. From it, or from nowhere, Tab picks the first stop and Shift+Tab the last. With no stop,
 // Tab does nothing. The terminal keeps Tab for claude.
 document.addEventListener(
   "keydown",
@@ -104,7 +114,7 @@ document.addEventListener(
     const active = document.activeElement;
     if (terminalPane.contains(active)) return;
     e.preventDefault();
-    const stops = tabbable(replyPane);
+    const stops = paneStops();
     if (!stops.length) return;
     const step = e.shiftKey ? -1 : 1;
     const at = stops.indexOf(active);

@@ -26,7 +26,6 @@
 #reply details > summary.line::after { content: "›"; flex: none; transition: rotate 0.12s; }
 #reply details[open] > summary.line::after { rotate: 90deg; }
 #reply details > summary:hover { color: var(--ink); }
-#reply details > summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 4px; }
 
 /* Level 1: the group line. Chips name the tools in it. */
 #reply .group { margin: 0 0 1em; }

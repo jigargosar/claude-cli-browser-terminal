@@ -52,7 +52,7 @@ export const show = (targets, pick, key) => {
     const at = isLink ? rects[rects.length - 1] : rects[0];
     const el = document.createElement("span");
     el.className = isLink ? "hint link" : "hint";
-    el.textContent = labels[i];
+    el.textContent = labels[i].toUpperCase();
     Object.assign(el.style, { left: `${isLink ? at.right : at.left}px`, top: `${at.top}px` });
     document.body.append(el);
     return { target, label: labels[i], el };
@@ -91,7 +91,7 @@ export const key = (event) => {
   for (const h of hints) {
     const on = h.label.startsWith(typed);
     h.el.hidden = !on;
-    if (on) h.el.innerHTML = `<b>${typed}</b>${h.label.slice(typed.length)}`;
+    if (on) h.el.innerHTML = `<b>${typed.toUpperCase()}</b>${h.label.slice(typed.length).toUpperCase()}`;
   }
 };
 

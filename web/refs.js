@@ -1,8 +1,7 @@
 // File references in Claude's replies, e.g. `web/main.js:83`, become links. A click peeks at the lines, a double click
-// opens the file at that line in the editor. Tab reaches them: Enter peeks, Shift+Enter opens the editor. The server
-// resolves, reads and opens them (server.mjs, /refs/*). The page never navigates. A span wraps each reference before
-// its node is on the page, so no text node on the page is replaced later and the comments' ranges survive
-// (views/last.js). Resolving only adds attributes.
+// opens the file at that line in the editor. The server resolves, reads and opens them (server.mjs, /refs/*). The page
+// never navigates. A span wraps each reference before its node is on the page, so no text node on the page is replaced
+// later and the comments' ranges survive (views/last.js). Resolving only adds attributes.
 import { LanguageDescription } from "@codemirror/language";
 import { languages } from "@codemirror/language-data";
 import { unifiedMergeView } from "@codemirror/merge";
@@ -64,7 +63,7 @@ const resolveRefs = async (refs) => {
 };
 
 // Only references the server finds turn into links. A path outside the project folder shows red, so a change outside
-// the project stands out. It peeks and opens like any other, when the file exists. A link is a Tab stop.
+// the project stands out. It peeks and opens like any other, when the file exists.
 const resolve = async (root) => {
   const spans = [...root.querySelectorAll(".file-ref:not(.ok):not(.outside)")];
   if (!spans.length) return;
@@ -77,7 +76,6 @@ const resolve = async (root) => {
     if (found?.path) {
       span.dataset.path = found.path;
       span.classList.add("ok");
-      span.tabIndex = 0;
     }
   }
 };
@@ -196,13 +194,6 @@ reply.addEventListener("dblclick", (event) => {
   // A double click selects the word under it.
   getSelection().removeAllRanges();
   return edit(link);
-});
-// On a link that has the focus, e.g. by Tab: Enter follows it, Shift+Enter opens the editor.
-reply.addEventListener("keydown", (event) => {
-  const link = event.target.closest(".file-ref.ok");
-  if (!link || event.key !== "Enter" || event.ctrlKey || event.altKey || event.metaKey) return;
-  event.preventDefault();
-  return event.shiftKey ? edit(link) : follow(link);
 });
 document.addEventListener("mousedown", (event) => {
   if (peek.hidden || peek.contains(event.target) || event.target.closest(".file-ref.ok")) return;

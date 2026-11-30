@@ -9,7 +9,7 @@ Pain: Navigating links in the peek and the reading pane either doesn't work or r
 
 - Every key is unique within its layer.
 - Shift means the secondary action. A plain key does the primary one.
-- Labels are lowercase. Only Shift on the last letter counts, so Caps Lock never triggers the secondary action.
+- Labels show in capitals, for legibility. Only Shift on the last letter counts, so Caps Lock never triggers the secondary action.
 
 ## Layers
 
@@ -19,10 +19,7 @@ Pain: Navigating links in the peek and the reading pane either doesn't work or r
 - L rotates the label mode: sentences + links, sentences, links, then around again.
     - The mode is saved, so it survives a reload.
     - The turn bar shows it, such as "F: sentences + links".
-- Tab and Shift+Tab move through the pane's stops, file links included.
-- Enter on a focused link opens the peek. Shift+Enter opens the editor.
 - Esc closes the peek.
-- Alt+` into the pane lands on a button, never on a link, so the reply doesn't scroll.
 
 ### Labels: after F
 
@@ -59,11 +56,6 @@ Pain: Navigating links in the peek and the reading pane either doesn't work or r
 - Press F, and type the link's blue label with Shift on the last letter.
 - The editor opens at that line, and the peek closes.
 
-### Reach a link with Tab
-
-- Press Tab until the ring is on the link.
-- Enter opens the peek. Shift+Enter opens the editor.
-
 ### Reply to a sentence at once
 
 - Press F, and type the sentence's sepia label with Shift on the last letter.
@@ -83,6 +75,7 @@ Pain: Navigating links in the peek and the reading pane either doesn't work or r
 ## Won't Fix
 
 - Links in code blocks. Never needed so far.
+- Links as Tab stops. Tab focused and scrolled to every link. F labels reach them.
 
 ## Sources
 
