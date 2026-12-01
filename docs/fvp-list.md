@@ -32,18 +32,11 @@
 
 
 # Inbox
-- cleanup toplevel docs files
 - Typed text lost: while reading in Ctrl+O mode, the focus was not on the text box, and everything typed was lost.
 - Rename the project from `claude-cli-browser-terminal` to `dx-claude-cli`. Do impact analysis. We have beeing calling our project as ccw. will have to think about it.
-- format response and show images.
 - move divider with keyboard
-- switching between panes is still clumsy. Happens unintentionally by using trackpad.
-    - The first click in the other pane also runs what is under the mouse.
-    - A click on the file peek's scrollbar moves the focus to the left pane.
-- Mark dead turns after a rewind.
-    - Decided: dead turns stay, since they are part of the transcript. The page makes it obvious which turns are dead.
-    - Seen in one transcript: a new prompt hangs off the line before a whole answered turn, and no line marks the rewind. Inference: a rewind wrote this. The server reads the file flat.
-- need recommendation button for quick comments.
+- rewinding has been a nightmare since first time I used it, there is no way to figure out where are we stopping, perhaps there is some way that i dont know
+- need recommendation button for quick comments. ( copy edit/restructure/rephrase , decrease noise by removing verbosity increase signal wit clarity para and link rule basically a reminder for rest of session + re-reply with this applied)
 - File peek, left over from the file references task: the list under "Left over" in `docs/tasks/002-file-refs.md`. The diff, a transition, a click on a line to open the editor, and space after the last line.
 - Dynamic info about the running session: where it runs, the project, and the session details the statusline shows.
     - need to be able distinguish which session/project I am working on. the project name and color in terminal doesnt help, we need something in UI.
