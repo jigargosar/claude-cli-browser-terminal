@@ -9,6 +9,11 @@
 - Before any delete, check for info and consult the user.
 - Important deviations from workflow need explicit reason to be discussed.
 
+## Caveats
+
+1. Cleanup pending of this file.
+2. Older files don't follow this workflow.
+
 ## Tracking File
 
 - The file is `docs/fvp-list.md`.
@@ -22,8 +27,8 @@
 ### Processing Inbox
 
 - For each item, collaborate to find the real pain point.
-- And being vigilint about XY and other biases.
-- Delete if duplicate or coverd by other item or task.
+- And being vigilant about XY and other biases.
+- Delete if duplicate or covered by other item or task.
 - Append the task to the Task List.
 
 > - [ ] Pain: <description> [#<next-id>](tasks/<next-id>-<short-name>.md)
@@ -37,13 +42,12 @@
 - `[ ]` open, `[.]` dotted, `[x]` done.
 - Each task is one Pain line.
 
-## Details
+## Task File
 
-- Each task has a details file, `docs/tasks/<id>-<name>.md`, such as `012-task-list-view.md`.
+- Each task has a task file, `docs/tasks/<id>-<name>.md`, such as `012-task-list-view.md`.
 - The id is the next unused three-digit number.
-- The file starts with the task's Pain line, without the link.
-- Before a task is changed, merged, split or deleted, Claude presents any issues and the affected files. Once the user approves, Claude updates the list and the details together.
-- Claude checks for drift between a task's line, its file name and its details, and reports it.
+- Before a task is changed, merged, split or deleted, Claude presents any issues and the affected files. Once the user approves, Claude updates the list and the task file together.
+- Claude checks for drift between a task's line, its file name and its task file's content, and reports it.
 
 ## Working on a task
 
@@ -51,7 +55,7 @@
     - Dot the first open task. Going down, dot each task wanted more than the last dot.
     - Work on the last dot. Then continue the scan below it, against the previous dot.
     - A partly done task moves to the end, as `[ ]`.
-- Agree on the solution, then implement. The plan lives in its details file.
+- Agree on the solution, then implement. The plan lives in its task file.
 
 ## Implementing
 
@@ -66,7 +70,7 @@
 - What changed gets a line under Unreleased in `CHANGELOG.md`, following the changelog rules in Releasing.
 - A partly done task can close for the part that is done. Each open part goes to the Inbox and gets processed like any new item.
 - Once approved, tick the task, strike it through and commit. The ticked task stays in the Task List, so weeding has its context.
-- A task that won't be fixed closes the same way, after the checks in Details.
+- A task that won't be fixed closes the same way, after the checks in Task File.
     - "Wont Fix:" and a one-sentence reason go before its Pain.
 - Its task file's top line gets the same update, without the link.
 - The next line records the closing, with any remarks on the lines after it.
