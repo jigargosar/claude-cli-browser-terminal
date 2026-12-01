@@ -28,8 +28,8 @@
 
 > - [ ] Pain: <description> [#<next-id>](tasks/<next-id>-<short-name>.md)
 
-- Create the task file as named above
-- starting with the Pain line verbatim. - Always keep the two Pain lines in sync.
+- Create the task file as named above. It starts with the same Pain line, without the link.
+- Always keep the two Pain lines in sync.
 - Review the rest of the item's content, and add it to the task file.
 
 ## Task List
@@ -41,7 +41,7 @@
 
 - Each task has a details file, `docs/tasks/<id>-<name>.md`, such as `012-task-list-view.md`.
 - The id is the next unused three-digit number.
-- The file starts with the task's Pain line. Both copies stay identical.
+- The file starts with the task's Pain line, without the link.
 - Before a task is changed, merged, split or deleted, Claude presents any issues and the affected files. Once the user approves, Claude updates the list and the details together.
 - Claude checks for drift between a task's line, its file name and its details, and reports it.
 
@@ -68,7 +68,12 @@
 - Once approved, tick the task, strike it through and commit. The ticked task stays in the Task List, so weeding has its context.
 - A task that won't be fixed closes the same way, after the checks in Details.
     - "Wont Fix:" and a one-sentence reason go before its Pain.
-- Its details file gets the identical line.
+- Its task file's top line gets the same update, without the link.
+- The next line records the closing, with any remarks on the lines after it.
+
+> Closed: <date>
+>
+> <remarks>
 
 > - [x] ~~Pain: <desc>~~ [#<id>](tasks/<id>-<name>.md)
 > - [x] ~~Wont Fix: <reason> Pain: <desc>~~ [#<id>](tasks/<id>-<name>.md)
