@@ -96,3 +96,4 @@
 - Review `docs/working-problems-2026-11-22-first-turns.md`.
 - Clean up `CLAUDE.md`: reduce verbosity, increase clarity.
 - Restructure `docs/WORKFLOW.md`. Perhaps definitions first, then steps.
+- Processing the inbox is irritating, just as Task List processing was.
