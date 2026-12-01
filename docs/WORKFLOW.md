@@ -27,7 +27,13 @@
 
 ### Processing Inbox
 
+- If an item takes under two minutes, do it now.
+- Before deciding, Claude rephrases the item for readability, without losing content. Claude also fetches what it mentions.
 - For each item, collaborate to find the real pain point.
+    - Claude asks one question at a time: purpose first, then the relevant content, then the question.
+    - Questions elicit what the user might not be aware of. They provoke thought, not pain.
+    - Vary styles: devil's advocate, challenge the premise, test the solution, who owns it, so what, counterfactual.
+- Keep solutions out. A solution anchors both of us.
 - And being vigilant about XY and other biases.
 - Delete if duplicate or covered by other item or task.
 - Append the task to the Task List.
@@ -56,6 +62,7 @@
     - Dot the first open task. Going down, dot each task wanted more than the last dot.
     - Work on the last dot. Then continue the scan below it, against the previous dot.
     - A partly done task moves to the end, as `[ ]`.
+- Start with the smallest, quickest solution to the pain, even a dirty one.
 - Agree on the solution, then implement. The plan lives in its task file.
 
 ## Implementing

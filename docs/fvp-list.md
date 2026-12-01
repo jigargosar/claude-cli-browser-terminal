@@ -81,4 +81,4 @@
 - Review `docs/working-problems-2026-11-22-first-turns.md`.
 - Clean up `CLAUDE.md`: reduce verbosity, increase clarity.
 - Restructure `docs/WORKFLOW.md`. Perhaps definitions first, then steps.
-- Processing the inbox is irritating, just as Task List processing was. deleting was relatively easier, only important and doubtful kept. now issue is low information for each item and navigation and traversing to not linked items in inbox. your recommendation of what to do? with expandable details. and edit and aprove. ideally purpose is to delete/tasklist/archive when processing inbox outcome is conscerned. right now there is missing stuff.
+- Someday/maybe list, as in GTD: park items you don't want to delete or process now. Review them now and then.
