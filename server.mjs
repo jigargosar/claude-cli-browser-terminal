@@ -67,7 +67,19 @@ In your responses:
 In files you write:
 - never point to line numbers, since they drift when lines above them change
 </critical-rule-you-must-always-follow>`;
-const claudeArgs = ["--settings", HOOK_SETTINGS, "--append-system-prompt", REPLY_PROMPT, ...process.argv.slice(2)];
+// The sheep's job, told to claude only when the mod that strips the pet line is loaded. Without the mod, the line
+// would show in every reply.
+const PET_MOD = "docs/spikes/turn-step-pieces/mod";
+const PET_PROMPT = `
+<pet>
+The reply pane shows a sheep that can say one line per reply. To make it speak, start the reply with one line of the form ⟦pet: <text>⟧. A mod removes that line before anyone sees the reply, and <text> appears in the sheep's speech bubble.
+
+- The focus is what the user last named as the focus, in their own words. With none named, there is no focus and no pet line.
+- When the user's message doesn't serve the focus, the reply starts with: ⟦pet: Sidetrack: <what>. Inbox it?⟧
+- Otherwise the reply has no pet line.
+</pet>`;
+const systemPrompt = process.argv.includes(PET_MOD) ? REPLY_PROMPT + PET_PROMPT : REPLY_PROMPT;
+const claudeArgs = ["--settings", HOOK_SETTINGS, "--append-system-prompt", systemPrompt, ...process.argv.slice(2)];
 const fixedPort = process.env.CC_WEB_PORT ? Number(process.env.CC_WEB_PORT) : null;
 
 if (!existsSync(HTML_PATH)) throw new Error(`${HTML_PATH} is missing: run pnpm watch`);
