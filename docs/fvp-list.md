@@ -37,16 +37,12 @@
 - move divider with keyboard
 - rewinding has been a nightmare since first time I used it, there is no way to figure out where are we stopping, perhaps there is some way that i dont know
 - need recommendation button for quick comments. ( copy edit/restructure/rephrase , decrease noise by removing verbosity increase signal wit clarity para and link rule basically a reminder for rest of session + re-reply with this applied)
-- File peek, left over from the file references task: the list under "Left over" in `docs/tasks/002-file-refs.md`. The diff, a transition, a click on a line to open the editor, and space after the last line.
 - Dynamic info about the running session: where it runs, the project, and the session details the statusline shows.
     - need to be able distinguish which session/project I am working on. the project name and color in terminal doesnt help, we need something in UI.
-- when running commands intermediate actions are not visible in the page.
+- when running commands intermediate actions are not visible in the page. no signal of direction.
 - The markdown code blocks are horrible.
-- in code blocks file reference are not navigatable. including the selection color.
 - users responces should behave same as your response, i.e. f for hilighting a sentense, and ability to response
-- why file links are so slow and show terminal in between.
 - add why in workflow steps
-- move workflow to seperate file. 
 - The intermideate claude processing might take some time to complete. Meanwhile I want to see, thinking blocks clearly. UX Friendly
 - we need to come up with a glossary, `docs/glossary.md`. Example: "other pane" is not a name. There is only one pane/page, markdown by default.
     - Contenders, as the code names them. The code has two panes.
@@ -61,20 +57,16 @@
         - Comment box: the text box for a comment. Not "comment popup", since "popup" already means both the phrase grid and the comment box.
 - Static app info, written into the code at release: version, changelog with Unreleased, known issues, and help such as the keyboard shortcuts.
     - Pain: in another project I can't tell whether its ccw copy is stale, or what it is missing.
-- In replies, Claude wrote "You approve it, then Claude implements." The workflow says "the user approves". No "you" for me.
-- add tldr popup pills.
 - Pain: Claude adds unasked connections to other items, and when naming a mistake it adds reasons and conclusions. [#007](tasks/007-unasked-connections.md)
 - Pain: xterm displays the file write diff, which adds too much friction, especially I have to keep resizing it. 
-- Clicking a markdown link in the peek view should open that file and location in the peek view. Navigation is critical for my workflow.
-- Map each transcript line and field the page uses to the mod event that gives it, then decide mod only, hybrid, or tail only. From [#012](tasks/012-mods-vs-tail.md).
 - Ask before irreversible actions: deleting branches or worktrees, rewriting git history, releasing, publishing, sending data outside. From [#003](tasks/003-collaboration.md), item 1.
 - Time box for long tool runs: a hook counts calls and minutes, and stops the run with a report at the limit. From [#003](tasks/003-collaboration.md), item 6.
-- Banner in the page when Claude refuses a message, so it can be resent. From [#003](tasks/003-collaboration.md), item 7.
+- wat?: Banner in the page when Claude refuses a message, so it can be resent. From [#003](tasks/003-collaboration.md), item 7.
 - Time limits on background commands, when do they help?
     - Example: `timeout 3600 pnpm process-task-list` stops the dotting server mid-pass, and the skips are lost.
 - we need strong indicator of what this window. so any window cleary visible what project is it, and we also choose some color so I dont mistankly type in it. perhaps also write the name of the session.
 - when a response comes, I have to scroll to its start. some button/keyboard shortcut that navigates to start of response.
-- we need to record shortcuts. Example: Shift on a label's last letter opens the editor, and nothing on screen says so.
+- list active kb shortcuts, and what do they do. But why for whom?
 - Key presses have side effects in particular cases. Too many combinations to test by hand. From #027.
 - Peek navigation: scrolling the peek, following its links, going back, and giving it the keys. From #027.
 - Browser tests through puppeteer and Chrome's CDP, to cover the key combinations. From #027.
@@ -89,4 +81,4 @@
 - Review `docs/working-problems-2026-11-22-first-turns.md`.
 - Clean up `CLAUDE.md`: reduce verbosity, increase clarity.
 - Restructure `docs/WORKFLOW.md`. Perhaps definitions first, then steps.
-- Processing the inbox is irritating, just as Task List processing was.
+- Processing the inbox is irritating, just as Task List processing was. deleting was relatively easier, only important and doubtful kept. now issue is low information for each item and navigation and traversing to not linked items in inbox. your recommendation of what to do? with expandable details. and edit and aprove. ideally purpose is to delete/tasklist/archive when processing inbox outcome is conscerned. right now there is missing stuff.
