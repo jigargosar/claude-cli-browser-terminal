@@ -8,7 +8,6 @@ import * as settings from "./settings.js";
 import * as last from "./views/last.js";
 import * as comments from "./views/comments.js";
 import { tabbable } from "tabbable";
-import * as pet from "./pet.js";
 
 const status = document.getElementById("reply-status");
 
@@ -30,7 +29,6 @@ const server = connect({
   },
   onOutput: terminal.write,
   onError: showError,
-  onPet: pet.say,
   // The whole list: on connect, and when the session changes (e.g. /clear). The old comments point at gone text.
   onItems: (list) => {
     items = list;

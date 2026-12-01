@@ -174,14 +174,6 @@ body[data-focus="none"] #focus-mark {
 #comment-box p { margin: 6px 2px 0; font: 12px/1.4 var(--sans); color: var(--ink-muted); }
 #comment-submit { position: absolute; right: 16px; bottom: 14px; z-index: 1; background: var(--ink); color: var(--paper); }
 #comment-submit:hover { background: var(--ink); color: var(--paper); opacity: 0.9; }
-/* The pet (web/pet.js): a sheep in the reply pane's bottom-left corner, with a bubble for what the mod sends. */
-#pet { position: absolute; left: 16px; bottom: 14px; z-index: 1; display: flex; align-items: flex-end; gap: 6px; pointer-events: none; }
-.pet-sheep { font-size: 28px; line-height: 1; }
-.pet-bubble {
-  max-width: 280px; padding: 6px 10px; border-radius: 10px; font: 14px/1.4 var(--sans); background: var(--ink); color: var(--paper);
-  opacity: 0; transform: translateY(4px); transition: opacity 0.2s, transform 0.2s;
-}
-#pet.talking .pet-bubble { opacity: 1; transform: none; }
 
 /* Narrow windows: stack, terminal on top. Each pane still scrolls on its own. */
 @media (max-width: 1000px) {
