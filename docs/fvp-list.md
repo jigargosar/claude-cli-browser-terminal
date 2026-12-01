@@ -14,7 +14,7 @@
 - [ ] Pain: I can't keep Claude's whole reply in mind, so I approve its actions. Later I find they caused a problem. [#017](tasks/017-approval-fatigue.md)
 - [.] Pain: ccw work keeps me from moving on to QN. Only critical ccw issues should be fixed first. [#018](tasks/018-wrap-up-ccw.md)
 - [x] ~~Pain: do we need it? quick read and update. Apply the collaboration plan, `docs/tasks/003-collaboration.md`, the ideas of 2026-11-10 on how the user and Claude work together. Then delete its file.~~ [#003](tasks/003-collaboration.md)
-- [ ] Pain: Sending comments to the terminal isn't always safe. When a dialog is open there, the comments land in it. [#004](tasks/004-comment-send-safety.md)
+- [ ] Pain: Comments can be lost. Send clears them even when the terminal isn't taking input, and a new turn clears unsent ones. [#004](tasks/004-comment-send-safety.md)
 - [x] ~~Pain: A quick response needs an extra click to send. The popup's shortcut saves and sends at once.~~ [#019](tasks/019-quick-response-send.md)
 - [.] Pain: I don't know which popup pills I use and which ones I miss. Nothing records it. [#020](tasks/020-popup-pill-usage.md)
 - [.] Pain: Editing the line I see in the peek is cumbersome. [#021](tasks/021-edit-in-peek.md)
@@ -32,7 +32,6 @@
 
 
 # Inbox
-- Typed text lost: while reading in Ctrl+O mode, the focus was not on the text box, and everything typed was lost.
 - Rename the project from `claude-cli-browser-terminal` to `dx-claude-cli`. Do impact analysis. We have beeing calling our project as ccw. will have to think about it.
 - move divider with keyboard
 - rewinding has been a nightmare since first time I used it, there is no way to figure out where are we stopping, perhaps there is some way that i dont know

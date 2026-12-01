@@ -1,4 +1,4 @@
-Pain: Sending comments to the terminal isn't always safe. When a dialog is open there, the comments land in it.
+- [ ] Pain: Comments can be lost. Send clears them even when the terminal isn't taking input, and a new turn clears unsent ones.
 
 # Comments on every page
 
