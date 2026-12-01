@@ -87,3 +87,11 @@
 - Browser tests through puppeteer and Chrome's CDP, to cover the key combinations. From #027.
 - [.] Pain: Replies don't follow the context and link rules, or the output rules on long paragraphs. Losing the signal is extremely painful. [#029](tasks/029-reply-rules-ignored.md)
 - salvage what might be useful from the scripts project: the one that finds my common replies, so I don't have to type them all the time.
+- limiting my response and fold it. and scroll to top.
+- Review `docs/README-004.md`.
+- Review `docs/Wings.md`.
+- Review `docs/ccw-qa-gems-006.md`.
+- Review `docs/focus-indicator.md`.
+- Review `docs/marketing-advise.md`.
+- Review `docs/working-problems-2026-11-22-first-turns.md`.
+- Clean up `CLAUDE.md`: reduce verbosity, increase clarity.
