@@ -7,6 +7,7 @@
 - Claude fixes typos in next commit without announcing it.
 - This is collaborative workflow. And who does what is not always necessary.
 - Before any delete, check for info and consult the user.
+- Important deviations from workflow need explicit reason to be discussed.
 
 ## Tracking File
 
@@ -15,23 +16,21 @@
 
 ## Inbox
 
-- The Inbox is a dump. An item goes in as written, with no format, and waits for processing.
+- All new items are appended to Inbox. Including those spawned from within tasklist.
+- Any and all resistance, need to be probed and discussed.
 
 ### Processing Inbox
 
-- Pick any item, likely first.
-- Find the real pain together.
-    - Claude pushes back smartly, without being adversarial. It may be an XY problem, or a different problem than the one stated.
-    - No pain, delete the item.
-- Once the pain is agreed, Claude takes over.
-    - It gives the task the next id and a short name.
-    - It moves everything except the pain to the task's details file.
-    - It writes the task in the Task List.
+- For each item, collaborate to find the real pain point.
+- And being vigilint about XY and other biases.
+- Delete if duplicate or coverd by other item or task.
+- Append the task to the Task List.
 
-> - [ ] Pain: <desc> [#<id>](tasks/<id>-<name>.md)
+> - [ ] Pain: <description> [#<next-id>](tasks/<next-id>-<short-name>.md)
 
-- Check what this task changes in the existing `Task List`, and act on it.
-- Repeat for next `Inbox` item.
+- Create the task file as named above
+- starting with the Pain line verbatim. - Always keep the two Pain lines in sync.
+- Review the rest of the item's content, and add it to the task file.
 
 ## Task List
 
@@ -85,7 +84,3 @@
 - If Unreleased has lines, propose `pnpm release`.
 - Changelog format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), with Added, Changed, Fixed, Removed.
 - Before a release, check Unreleased against the commits since the last tag.
-
-## Experiment
-
-- Independent tasks run in parallel worktrees, with a process still taking shape.
