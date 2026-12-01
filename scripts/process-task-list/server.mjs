@@ -1,4 +1,5 @@
-// Dotting the Task List the FVP way, in a browser page. Usage: pnpm fvp, from the project root.
+// Dotting the Task List the FVP way, in a browser page.
+// pnpm process-task-list
 // Each "Dot it" is written to docs/fvp-list.md at once, so nothing is lost if the page or the server stops.
 // Skips live in memory only. A restart asks the skipped tasks again, starting below the last dot.
 import { readFile } from "node:fs/promises";

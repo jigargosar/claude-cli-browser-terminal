@@ -29,6 +29,10 @@
 - `docs/vendor-library-documentation/`: downloaded Claude Code docs and FVP articles.
 - `CHANGELOG.md`: the only release notes, no GitHub Release.
 
+# pnpm scripts
+
+- `process-task-list`: opens a page for dotting the tasks in `docs/fvp-list.md`.
+
 # Working in this repo
 
 - Never ever start implementing before its task in `docs/fvp-list.md` has a `Pain:` line.
