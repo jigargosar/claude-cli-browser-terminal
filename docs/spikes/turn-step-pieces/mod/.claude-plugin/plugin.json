@@ -1,0 +1,5 @@
+{
+  "name": "spike-turn-step-pieces",
+  "version": "0.0.1",
+  "description": "Spike: log the shape of each turn.step piece and the finished result, to learn where a reply can be stripped before display."
+}

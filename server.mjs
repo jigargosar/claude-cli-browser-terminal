@@ -335,6 +335,13 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(204).end();
     return;
   }
+  // A line for the page's pet, posted by the mod in docs/spikes/turn-step-pieces.
+  if (req.method === "POST" && req.url === `${sessionPath}/pet`) {
+    const { text } = await readBody(req);
+    broadcast(JSON.stringify({ t: "pet", text }));
+    res.writeHead(204).end();
+    return;
+  }
   if (req.method === "POST" && req.url === "/refs/resolve") {
     return refsRequest(res, async () => {
       const { refs } = await readBody(req);
