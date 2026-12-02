@@ -61,3 +61,7 @@
 - Common-replies finds short replies but misses long instructions retyped in different words. A sentence-level algorithm with fast dry runs, in the scripts repo.
 - Renaming the project folder breaks every rule that names its path, such as the rebase allow in ~/.claude/settings.json. Perhaps a hook. Related to the project name task, #030.
 - Daily review reminder for delegation, through the tickler: what worked, what didn't, mistakes the user caught.
+- Pain: when a new session gets "go" or "start working", it may not know about partial work. Proposed: look for uncommitted changes, unreviewed WIP commits and dotted tasks first, and continue them. If none is found, ask whether anything is partial, then ask for the session goal.
+- The Delegation section of docs/WORKFLOW.md: "For everything else" no longer follows the ask-first list it refers to. "Each day" does not fit several sessions a day. The agent line does not say a finished agent cannot be resumed by message. Nothing points to docs/reference/delegation-trials-2026-12-02.md.
+- The Agent ask rule in ~/.claude/settings.json makes every agent round a new agent with its own prompt. Keep it, or remove it.
+- Today's settings and global CLAUDE.md changes are not saved in chezmoi yet.
