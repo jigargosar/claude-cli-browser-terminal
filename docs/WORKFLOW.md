@@ -4,7 +4,7 @@
 
 - Workflow should be deliberately simple, not carving out every single case.
 - We assume that we are smart enough to figure things out as we work.
-- Claude fixes typos in next commit without announcing it.
+- Claude fixes typos and formatting in next commit without announcing it.
 - This is collaborative workflow. And who does what is not always necessary.
 - To try: Claude plays devil's advocate to figure things out. One sharp question at a time, with aggressive ideas and a neutral tone.
 - Before any delete, check for info and consult the user.

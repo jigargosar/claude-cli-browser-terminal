@@ -53,7 +53,6 @@
     - Example: `timeout 3600 pnpm process-task-list` stops the dotting server mid-pass, and the skips are lost.
 - we need strong indicator of what this window. so any window cleary visible what project is it, and we also choose some color so I dont mistankly type in it. perhaps also write the name of the session.
 - when a response comes, I have to scroll to its start. some button/keyboard shortcut that navigates to start of response.
-- Browser tests through puppeteer and Chrome's CDP, to cover the key combinations. From #027.
 - [.] Pain: Replies don't follow the context and link rules, or the output rules on long paragraphs. Losing the signal is extremely painful. [#029](tasks/029-reply-rules-ignored.md)
 - salvage what might be useful from the scripts project: the one that finds my common replies, so I don't have to type them all the time.
 - limiting my response and fold it. and scroll to top.
