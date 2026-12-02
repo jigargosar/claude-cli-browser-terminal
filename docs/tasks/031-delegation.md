@@ -12,7 +12,7 @@
 1. Done: `"Read(//**/.claude/settings*.json)"` is in `permissions.allow`.
 2. Done: the write block. `"Edit(//**/.claude/settings*.json)"` is in `permissions.deny`. Tested 2026-12-02: edits to the global and the project settings were both denied.
 3. Done: the user removed `Edit(~/.claude/settings.json)` from `permissions.ask`.
-4. Open: push and release gate. Add `"Bash(git push*)"` and `"Bash(pnpm release*)"` to `permissions.deny`.
+4. Open: push and release gate. Add `"Bash(git push*)"` and `"Bash(pnpm release*)"` to `permissions.ask`. Claude never pushes or releases unless the user asks.
 5. Open: auto mode in `~/.claude/settings.json`.
     - Cut "push --follow-tags" from the git line in `autoMode.allow`.
     - Add a `hard_deny` against editing settings files through the shell.
@@ -27,3 +27,11 @@
 - Project settings can deny, but can't grant. Auto mode reads `autoMode` only from `~/.claude/settings.json`.
 - `autoMode` lists must keep `"$defaults"`, or the built-in rules for that list are dropped.
 - `Edit` rules cover every file-changing tool, `Write` included. `Write(...)` rules match nothing.
+
+## Settings log
+
+Every change to `~/.claude/settings.json`, so nothing removed is lost.
+
+- 2026-12-02: added `"Edit(//**/.claude/settings*.json)"` to `permissions.deny`.
+- 2026-12-02: removed `"Edit(~/.claude/settings.json)"` from `permissions.ask`.
+- 2026-12-02: added `"Read(//**/.claude/settings*.json)"` to `permissions.allow`.
