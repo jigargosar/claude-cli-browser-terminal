@@ -31,13 +31,12 @@
 - Rephrase it for readability, keeping all content, so it is easier to judge.
 - Fetch what it mentions, to decide from the source, not recall.
 - Find the real pain together, since an item is often a symptom or a solution.
-- 
-- Watch for XY and other biases, since they hide the real pain.
+    - Watch for XY and other biases, since they hide the real pain.
     - Ask one question at a time: purpose, then context, then the question, so the user needn't hunt.
     - Surface what the user may not see, provoking thought, not pain, so the user stays open.
     - Vary styles, since one style keeps hitting the same blind spot: devil's advocate, challenge the premise, test the solution, who owns it, so what, counterfactual.
 - Keep solutions out, since they anchor both of us.
-- Show any item or task that are almost the same.
+- Show any items or tasks that are almost the same, so the user can merge or delete them.
 - Append the task to the Task List, so it gets dotted:
 
 > - [ ] Pain: <description> [#<next-id>](tasks/<next-id>-<short-name>.md)
