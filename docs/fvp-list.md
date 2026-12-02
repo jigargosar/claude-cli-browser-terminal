@@ -9,7 +9,7 @@
 - [x] ~~Pain: impossible to view/review line number content when referenced in your reply.~~ [#002](tasks/002-file-refs.md)
 - [ ] Pain: three or four files get modified, and I can't tell which ones or what changed. [#013](tasks/013-modified-files-list.md)
 - [x] ~~Pain: `docs/mods/raw/` holds all of the Claude Code docs, the CLI reference included, so a path to a general doc reads as a mods doc.~~ [#014](tasks/014-mods-raw-docs.md)
-- [ ] Pain: A reply without full context sends me hunting through files, lines and earlier replies before I can respond. I lose momentum. [#015](tasks/015-reference-context.md)
+- [ ] Pain: A reply without full context sends me hunting through files, lines, earlier replies and removed items before I can respond. Each link needs its own peek, and more than one is hard to follow. I lose momentum. [#015](tasks/015-reference-context.md)
 - [.] Pain: Closing expanded internal details is cumbersome. [#016](tasks/016-close-expanded-details.md)
 - [ ] Pain: I can't keep Claude's whole reply in mind, so I approve its actions. Later I find they caused a problem. [#017](tasks/017-approval-fatigue.md)
 - [.] Pain: ccw work keeps me from moving on to QN. Only critical ccw issues should be fixed first. [#018](tasks/018-wrap-up-ccw.md)
@@ -27,13 +27,12 @@
 - [x] ~~Wont Fix: It is not really a problem, and not worth implementing. Pain: F is both jump (find mode) and "Fix it". With the grid open, an F meant to jump presses "Fix it".~~ [#026](tasks/026-f-key-conflict.md)
 - [x] ~~Pain: details are everywhere, and the IDE can't fold, search or edit the tracking file without friction.~~ [#005](tasks/005-task-list-view.md)
 - [x] ~~Pain: Navigating links in the peek and the reading pane either doesn't work or requires the mouse.~~ [#027](tasks/027-link-navigation.md)
-- [ ] Pain: Pane traversal is frustrating. It uses a poor shortcut. [#028](tasks/028-pane-traversal.md)
+- [ ] Pain: Pane traversal is frustrating. It uses a poor shortcut, focus doesn't move to the reading pane after I send a response, and the divider can't be moved with the keyboard. [#028](tasks/028-pane-traversal.md)
 - [ ] Pain: The name `claude-cli-browser-terminal` doesn't say what the project is about. [#030](tasks/030-project-name.md)
 
 
 
 # Inbox
-- move divider with keyboard
 - rewinding has been a nightmare since first time I used it, there is no way to figure out where are we stopping, perhaps there is some way that i dont know
 - need recommendation button for quick comments. ( copy edit/restructure/rephrase , decrease noise by removing verbosity increase signal wit clarity para and link rule basically a reminder for rest of session + re-reply with this applied)
     - salvage what might be useful from the scripts project: the one that finds my common replies, so I don't have to type them all the time.
@@ -53,10 +52,6 @@
 - when a response comes, I have to scroll to its start. some button/keyboard shortcut that navigates to start of response.
     - limiting my response and fold it. and scroll to top.
 - [.] Pain: Replies don't follow the context and link rules, or the output rules on long paragraphs. Losing the signal is extremely painful. [#029](tasks/029-reply-rules-ignored.md)
-- shorten link names in replies.
+- Pain: Links in replies are hard to read. Their names are long, they sit apart from the prose, and every kind of link looks the same.
 - bug: points starting with a link don't select the line.
 - bug: with the keyboard, a comment on an already commented range is added as a new comment. With the mouse, the existing one opens. Both should edit the existing comment.
-- links in replies should sit inside the prose, the way the web links words, not as separate labels.
-- A reply sometimes can't point to a removed item, so its content and context must be carried forward. Inline, that is too much noise. Perhaps a different-looking link, with the content shown on hover or similar, so the context is there.
-- After a response is sent to Claude, switch focus to the reading pane.
-- Use colors to distinguish an item link, a task link and an unreferenceable link.
