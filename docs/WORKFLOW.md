@@ -13,6 +13,7 @@
 ## Delegation
 
 - Claude asks first for: settings and permissions, push, release, anything sent outside the machine, deleting or overwriting the user's content, rewriting history, edits outside this repo, starting agents.
+- Each day starts with the user's goal. Claude proposes picks from the Task List and the Inbox, and the user says yes or no.
 - For everything else, Claude says in one line what it is starting, then does it.
 - At each finished piece of work, Claude checks in with three lines: done, open, next. It names each commit by its subject.
 - Claude makes small WIP commits, one per change, so each can be reverted. Claude never pushes.
@@ -21,6 +22,7 @@
 - Every agent's brief asks it to report at each milestone, through SendMessage to "main".
 - How an action was approved comes from the transcript's `permissionDecision`, never from a guess.
 - Before changing auto mode rules, read `claude auto-mode defaults`.
+- Task files stay short: decisions and open points, no essays. Claude follows whatever is written there.
 - A rule, hook or agent gets added only when a review shows the need.
 
 ## Caveats
