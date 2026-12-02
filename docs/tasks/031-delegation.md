@@ -1,0 +1,27 @@
+- [ ] Pain: I can't delegate work to Claude without watching every step. I fear drift, and every session starts from square one.
+
+- Goal: finish the steps needed to delegate. Everything else stays parked until then.
+- The user's wishes for this live in `inbox.local.md`, git-ignored. No session loads it, so read it before working on this task.
+- Claude can't edit settings files, so the user applies every settings change. Claude proposes one change at a time, with line numbers.
+
+## Steps
+
+0. Done: trust split. Claude asks first for critical things, gives a one-line heads-up before acting otherwise, and reports with commit subjects. Recorded in `inbox.local.md`.
+1. Open: in `~/.claude/settings.json`, add `"Read(//**/.claude/settings*.json)"` to `permissions.allow`.
+2. Done: the write block. `"Edit(//**/.claude/settings*.json)"` is in `permissions.deny`. Tested 2026-12-02: edits to the global and the project settings were both denied.
+3. Done: the user removed `Edit(~/.claude/settings.json)` from `permissions.ask`.
+4. Open: push and release gate. Add `"Bash(git push*)"` and `"Bash(pnpm release*)"` to `permissions.deny`.
+5. Open: auto mode in `~/.claude/settings.json`.
+    - Cut "push --follow-tags" from the git line in `autoMode.allow`.
+    - Add a `hard_deny` against editing settings files through the shell.
+    - Allow rebase in this project only, as a prose rule naming the folder.
+    - Run `claude auto-mode critique`.
+6. Open: rewrite `docs/WORKFLOW.md` for delegation, from `inbox.local.md`.
+7. Open: a process-check agent with a token budget.
+8. Open: a daily review reminder through the tickler.
+
+## Facts
+
+- Project settings can deny, but can't grant. Auto mode reads `autoMode` only from `~/.claude/settings.json`.
+- `autoMode` lists must keep `"$defaults"`, or the built-in rules for that list are dropped.
+- `Edit` rules cover every file-changing tool, `Write` included. `Write(...)` rules match nothing.
