@@ -18,10 +18,10 @@
 - [x] ~~Pain: A quick response needs an extra click to send. The popup's shortcut saves and sends at once.~~ [#019](tasks/019-quick-response-send.md)
 - [.] Pain: I don't know which popup pills I use and which ones I miss. Nothing records it. [#020](tasks/020-popup-pill-usage.md)
 - [.] Pain: Editing the line I see in the peek is cumbersome. [#021](tasks/021-edit-in-peek.md)
-- [ ] Pain: No vim bindings in peek or pane, very inconvinent. (can code mirror help) [#022](tasks/022-vim-bindings.md)
+- [ ] Pain: No vim bindings in peek or pane, very inconvenient. (can code mirror help) [#022](tasks/022-vim-bindings.md)
 - [ ] Pain: I suspect we write custom code that CodeMirror already solves. [#023](tasks/023-codemirror-reuse.md)
 - [ ] Pain: Response formatting is poor. The markdown code blocks are horrible. [#024](tasks/024-response-formatting.md)
-- [ ] Inbox Prossing (exempt from pain poiny)
+- [ ] Inbox Processing (exempt from pain point)
 - [ ] Weeding (exempt from pain point)
 - [x] ~~Pain: urgent. The file peek hides the popup, so I can't see what is being typed.~~ [#025](tasks/025-peek-hides-popup.md)
 - [x] ~~Wont Fix: It is not really a problem, and not worth implementing. Pain: F is both jump (find mode) and "Fix it". With the grid open, an F meant to jump presses "Fix it".~~ [#026](tasks/026-f-key-conflict.md)
@@ -30,6 +30,8 @@
 - [ ] Pain: Pane traversal is frustrating. It uses a poor shortcut, focus doesn't move to the reading pane after I send a response, and the divider can't be moved with the keyboard. [#028](tasks/028-pane-traversal.md)
 - [ ] Pain: The name `claude-cli-browser-terminal` doesn't say what the project is about. [#030](tasks/030-project-name.md)
 - [x] ~~Pain: Every session starts from square one, because plans and decisions aren't recorded where the next session finds them. Second, I can't delegate work to Claude without watching every step, and I fear drift.~~ [#031](tasks/031-delegation.md)
+- [x] ~~Pain: Claude adds unasked connections to other items, and when naming a mistake it adds reasons and conclusions.~~ [#007](tasks/007-unasked-connections.md)
+- [.] Pain: Replies don't follow the context and link rules, or the output rules on long paragraphs. Losing the signal is extremely painful. Claude also adds unasked connections to other items, and when naming a mistake it adds reasons and conclusions. [#029](tasks/029-reply-rules-ignored.md)
 
 
 
@@ -42,7 +44,6 @@
 - Some text on the page can't be selected like the rest. In the last reply, my message from the previous turn, shown at the top, gets no F hints, and click doesn't select a sentence, though mouse selection works. Points that start with a link don't select the line. Check everything the rest of the page supports, then fix the gaps.
 - Static app info, written into the code at release: version, changelog with Unreleased, known issues, and help such as the keyboard shortcuts.
     - Pain: in another project I can't tell whether its ccw copy is stale, what it is missing, or which keyboard shortcuts it has and what they do.
-- [x] ~~Pain: Claude adds unasked connections to other items, and when naming a mistake it adds reasons and conclusions.~~ [#007](tasks/007-unasked-connections.md)
 - Pain: xterm displays the file write diff, which adds too much friction, especially I have to keep resizing it. 
 - Time box for long tool runs: a hook counts calls and minutes, and stops the run with a report at the limit. From [#003](tasks/003-collaboration.md), item 6.
     - Time limits on background commands, when do they help?
@@ -50,7 +51,6 @@
 - wat?: Banner in the page when Claude refuses a message, so it can be resent. From [#003](tasks/003-collaboration.md), item 7.
 - when a response comes, I have to scroll to its start. some button/keyboard shortcut that navigates to start of response.
     - limiting my response and fold it. and scroll to top.
-- [.] Pain: Replies don't follow the context and link rules, or the output rules on long paragraphs. Losing the signal is extremely painful. Claude also adds unasked connections to other items, and when naming a mistake it adds reasons and conclusions. [#029](tasks/029-reply-rules-ignored.md)
 - Pain: Links in replies are hard to read. Their names are long, they sit apart from the prose, and every kind of link looks the same.
 - bug: with the keyboard, a comment on an already commented range is added as a new comment. With the mouse, the existing one opens. Both should edit the existing comment.
 - Workflow: processing the Inbox can use any technique: quick delete, quick Someday/Maybe, merges, then one item at a time. An Inbox item can carry solutions after its pain, since it isn't a task yet. Whether it is worth doing gets challenged once it grows into a task.
