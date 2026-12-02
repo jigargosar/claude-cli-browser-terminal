@@ -36,23 +36,23 @@
 - move divider with keyboard
 - rewinding has been a nightmare since first time I used it, there is no way to figure out where are we stopping, perhaps there is some way that i dont know
 - need recommendation button for quick comments. ( copy edit/restructure/rephrase , decrease noise by removing verbosity increase signal wit clarity para and link rule basically a reminder for rest of session + re-reply with this applied)
+    - salvage what might be useful from the scripts project: the one that finds my common replies, so I don't have to type them all the time.
 - Dynamic info about the running session: where it runs, the project, and the session details the statusline shows.
     - need to be able distinguish which session/project I am working on. the project name and color in terminal doesnt help, we need something in UI.
+    - we need strong indicator of what this window. so any window cleary visible what project is it, and we also choose some color so I dont mistankly type in it. perhaps also write the name of the session.
 - when running commands intermediate actions are not visible in the page. no signal of direction.
+    - The intermideate claude processing might take some time to complete. Meanwhile I want to see, thinking blocks clearly. UX Friendly
 - The markdown code blocks are horrible.
 - users responces should behave same as your response, i.e. f for hilighting a sentense, and ability to response
-- The intermideate claude processing might take some time to complete. Meanwhile I want to see, thinking blocks clearly. UX Friendly
 - Static app info, written into the code at release: version, changelog with Unreleased, known issues, and help such as the keyboard shortcuts.
     - Pain: in another project I can't tell whether its ccw copy is stale, or what it is missing.
 - Pain: Claude adds unasked connections to other items, and when naming a mistake it adds reasons and conclusions. [#007](tasks/007-unasked-connections.md)
 - Pain: xterm displays the file write diff, which adds too much friction, especially I have to keep resizing it. 
 - Ask before irreversible actions: deleting branches or worktrees, rewriting git history, releasing, publishing, sending data outside. From [#003](tasks/003-collaboration.md), item 1.
 - Time box for long tool runs: a hook counts calls and minutes, and stops the run with a report at the limit. From [#003](tasks/003-collaboration.md), item 6.
+    - Time limits on background commands, when do they help?
+        - Example: `timeout 3600 pnpm process-task-list` stops the dotting server mid-pass, and the skips are lost.
 - wat?: Banner in the page when Claude refuses a message, so it can be resent. From [#003](tasks/003-collaboration.md), item 7.
-- Time limits on background commands, when do they help?
-    - Example: `timeout 3600 pnpm process-task-list` stops the dotting server mid-pass, and the skips are lost.
-- we need strong indicator of what this window. so any window cleary visible what project is it, and we also choose some color so I dont mistankly type in it. perhaps also write the name of the session.
 - when a response comes, I have to scroll to its start. some button/keyboard shortcut that navigates to start of response.
+    - limiting my response and fold it. and scroll to top.
 - [.] Pain: Replies don't follow the context and link rules, or the output rules on long paragraphs. Losing the signal is extremely painful. [#029](tasks/029-reply-rules-ignored.md)
-- salvage what might be useful from the scripts project: the one that finds my common replies, so I don't have to type them all the time.
-- limiting my response and fold it. and scroll to top.
