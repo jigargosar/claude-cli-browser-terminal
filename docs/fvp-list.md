@@ -28,11 +28,11 @@
 - [x] ~~Pain: details are everywhere, and the IDE can't fold, search or edit the tracking file without friction.~~ [#005](tasks/005-task-list-view.md)
 - [x] ~~Pain: Navigating links in the peek and the reading pane either doesn't work or requires the mouse.~~ [#027](tasks/027-link-navigation.md)
 - [ ] Pain: Pane traversal is frustrating. It uses a poor shortcut. [#028](tasks/028-pane-traversal.md)
+- [ ] Pain: The name `claude-cli-browser-terminal` doesn't say what the project is about. [#030](tasks/030-project-name.md)
 
 
 
 # Inbox
-- Rename the project from `claude-cli-browser-terminal` to `dx-claude-cli`. Do impact analysis. We have beeing calling our project as ccw. will have to think about it.
 - move divider with keyboard
 - rewinding has been a nightmare since first time I used it, there is no way to figure out where are we stopping, perhaps there is some way that i dont know
 - need recommendation button for quick comments. ( copy edit/restructure/rephrase , decrease noise by removing verbosity increase signal wit clarity para and link rule basically a reminder for rest of session + re-reply with this applied)

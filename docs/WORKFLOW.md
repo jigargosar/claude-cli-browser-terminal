@@ -27,6 +27,7 @@
 
 ### Processing Inbox
 
+- Present every write from the steps below together, and make them only once confirmed, so the user approves all changes at once.
 - Do the item now if it takes under two minutes, since tracking costs more.
 - Rephrase it for readability, keeping all content, so it is easier to judge.
 - Fetch what it mentions, to decide from the source, not recall.
@@ -41,9 +42,11 @@
 
 > - [ ] Pain: <description> [#<next-id>](tasks/<next-id>-<short-name>.md)
 
-- Create the task file as named above, starting with the same Pain line minus the link, so it reads on its own.
+- Create the task file as named above.
+- Starting with the same Pain line minus the link, so it reads on its own.
 - Keep both Pain lines in sync, so list and file agree.
-- Analyze the rest of the item, advise, then append it to the task file, so nothing is lost.
+- Figure out what goes in task file. Present and confirm
+- Then append it to the task file, so nothing is lost.
 
 ## Task List
 
