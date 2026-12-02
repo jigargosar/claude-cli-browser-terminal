@@ -9,7 +9,7 @@
 ## Steps
 
 0. Done: trust split. Claude asks first for critical things, gives a one-line heads-up before acting otherwise, and reports with commit subjects. Recorded in `inbox.local.md`.
-1. Open: in `~/.claude/settings.json`, add `"Read(//**/.claude/settings*.json)"` to `permissions.allow`.
+1. Done: `"Read(//**/.claude/settings*.json)"` is in `permissions.allow`.
 2. Done: the write block. `"Edit(//**/.claude/settings*.json)"` is in `permissions.deny`. Tested 2026-12-02: edits to the global and the project settings were both denied.
 3. Done: the user removed `Edit(~/.claude/settings.json)` from `permissions.ask`.
 4. Open: push and release gate. Add `"Bash(git push*)"` and `"Bash(pnpm release*)"` to `permissions.deny`.
