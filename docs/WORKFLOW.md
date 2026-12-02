@@ -23,7 +23,7 @@
 ## Inbox
 
 - All new items are appended to Inbox. Including those spawned from within tasklist.
-- Any and all resistance, need to be probed and discussed.
+- If user wants to skip inbox, probe.
 
 ### Processing Inbox
 
