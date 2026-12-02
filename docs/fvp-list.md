@@ -4,7 +4,7 @@
 - [.] Pain: The top of the pane is cluttered. Its navigation blends into the content. The sticky header doesn't show and hide properly, and I'm not sure it's needed. [#009](tasks/009-pane-top-clutter.md)
 - [x] ~~Pain: nothing shows the project's strengths at a glance. Plain screenshots and GIFs are boring, and I close them.~~ [#010](tasks/010-showcase.md)
 - [ ] Pain: I can't send information from an older reply. On older pages, click and F do nothing. Same for my own messages. [#011](tasks/011-older-pages-comments.md)
-- [ ] Pain: The reading pane doesn't show what happens between replies, such as confirmations, responses and retries. I can't tell what is really going on. [#001](tasks/001-response-info.md)
+- [ ] Pain: The reading pane doesn't show what happens between replies, such as confirmations, responses, retries and thinking. I can't tell what is really going on or where it is heading. [#001](tasks/001-response-info.md)
 - [x] ~~Parallel? Pain: the page learns about each conversation row by tailing the transcript file. Is a mod's `session.append` hook faster?~~ [#012](tasks/012-mods-vs-tail.md)
 - [x] ~~Pain: impossible to view/review line number content when referenced in your reply.~~ [#002](tasks/002-file-refs.md)
 - [ ] Pain: three or four files get modified, and I can't tell which ones or what changed. [#013](tasks/013-modified-files-list.md)
@@ -20,7 +20,7 @@
 - [.] Pain: Editing the line I see in the peek is cumbersome. [#021](tasks/021-edit-in-peek.md)
 - [ ] Pain: No vim bindings in peek or pane, very inconvinent. (can code mirror help) [#022](tasks/022-vim-bindings.md)
 - [ ] Pain: I suspect we write custom code that CodeMirror already solves. [#023](tasks/023-codemirror-reuse.md)
-- [ ] Pain: Response formatting is poor. [#024](tasks/024-response-formatting.md)
+- [ ] Pain: Response formatting is poor. The markdown code blocks are horrible. [#024](tasks/024-response-formatting.md)
 - [ ] Inbox Prossing (exempt from pain poiny)
 - [ ] Weeding (exempt from pain point)
 - [x] ~~Pain: urgent. The file peek hides the popup, so I can't see what is being typed.~~ [#025](tasks/025-peek-hides-popup.md)
@@ -40,10 +40,7 @@
 - Dynamic info about the running session: where it runs, the project, and the session details the statusline shows.
     - need to be able distinguish which session/project I am working on. the project name and color in terminal doesnt help, we need something in UI.
     - we need strong indicator of what this window. so any window cleary visible what project is it, and we also choose some color so I dont mistankly type in it. perhaps also write the name of the session.
-- when running commands intermediate actions are not visible in the page. no signal of direction.
-    - The intermideate claude processing might take some time to complete. Meanwhile I want to see, thinking blocks clearly. UX Friendly
-- The markdown code blocks are horrible.
-- users responces should behave same as your response, i.e. f for hilighting a sentense, and ability to response
+- In the last reply, my message from the previous turn, shown at the top, doesn't behave like the rest of the page. F hints don't reach it. Mouse selection works, but click doesn't select a sentence. Check everything the rest of the page supports, then fix the gaps.
 - Static app info, written into the code at release: version, changelog with Unreleased, known issues, and help such as the keyboard shortcuts.
     - Pain: in another project I can't tell whether its ccw copy is stale, or what it is missing.
 - Pain: Claude adds unasked connections to other items, and when naming a mistake it adds reasons and conclusions. [#007](tasks/007-unasked-connections.md)
@@ -59,3 +56,5 @@
 - shorten link names in replies.
 - bug: points starting with a link don't select the line.
 - bug: with the keyboard, a comment on an already commented range is added as a new comment. With the mouse, the existing one opens. Both should edit the existing comment.
+- links in replies should sit inside the prose, the way the web links words, not as separate labels.
+- A reply sometimes can't point to a removed item, so its content and context must be carried forward. Inline, that is too much noise. Perhaps a different-looking link, with the content shown on hover or similar, so the context is there.

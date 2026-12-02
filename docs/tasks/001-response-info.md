@@ -1,4 +1,4 @@
-Pain: The reading pane doesn't show what happens between replies, such as confirmations, responses and retries. I can't tell what is really going on.
+Pain: The reading pane doesn't show what happens between replies, such as confirmations, responses, retries and thinking. I can't tell what is really going on or where it is heading.
 
 # Plan: choose which entry types show in comment pane
 
