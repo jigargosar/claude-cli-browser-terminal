@@ -56,3 +56,6 @@
 - when a response comes, I have to scroll to its start. some button/keyboard shortcut that navigates to start of response.
     - limiting my response and fold it. and scroll to top.
 - [.] Pain: Replies don't follow the context and link rules, or the output rules on long paragraphs. Losing the signal is extremely painful. [#029](tasks/029-reply-rules-ignored.md)
+- shorten link names in replies.
+- bug: points starting with a link don't select the line.
+- bug: with the keyboard, a comment on an already commented range is added as a new comment. With the mouse, the existing one opens. Both should edit the existing comment.
