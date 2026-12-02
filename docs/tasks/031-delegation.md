@@ -3,6 +3,7 @@
 - Goal: first, every session picks up where the last one stopped. Second, finish the steps needed to delegate. Everything else stays parked until then.
 - Continuity: at each check-in and before a session ends, Claude updates the Steps below, so they always show what is done and what is next.
 - The user's wishes for this live in `inbox.local.md`, git-ignored. No session loads it, so read it before working on this task.
+- No over-engineering. A hook, gate or agent is added only when a review shows a written rule failing. Trust and machinery grow together, slowly.
 - Claude can't edit settings files, so the user applies every settings change. Claude proposes one change at a time, with line numbers.
 
 ## Steps
@@ -18,7 +19,7 @@
     - Allow rebase in this project only, as a prose rule naming the folder.
     - Run `claude auto-mode critique`.
 6. Open: rewrite `docs/WORKFLOW.md` for delegation, from `inbox.local.md`.
-7. Open: a process-check agent with a token budget.
+7. Later, only if reviews show drift: a process-check agent with a token budget. Also later, only if the `CLAUDE.md` pointer gets missed: a SessionStart hook.
 8. Open: a daily review reminder through the tickler.
 
 ## Facts
