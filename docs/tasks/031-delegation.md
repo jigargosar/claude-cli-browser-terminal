@@ -44,3 +44,6 @@ Every change to `~/.claude/settings.json`, so nothing removed is lost.
 - 2026-12-02: added `autoMode.hard_deny` with `"$defaults"` and a rule against editing settings files by any means.
 - 2026-12-02: backed up the settings as `~/.claude/settings.json.v3.bak`.
 - 2026-12-02: removed `"Bash(start:*)"`, `"Bash(pnpm add:*)"` and `"Bash(claude mcp *)"` from `permissions.allow`, so the auto mode classifier judges them.
+- 2026-12-02: backed up the settings as `~/.claude/settings.json.v4.bak`.
+- 2026-12-02: auto mode cleanup. `allow` lost git add, gh read-only and rebase, and curl was rewritten. `soft_deny` lost rm and push, and rclone and taskkill were rewritten in prose. The BOM is gone.
+- 2026-12-02: backed up the settings as `~/.claude/settings.json.v5.bak`.
