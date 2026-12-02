@@ -58,3 +58,5 @@
 - bug: with the keyboard, a comment on an already commented range is added as a new comment. With the mouse, the existing one opens. Both should edit the existing comment.
 - links in replies should sit inside the prose, the way the web links words, not as separate labels.
 - A reply sometimes can't point to a removed item, so its content and context must be carried forward. Inline, that is too much noise. Perhaps a different-looking link, with the content shown on hover or similar, so the context is there.
+- After a response is sent to Claude, switch focus to the reading pane.
+- Use colors to distinguish an item link, a task link and an unreferenceable link.
