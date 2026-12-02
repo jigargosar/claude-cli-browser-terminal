@@ -80,4 +80,3 @@
 - Review `docs/working-problems-2026-11-22-first-turns.md`.
 - Clean up `CLAUDE.md`: reduce verbosity, increase clarity.
 - Restructure `docs/WORKFLOW.md`. Perhaps definitions first, then steps.
-- Someday/maybe list, as in GTD: park items you don't want to delete or process now. Review them now and then.

@@ -15,10 +15,10 @@
 1. Cleanup pending of this file.
 2. Older files don't follow this workflow.
 
-## Tracking File
+## Tracking Files
 
-- The file is `docs/fvp-list.md`.
-- It has two sections, in order: `# Task List`, `# Inbox`.
+- `docs/fvp-list.md` holds two sections, in order: `# Task List`, `# Inbox`.
+- `docs/someday-maybe.md` parks anything the user wants neither to delete nor to promote, at any time, so it isn't lost.
 
 ## Inbox
 
