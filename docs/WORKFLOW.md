@@ -27,22 +27,23 @@
 
 ### Processing Inbox
 
-- If an item takes under two minutes, do it now.
-- Before deciding, Claude rephrases the item for readability, without losing content. Claude also fetches what it mentions.
-- For each item, collaborate to find the real pain point.
-    - Claude asks one question at a time: purpose first, then the relevant content, then the question.
-    - Questions elicit what the user might not be aware of. They provoke thought, not pain.
-    - Vary styles: devil's advocate, challenge the premise, test the solution, who owns it, so what, counterfactual.
-- Keep solutions out. A solution anchors both of us.
-- And being vigilant about XY and other biases.
-- Delete if duplicate or covered by other item or task.
-- Append the task to the Task List.
+- Do it now if it takes under two minutes, since tracking costs more.
+- Rephrase it for readability, keeping all content, so it is easier to judge.
+- Fetch what it mentions, to decide from the source, not recall.
+- Watch for XY and other biases, since they hide the real pain.
+- Find the real pain together, since an item is often a symptom or a solution.
+    - Ask one question at a time: purpose, then context, then the question, so the user needn't hunt.
+    - Surface what the user may not see, provoking thought, not pain.
+    - Vary styles, since one style keeps hitting the same blind spot: devil's advocate, challenge the premise, test the solution, who owns it, so what, counterfactual.
+- Delete duplicates and covered items, so each pain lives in one place.
+- Append the task to the Task List:
 
 > - [ ] Pain: <description> [#<next-id>](tasks/<next-id>-<short-name>.md)
 
-- Create the task file as named above. It starts with the same Pain line, without the link.
-- Always keep the two Pain lines in sync.
-- Review the rest of the item's content, and add it to the task file.
+- Create the task file as named above, starting with the same Pain line minus the link, so it reads on its own.
+- Keep both Pain lines in sync, so list and file agree.
+- Analye rest of the item, then advise.
+- Append to Task List
 
 ## Task List
 
