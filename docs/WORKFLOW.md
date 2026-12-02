@@ -27,23 +27,24 @@
 
 ### Processing Inbox
 
-- Do it now if it takes under two minutes, since tracking costs more.
+- Do the item now if it takes under two minutes, since tracking costs more.
 - Rephrase it for readability, keeping all content, so it is easier to judge.
 - Fetch what it mentions, to decide from the source, not recall.
-- Watch for XY and other biases, since they hide the real pain.
 - Find the real pain together, since an item is often a symptom or a solution.
+- 
+- Watch for XY and other biases, since they hide the real pain.
     - Ask one question at a time: purpose, then context, then the question, so the user needn't hunt.
-    - Surface what the user may not see, provoking thought, not pain.
+    - Surface what the user may not see, provoking thought, not pain, so the user stays open.
     - Vary styles, since one style keeps hitting the same blind spot: devil's advocate, challenge the premise, test the solution, who owns it, so what, counterfactual.
-- Delete duplicates and covered items, so each pain lives in one place.
-- Append the task to the Task List:
+- Keep solutions out, since they anchor both of us.
+- Show any item or task that are almost the same.
+- Append the task to the Task List, so it gets dotted:
 
 > - [ ] Pain: <description> [#<next-id>](tasks/<next-id>-<short-name>.md)
 
 - Create the task file as named above, starting with the same Pain line minus the link, so it reads on its own.
 - Keep both Pain lines in sync, so list and file agree.
-- Analye rest of the item, then advise.
-- Append to Task List
+- Analyze the rest of the item, advise, then append it to the task file, so nothing is lost.
 
 ## Task List
 
