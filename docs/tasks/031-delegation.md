@@ -42,3 +42,5 @@ Every change to `~/.claude/settings.json`, so nothing removed is lost.
 - 2026-12-02: added to `autoMode.allow`: rebasing local, unpushed branches in this project only.
 - 2026-12-02: added to `autoMode.soft_deny`: pushing or releasing in any form, unless the user's message asks for it.
 - 2026-12-02: added `autoMode.hard_deny` with `"$defaults"` and a rule against editing settings files by any means.
+- 2026-12-02: backed up the settings as `~/.claude/settings.json.v3.bak`.
+- 2026-12-02: removed `"Bash(start:*)"`, `"Bash(pnpm add:*)"` and `"Bash(claude mcp *)"` from `permissions.allow`, so the auto mode classifier judges them.
