@@ -19,7 +19,7 @@
 - `server.mjs`: runs claude in a pseudo-terminal and sends what claude prints to the one browser tab.
 - `web/`: the page.
 - `published-versions/`: release tarballs. The install command in `README.md` points here.
-- `docs/WORKFLOW.md`: workflow, releasing.
+- @docs/WORKFLOW.md: workflow, releasing.
 - `docs/fvp-list.md`: tasks.
 - `docs/tasks/`: details files, one per item, `<number>-<name>.md`.
 - `docs/reference/`: research kept for reference, not tied to a task.
