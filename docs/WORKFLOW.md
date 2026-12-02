@@ -27,13 +27,13 @@
 
 ### Processing Inbox
 
-- Present every write from the steps below together, and make them only once confirmed, so the user approves all changes at once.
+- Present every write from the steps below together, each with its location, removed text struck through and added text in bold, and make them only once we confirm them together, so the user approves all changes at once.
 - Do the item now if it takes under two minutes, since tracking costs more.
 - Rephrase it for readability, keeping all content, so it is easier to judge.
 - Fetch what it mentions, to decide from the source, not recall.
 - Find the real pain together, since an item is often a symptom or a solution.
     - Watch for XY and other biases, since they hide the real pain.
-    - Ask one question at a time: purpose, then context, then the question, so the user needn't hunt.
+    - Ask one question at a time, as three short lines: purpose, context, question, so the user needn't hunt.
     - Surface what the user may not see, provoking thought, not pain, so the user stays open.
     - Vary styles, since one style keeps hitting the same blind spot: devil's advocate, challenge the premise, test the solution, who owns it, so what, counterfactual.
 - Keep solutions out, since they anchor both of us.
@@ -43,10 +43,10 @@
 > - [ ] Pain: <description> [#<next-id>](tasks/<next-id>-<short-name>.md)
 
 - Create the task file as named above.
-- Starting with the same Pain line minus the link, so it reads on its own.
+- Start it with the Task List line verbatim, minus the link, so it reads on its own.
 - Keep both Pain lines in sync, so list and file agree.
-- Figure out what goes in task file. Present and confirm
-- Then append it to the task file, so nothing is lost.
+- Process the Inbox line's extra content and any info the task needs, as known now. Present it, and add it to the task file once we confirm together, so nothing is lost.
+- Delete the item from the Inbox, so it isn't processed twice.
 
 ## Task List
 
