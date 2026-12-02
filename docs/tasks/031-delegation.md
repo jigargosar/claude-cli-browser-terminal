@@ -25,6 +25,7 @@
 ## Facts
 
 - Project settings can deny, but can't grant. Auto mode reads `autoMode` only from `~/.claude/settings.json`.
+- Before adding or changing an `autoMode` rule, read the built-in rules with `claude auto-mode defaults`. They hold 16 allow exceptions, 72 soft blocks and 1 hard block. A custom rule that repeats or collides with a built-in causes trouble.
 - `autoMode` lists must keep `"$defaults"`, or the built-in rules for that list are dropped.
 - `Edit` rules cover every file-changing tool, `Write` included. `Write(...)` rules match nothing.
 
