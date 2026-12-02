@@ -29,7 +29,7 @@
 - [x] ~~Pain: Navigating links in the peek and the reading pane either doesn't work or requires the mouse.~~ [#027](tasks/027-link-navigation.md)
 - [ ] Pain: Pane traversal is frustrating. It uses a poor shortcut, focus doesn't move to the reading pane after I send a response, and the divider can't be moved with the keyboard. [#028](tasks/028-pane-traversal.md)
 - [ ] Pain: The name `claude-cli-browser-terminal` doesn't say what the project is about. [#030](tasks/030-project-name.md)
-- [ ] Pain: I can't delegate work to Claude without watching every step. I fear drift, and every session starts from square one. [#031](tasks/031-delegation.md)
+- [ ] Pain: Every session starts from square one, because plans and decisions aren't recorded where the next session finds them. Second, I can't delegate work to Claude without watching every step, and I fear drift. [#031](tasks/031-delegation.md)
 
 
 

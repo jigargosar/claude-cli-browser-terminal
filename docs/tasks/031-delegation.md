@@ -1,6 +1,7 @@
-- [ ] Pain: I can't delegate work to Claude without watching every step. I fear drift, and every session starts from square one.
+- [ ] Pain: Every session starts from square one, because plans and decisions aren't recorded where the next session finds them. Second, I can't delegate work to Claude without watching every step, and I fear drift.
 
-- Goal: finish the steps needed to delegate. Everything else stays parked until then.
+- Goal: first, every session picks up where the last one stopped. Second, finish the steps needed to delegate. Everything else stays parked until then.
+- Continuity: at each check-in and before a session ends, Claude updates the Steps below, so they always show what is done and what is next.
 - The user's wishes for this live in `inbox.local.md`, git-ignored. No session loads it, so read it before working on this task.
 - Claude can't edit settings files, so the user applies every settings change. Claude proposes one change at a time, with line numbers.
 

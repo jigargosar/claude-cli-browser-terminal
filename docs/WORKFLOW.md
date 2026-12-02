@@ -14,7 +14,7 @@
 
 1. Cleanup pending of this file.
 2. Older files don't follow this workflow.
-3. In progress: delegation setup. Read `docs/tasks/031-delegation.md` first, and follow its steps before anything else.
+3. In progress: session continuity, then delegation. Read `docs/tasks/031-delegation.md` first, and follow its steps before anything else.
 
 ## Tracking Files
 
