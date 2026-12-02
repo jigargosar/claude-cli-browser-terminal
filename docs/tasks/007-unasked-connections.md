@@ -1,6 +1,10 @@
-# 007 Unasked connections
+~~Pain: Claude adds unasked connections to other items, and when naming a mistake it adds reasons and conclusions.~~
 
-Pain: Claude adds unasked connections to other items, and when naming a mistake it adds reasons and conclusions.
+Closed: 2026-12-02
+
+Merged into #029, the reply rules ignored task.
+
+# 007 Unasked connections
 
 - Seen 2026-11-26: a reply tied the code block rendering to an Inbox item, and explained why a line was noise. The explanation was itself wrong and added more noise.
 - Draft for `~/.claude/CLAUDE.md`:

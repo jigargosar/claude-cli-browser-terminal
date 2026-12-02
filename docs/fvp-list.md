@@ -38,10 +38,10 @@
 - Dynamic info about the running session: where it runs, the project, and the session details the statusline shows.
     - need to be able distinguish which session/project I am working on. the project name and color in terminal doesnt help, we need something in UI.
     - we need strong indicator of what this window. so any window cleary visible what project is it, and we also choose some color so I dont mistankly type in it. perhaps also write the name of the session.
-- In the last reply, my message from the previous turn, shown at the top, doesn't behave like the rest of the page. F hints don't reach it. Mouse selection works, but click doesn't select a sentence. Check everything the rest of the page supports, then fix the gaps.
+- Some text on the page can't be selected like the rest. In the last reply, my message from the previous turn, shown at the top, gets no F hints, and click doesn't select a sentence, though mouse selection works. Points that start with a link don't select the line. Check everything the rest of the page supports, then fix the gaps.
 - Static app info, written into the code at release: version, changelog with Unreleased, known issues, and help such as the keyboard shortcuts.
     - Pain: in another project I can't tell whether its ccw copy is stale, what it is missing, or which keyboard shortcuts it has and what they do.
-- Pain: Claude adds unasked connections to other items, and when naming a mistake it adds reasons and conclusions. [#007](tasks/007-unasked-connections.md)
+- [x] ~~Pain: Claude adds unasked connections to other items, and when naming a mistake it adds reasons and conclusions.~~ [#007](tasks/007-unasked-connections.md)
 - Pain: xterm displays the file write diff, which adds too much friction, especially I have to keep resizing it. 
 - Time box for long tool runs: a hook counts calls and minutes, and stops the run with a report at the limit. From [#003](tasks/003-collaboration.md), item 6.
     - Time limits on background commands, when do they help?
@@ -49,8 +49,10 @@
 - wat?: Banner in the page when Claude refuses a message, so it can be resent. From [#003](tasks/003-collaboration.md), item 7.
 - when a response comes, I have to scroll to its start. some button/keyboard shortcut that navigates to start of response.
     - limiting my response and fold it. and scroll to top.
-- [.] Pain: Replies don't follow the context and link rules, or the output rules on long paragraphs. Losing the signal is extremely painful. [#029](tasks/029-reply-rules-ignored.md)
+- [.] Pain: Replies don't follow the context and link rules, or the output rules on long paragraphs. Losing the signal is extremely painful. Claude also adds unasked connections to other items, and when naming a mistake it adds reasons and conclusions. [#029](tasks/029-reply-rules-ignored.md)
 - Pain: Links in replies are hard to read. Their names are long, they sit apart from the prose, and every kind of link looks the same.
-- bug: points starting with a link don't select the line.
 - bug: with the keyboard, a comment on an already commented range is added as a new comment. With the mouse, the existing one opens. Both should edit the existing comment.
 - Workflow: processing the Inbox can use any technique: quick delete, quick Someday/Maybe, merges, then one item at a time. An Inbox item can carry solutions after its pain, since it isn't a task yet. Whether it is worth doing gets challenged once it grows into a task.
+    - Merges: closest pairs first, one merge at a time. Each item gets a short paragraph that sums it up, with its link inside: a task links to its task file, an Inbox item to its line. Then a line or two on how they connect. Then the proposed merged text. Claude points out anything tighter. A merge that later shows an overlap can split again.
+    - Never delete a task file. A merged or dropped task closes with a date and a log line in its file.
+    - Figure out a simpler process for merging and closing. Today it feels like playing workflow.
