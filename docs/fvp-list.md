@@ -11,7 +11,7 @@
 - [x] ~~Pain: `docs/mods/raw/` holds all of the Claude Code docs, the CLI reference included, so a path to a general doc reads as a mods doc.~~ [#014](tasks/014-mods-raw-docs.md)
 - [ ] Pain: A reply without full context sends me hunting through files, lines, earlier replies and removed items before I can respond. Each link needs its own peek, and more than one is hard to follow. I lose momentum. [#015](tasks/015-reference-context.md)
 - [.] Pain: Closing expanded internal details is cumbersome. [#016](tasks/016-close-expanded-details.md)
-- [ ] Pain: I can't keep Claude's whole reply in mind, so I approve its actions. Later I find they caused a problem. [#017](tasks/017-approval-fatigue.md)
+- [ ] Pain: Claude's verbose replies hide the signal, so I can't keep a whole reply in mind, and I approve its actions out of fatigue, even when asked several times. Later I find they caused a problem, some of which can't be undone, such as deleting branches or worktrees, rewriting git history, releasing, publishing or sending data outside. [#017](tasks/017-approval-fatigue.md)
 - [.] Pain: ccw work keeps me from moving on to QN. Only critical ccw issues should be fixed first. [#018](tasks/018-wrap-up-ccw.md)
 - [x] ~~Pain: do we need it? quick read and update. Apply the collaboration plan, `docs/tasks/003-collaboration.md`, the ideas of 2026-11-10 on how the user and Claude work together. Then delete its file.~~ [#003](tasks/003-collaboration.md)
 - [ ] Pain: Comments can be lost. Send clears them even when the terminal isn't taking input, and a new turn clears unsent ones. [#004](tasks/004-comment-send-safety.md)
@@ -34,17 +34,15 @@
 
 # Inbox
 - rewinding has been a nightmare since first time I used it, there is no way to figure out where are we stopping, perhaps there is some way that i dont know
-- need recommendation button for quick comments. ( copy edit/restructure/rephrase , decrease noise by removing verbosity increase signal wit clarity para and link rule basically a reminder for rest of session + re-reply with this applied)
-    - salvage what might be useful from the scripts project: the one that finds my common replies, so I don't have to type them all the time.
+- Pain: When a reply breaks a rule, I type the rule again to get a proper re-reply, since rules alone will never be followed every time. Rules such as copy edit, restructure, rephrase, less verbosity, more clarity, and the paragraph and link rules, as a reminder for the rest of the session. Solutions: popup pills, dedicated buttons, or shortcuts that name the broken rule and ask for a re-reply. Salvage the common-replies finder from the scripts project.
 - Dynamic info about the running session: where it runs, the project, and the session details the statusline shows.
     - need to be able distinguish which session/project I am working on. the project name and color in terminal doesnt help, we need something in UI.
     - we need strong indicator of what this window. so any window cleary visible what project is it, and we also choose some color so I dont mistankly type in it. perhaps also write the name of the session.
 - In the last reply, my message from the previous turn, shown at the top, doesn't behave like the rest of the page. F hints don't reach it. Mouse selection works, but click doesn't select a sentence. Check everything the rest of the page supports, then fix the gaps.
 - Static app info, written into the code at release: version, changelog with Unreleased, known issues, and help such as the keyboard shortcuts.
-    - Pain: in another project I can't tell whether its ccw copy is stale, or what it is missing.
+    - Pain: in another project I can't tell whether its ccw copy is stale, what it is missing, or which keyboard shortcuts it has and what they do.
 - Pain: Claude adds unasked connections to other items, and when naming a mistake it adds reasons and conclusions. [#007](tasks/007-unasked-connections.md)
 - Pain: xterm displays the file write diff, which adds too much friction, especially I have to keep resizing it. 
-- Ask before irreversible actions: deleting branches or worktrees, rewriting git history, releasing, publishing, sending data outside. From [#003](tasks/003-collaboration.md), item 1.
 - Time box for long tool runs: a hook counts calls and minutes, and stops the run with a report at the limit. From [#003](tasks/003-collaboration.md), item 6.
     - Time limits on background commands, when do they help?
         - Example: `timeout 3600 pnpm process-task-list` stops the dotting server mid-pass, and the skips are lost.
@@ -55,3 +53,4 @@
 - Pain: Links in replies are hard to read. Their names are long, they sit apart from the prose, and every kind of link looks the same.
 - bug: points starting with a link don't select the line.
 - bug: with the keyboard, a comment on an already commented range is added as a new comment. With the mouse, the existing one opens. Both should edit the existing comment.
+- Workflow: processing the Inbox can use any technique: quick delete, quick Someday/Maybe, merges, then one item at a time. An Inbox item can carry solutions after its pain, since it isn't a task yet. Whether it is worth doing gets challenged once it grows into a task.

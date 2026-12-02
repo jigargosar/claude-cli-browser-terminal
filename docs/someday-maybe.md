@@ -12,7 +12,6 @@
         - Group: the tools and thoughts between two texts, folded into one line.
         - Phrase grid: the icon buttons at a selection.
         - Comment box: the text box for a comment. Not "comment popup", since "popup" already means both the phrase grid and the comment box.
-- list active kb shortcuts, and what do they do. But why for whom?
 - Key presses have side effects in particular cases. Too many combinations to test by hand. Browser tests through puppeteer and Chrome's CDP, to cover the key combinations. From #027.
 - Peek navigation: scrolling the peek, following its links, going back, and giving it the keys. From #027.
 - Review `docs/README-004.md`.
