@@ -59,3 +59,4 @@
     - Figure out a simpler workflow overall. Today it feels like playing workflow.
 - bug: double-clicking a link in a reply does a single-click word selection, and the popup pills misbehave.
 - Common-replies finds short replies but misses long instructions retyped in different words. A sentence-level algorithm with fast dry runs, in the scripts repo.
+- Renaming the project folder breaks every rule that names its path, such as the rebase allow in ~/.claude/settings.json. Perhaps a hook. Related to the project name task, #030.
