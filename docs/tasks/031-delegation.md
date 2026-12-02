@@ -12,12 +12,12 @@
 1. Done: `"Read(//**/.claude/settings*.json)"` is in `permissions.allow`.
 2. Done: the write block. `"Edit(//**/.claude/settings*.json)"` is in `permissions.deny`. Tested 2026-12-02: edits to the global and the project settings were both denied.
 3. Done: the user removed `Edit(~/.claude/settings.json)` from `permissions.ask`.
-4. Open: push and release gate. Add `"Bash(git push*)"` and `"Bash(pnpm release*)"` to `permissions.ask`. Claude never pushes or releases unless the user asks.
-5. Open: auto mode in `~/.claude/settings.json`.
+4. Done: push gate. `"Bash(git push*)"` and `"Bash(git * push*)"` are in `permissions.ask`. Release has too many forms for rules, so a `soft_deny` covers it. Claude never pushes or releases unless the user asks.
+5. Done, except the critique: auto mode in `~/.claude/settings.json`.
     - Cut "push --follow-tags" from the git line in `autoMode.allow`.
     - Add a `hard_deny` against editing settings files through the shell.
     - Allow rebase in this project only, as a prose rule naming the folder.
-    - Run `claude auto-mode critique`.
+    - Open: run `claude auto-mode critique`. It runs the `claude` CLI, so Claude asks first.
 6. Open: rewrite `docs/WORKFLOW.md` for delegation, from `inbox.local.md`.
 7. Later, only if reviews show drift: a process-check agent with a token budget. Also later, only if the `CLAUDE.md` pointer gets missed: a SessionStart hook.
 8. Open: a daily review reminder through the tickler.
@@ -35,3 +35,9 @@ Every change to `~/.claude/settings.json`, so nothing removed is lost.
 - 2026-12-02: added `"Edit(//**/.claude/settings*.json)"` to `permissions.deny`.
 - 2026-12-02: removed `"Edit(~/.claude/settings.json)"` from `permissions.ask`.
 - 2026-12-02: added `"Read(//**/.claude/settings*.json)"` to `permissions.allow`.
+- 2026-12-02: backed up the settings as `~/.claude/settings.json.v2.bak` before the next change.
+- 2026-12-02: added `"Bash(git push*)"` and `"Bash(git * push*)"` to `permissions.ask`.
+- 2026-12-02: cut "and push --follow-tags" from the git line in `autoMode.allow`.
+- 2026-12-02: added to `autoMode.allow`: rebasing local, unpushed branches in this project only.
+- 2026-12-02: added to `autoMode.soft_deny`: pushing or releasing in any form, unless the user's message asks for it.
+- 2026-12-02: added `autoMode.hard_deny` with `"$defaults"` and a rule against editing settings files by any means.
