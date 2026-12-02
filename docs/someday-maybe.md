@@ -1,1 +1,25 @@
 # Someday/Maybe
+
+- add why in workflow steps
+- we need to come up with a glossary, `docs/glossary.md`. Example: "other pane" is not a name. There is only one pane/page, markdown by default.
+    - Contenders, as the code names them. The code has two panes.
+        - Terminal pane: the left side, with xterm.
+        - Reply pane: the right side, labelled "Last reply".
+        - Divider: the bar between the two panes.
+        - Peek: the read-only file view over the terminal pane.
+        - Turn navigation: the ‹ › buttons at the top of the reply pane.
+        - Turn status: the sticky header at the top of the reply.
+        - Group: the tools and thoughts between two texts, folded into one line.
+        - Phrase grid: the icon buttons at a selection.
+        - Comment box: the text box for a comment. Not "comment popup", since "popup" already means both the phrase grid and the comment box.
+- list active kb shortcuts, and what do they do. But why for whom?
+- Key presses have side effects in particular cases. Too many combinations to test by hand. From #027.
+- Peek navigation: scrolling the peek, following its links, going back, and giving it the keys. From #027.
+- Review `docs/README-004.md`.
+- Review `docs/Wings.md`.
+- Review `docs/ccw-qa-gems-006.md`.
+- Review `docs/focus-indicator.md`.
+- Review `docs/marketing-advise.md`.
+- Review `docs/working-problems-2026-11-22-first-turns.md`.
+- Clean up `CLAUDE.md`: reduce verbosity, increase clarity.
+- Restructure `docs/WORKFLOW.md`. Perhaps definitions first, then steps.
