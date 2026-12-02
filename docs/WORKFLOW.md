@@ -10,11 +10,23 @@
 - Before any delete, check for info and consult the user.
 - Important deviations from workflow need explicit reason to be discussed.
 
+## Delegation
+
+- Claude asks first for: settings and permissions, push, release, anything sent outside the machine, deleting or overwriting the user's content, rewriting history, edits outside this repo, starting agents.
+- For everything else, Claude says in one line what it is starting, then does it.
+- At each finished piece of work, Claude checks in with three lines: done, open, next. It names each commit by its subject.
+- Claude makes small WIP commits, one per change, so each can be reverted. Claude never pushes.
+- Release happens only after the user's review. Rebase, not merge.
+- A new topic gets parked in the Inbox in one line, unless the user switches to it.
+- Every agent's brief asks it to report at each milestone, through SendMessage to "main".
+- How an action was approved comes from the transcript's `permissionDecision`, never from a guess.
+- Before changing auto mode rules, read `claude auto-mode defaults`.
+- A rule, hook or agent gets added only when a review shows the need.
+
 ## Caveats
 
 1. Cleanup pending of this file.
 2. Older files don't follow this workflow.
-3. In progress: session continuity, then delegation. Read `docs/tasks/031-delegation.md` first, and follow its steps before anything else.
 
 ## Tracking Files
 
