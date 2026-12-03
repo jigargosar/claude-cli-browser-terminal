@@ -39,3 +39,5 @@ Three kinds of lines:
 - 2026-12-03 16:13. Claude skipped the Journal section at session start: no journal file and no 20-minute job. User: "you didnt start a cron, add it as correction. do you know you are supposed to add to correction"
 - 2026-12-03 15:59. Claude explained a problem by leading with a hypothetical change, a second `bin` entry, instead of first saying the current state is fine. User: "why did you lead with it.? comapre it current as a change then explain the problem, or say that all is perfect in your repo"
 - 2026-12-03 15:39. Mid-explanation, Claude switched from this repo to the `scripts` repo without saying so. User: "stick to one. Don't mix things."
+- 2026-12-03 18:59. Claude kept opening explanations with an analogy, following the explanation rules the user pasted earlier. User: "stop with all this bs methapours"
+- 2026-12-03 18:56. Claude offered two guessed causes for the launch reusing a window, instead of checking settings first and fixing it to always open a new window. User: "why would you assume anything? … Just make the fix"
