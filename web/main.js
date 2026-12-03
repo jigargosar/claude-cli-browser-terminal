@@ -70,7 +70,8 @@ const server = connect({
 // Only when nothing was typed since that Enter, so a next message typed ahead never loses its keys to the reply.
 let enterWasLast = false;
 terminal.onInput((data) => {
-  enterWasLast = data === "\r";
+  // Ends with: dictation tools and plain pastes can send the text and the Enter as one chunk.
+  enterWasLast = data.endsWith("\r");
   server.input(data);
 });
 const readAfterSend = () => {
