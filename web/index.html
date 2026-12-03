@@ -62,6 +62,16 @@
     </div>
     <button type="button" id="reader-reset" class="bar-button">Reset reading settings</button>
   </div>
+  <!-- The version this copy was built from, at the bottom left. It opens the Unreleased notes and the keys
+       (web/app-info.js). Mouse only, like the gear. Esc or a click outside closes the panel. -->
+  <button type="button" id="app-info-button" popovertarget="app-info" aria-label="Version, changes and keys" tabindex="-1"></button>
+  <div id="app-info" class="panel" popover aria-label="Version, changes and keys">
+    <h2 id="app-info-title"></h2>
+    <h3>Unreleased</h3>
+    <div id="app-info-unreleased" class="app-info-md"></div>
+    <h3>Keys</h3>
+    <div id="app-info-keys" class="app-info-md"></div>
+  </div>
   <!-- No Tab stop. Alt+` focuses it only when the pane has no button, so the keys can scroll it (main.js). -->
   <article id="reply" class="md" tabindex="-1"><p class="empty">Replies from this session show up here.</p></article>
   <!-- Comments on reply text (views/comments.js). Floating UI places the button and the box at the selection.
