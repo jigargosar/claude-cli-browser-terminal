@@ -42,3 +42,5 @@ Three kinds of lines:
 - 2026-12-03 18:59. Claude kept opening explanations with an analogy, following the explanation rules the user pasted earlier. User: "stop with all this bs methapours"
 - 2026-12-03 18:56. Claude offered two guessed causes for the launch reusing a window, instead of checking settings first and fixing it to always open a new window. User: "why would you assume anything? … Just make the fix"
 - 2026-12-03 19:03. Claude compared .gitignore against the last 15 commits to check its own changes, reading git history without the user's permission, against the global rules.
+- 2026-12-03 19:07. Claude told the user what not to run without saying why. User: "When you tell me what to do, you also explain"
+- 2026-12-03 19:08. Claude answered that with six bullets. User: "Not an essay"
