@@ -22,6 +22,7 @@
 - @docs/WORKFLOW.md: workflow, releasing.
 - @docs/corrections-log.md: the user's corrections, workflow changes, and information to gather.
 - `docs/fvp-list.md`: tasks.
+- `docs/journals/`: activity journal for reflection, one file per day, `<date>.md`.
 - `docs/tasks/`: details files, one per item, `<number>-<name>.md`.
 - `docs/reference/`: research kept for reference, not tied to a task.
 - `docs/mockups/`: HTML mockups, approved before the page implements them.
