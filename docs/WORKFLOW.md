@@ -139,7 +139,7 @@ One sentence per line, no bold. If nothing happened, write nothing. Commit only 
 
 - Weeding has no schedule. It runs whenever it seems needed.
 - It reviews the whole Task List and project, the way Closing a task reviews one task.
-- It merges duplicates. A stale task closes as Wont Fix, the way Closing a task says.
+- A stale task closes as Wont Fix, the way Closing a task says.
 - Each ticked task gets the review from Closing a task. Its open points go to the Inbox. Then its line moves to `docs/archive.md`. Task files are never deleted.
 
 ## Releasing
