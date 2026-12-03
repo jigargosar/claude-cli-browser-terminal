@@ -39,7 +39,6 @@
 
 - Claude follows this section at every session start.
 - `docs/journals/` is public and committed. It covers project work only, never anything personal.
-- `journal/` is the user's personal journal, ignored by git, for an end-of-day chat. Claude writes there only during that chat.
 - The journal is kept for reflection at the end of the day, so the review reads it instead of whole transcripts.
 - Each session writes its own file, `docs/journals/<date>/<start time>-<short name>-<first 8 characters of the session ID>.md`.
 - Example: `docs/journals/2026-12-03/1020-delegation-weeding-d444a0fb.md`.

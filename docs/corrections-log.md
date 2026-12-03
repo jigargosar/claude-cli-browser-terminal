@@ -25,4 +25,4 @@ Three kinds of lines:
 - 2026-12-03 12:18. Claude's check-in put the untested transcript reading next to the weeding next step, and the user read them as connected. User: "None of these tasks have anything to do with transcript. Is that clear?"
 - 2026-12-03 12:29. Claude kept using a jargon label for the rewritten review line, a word that never meant anything to the user. User: "I don't understand anything about" that word.
 - 2026-12-03 12:40. Claude called today's goal met, then listed closing steps and a next goal, so the goal seemed to move without being said. User: "whenever goalpost moves you need to say that explicitly."
-- 2026-12-03 12:40. Claude searched only docs/ for an existing journal and missed the user's journal/ folder. It also said Claude Code's runtime block excludes journal/, a guess stated as fact.
+- 2026-12-03 12:40. Claude searched too narrowly for an existing journal and missed one. It also stated a guess about an ignore rule as fact.
