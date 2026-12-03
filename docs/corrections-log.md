@@ -31,3 +31,4 @@ Three kinds of lines:
 - 2026-12-03 13:13. After a goal was met, Claude jumped to a task by FVP instead of first asking for the next goal. User: "If the goal is complete, then we should not directly move to project. We need to define the goal."
 - 2026-12-03 13:51. Claude started the browser test agent on an Inbox line with no Pain line, against the project rule. The agent flagged it.
 - 2026-12-03 14:05. Claude proposed integrating all agent branches into main. User: "why main let one other branch do it, how am I supposed to work, if main fails?!"
+- 2026-12-03 14:07. Claude's replies named branches, files and decisions without links or carried context. User pasted the link rules again.
