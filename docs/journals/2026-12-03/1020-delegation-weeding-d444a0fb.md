@@ -34,3 +34,18 @@ Started: 10:20
 - Where the time went: about half on the journal setup, a third on weeding, the rest on corrections.
 - No feature task was worked on, only the Weeding line.
 - User reply times, 13 replies: median 1 m 32 s, longest 6 m 11 s at 12:27 and 4 m 20 s at 12:13, both long pasted messages.
+
+## 12:38 to 12:58
+
+- The user found the goal confusing, since Claude called it met and then listed closing steps and a next goal.
+- The workflow now says a goal change is stated explicitly, naming the old and new goal.
+- The workflow's first line is now the primary objective: ccw exists so that work on other projects goes smoothly.
+- The day's goal is now project work from the Task List, not workflow or docs.
+- Public journals cover project work only, and private notes stay in ignored files that committed files never mention.
+- A new principle says committed files never hold personal information.
+- Corrections: the goal moved without being said, a search was too narrow, a guess was stated as fact, and a private file was named in committed docs.
+- Decision: a couple of project tasks next, then back to meta work.
+- Open: the user's test of comment window size.
+- Where the time went: nearly all on workflow editing and corrections.
+- No task from the Task List was worked on.
+- User reply times, 6 replies: median about 2 m 8 s, longest 6 m 6 s at 12:47 on a long pasted message.
