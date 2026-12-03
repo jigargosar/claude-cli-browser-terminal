@@ -35,4 +35,4 @@ Three kinds of lines:
 - 2026-12-03 14:09. Claude asked for three decisions without the context, the problem or the options, as if the user knew everything the agents had done. User: "Are you assuming that you have I have all the knowledge of everything that has been worked on"
 - 2026-12-03 14:21. Workflow change: for UI work, the agent first presents a mockup, and builds only after the user approves it.
 - 2026-12-03 14:35. Claude started a docs agent without asking, though starting agents needs the user's approval, and a single downloaded doc page would have done. User: "Not a good idea. Agents, every agent's form should get my approval"
-- 2026-12-03 15:05. Workflow change to review: the 20-minute journal job used about 3.6 million of the session's 6 million tokens in 6 runs, since each run carries the whole session context. The Journal section needs a cheaper design.
+- 2026-12-03 15:05. Workflow change to review: the 20-minute journal job used about 3.6 million tokens in 6 runs, about 3% of the session's roughly 105 million, since each run carries the whole session context. Review whether that cost is worth it.
