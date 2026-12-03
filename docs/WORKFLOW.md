@@ -1,5 +1,7 @@
 # Workflow
 
+- Primary objective: ccw exists so that work on other projects goes smoothly. Each day moves the Task List forward, however small.
+
 ## Principles: Design of Workflow
 
 - Workflow should be deliberately simple, not carving out every single case.
@@ -15,6 +17,7 @@
 - At session start, Claude follows the Journal section.
 - Claude asks first for: settings and permissions, push, release, anything sent outside the machine, deleting or overwriting the user's content, rewriting history, edits outside this repo, starting agents.
 - Each day starts with the user's goal. Claude proposes picks from the Task List and the Inbox, and the user says yes or no.
+- The day's goal is project work from the Task List. Workflow and docs work don't count as the goal.
 - Every question to the user comes with Claude's recommendation.
 - When the goal changes, or work is added to it, Claude says so explicitly, naming the old goal and the new one.
 - A suggestion marks each choice Claude added beyond the request as Claude's own.
@@ -35,6 +38,8 @@
 ## Journal
 
 - Claude follows this section at every session start.
+- `docs/journals/` is public and committed. It covers project work only, never anything personal.
+- `journal/` is the user's personal journal, ignored by git, for an end-of-day chat. Claude writes there only during that chat.
 - The journal is kept for reflection at the end of the day, so the review reads it instead of whole transcripts.
 - Each session writes its own file, `docs/journals/<date>/<start time>-<short name>-<first 8 characters of the session ID>.md`.
 - Example: `docs/journals/2026-12-03/1020-delegation-weeding-d444a0fb.md`.
