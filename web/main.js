@@ -44,6 +44,7 @@ const server = connect({
     // Every turn keeps its page, so a new turn clears no comments. A prompt may be the comments that were sent.
     last.show(items);
     if (item.kind === "prompt") comments.confirmSent(item);
+    if (item.kind === "prompt") readAfterSend();
     if (item.kind === "turn_end" && reloadPending) {
       server.log("reload at turn end");
       location.reload();
@@ -64,7 +65,19 @@ const server = connect({
     status.textContent = text;
   },
 });
-terminal.onInput(server.input);
+// A prompt typed in the terminal moves the focus to the reply text once claude has it, so the reply is read next.
+// Enter alone can't tell: it also answers claude's dialogs and menus. The prompt's arrival in the transcript can.
+// Only when nothing was typed since that Enter, so a next message typed ahead never loses its keys to the reply.
+let enterWasLast = false;
+terminal.onInput((data) => {
+  enterWasLast = data === "\r";
+  server.input(data);
+});
+const readAfterSend = () => {
+  if (!enterWasLast || !terminalPane.contains(document.activeElement)) return;
+  enterWasLast = false;
+  reply.focus({ preventScroll: true });
+};
 terminal.onResize(server.resize);
 settings.onSave(server.saveSettings);
 // Comments go to claude as one pasted message, then Enter, as if typed in the terminal. Focus stays in the reply pane,
@@ -81,7 +94,8 @@ comments.init({
 last.init({ leaving: comments.leavePage, changed: comments.refresh });
 terminal.focus();
 
-// Focus: Alt+` is the only way between the panes (capture phase, so xterm never sees the key). Into the reply pane,
+// Focus: Alt+` is the only key between the panes (capture phase, so xterm never sees the key). A sent response also
+// moves the focus to the reply text (above). Into the reply pane,
 // it lands on the pane's first stop, e.g. the Send button; with no stop, on the reply text, so the keys still scroll
 // it.
 // The reply's content is read, never focused: its folds, their checkboxes, code buttons and links are many, and focus
