@@ -93,3 +93,20 @@ Started: 10:20
 - Where the time went: mostly features through agents, some list writing and tracking.
 - Tasks worked on: #004, #011, #028, #032, #033, #034, #035, and the browser test for #008.
 - User reply times, 4 replies: mostly under a minute, longest 2 m 9 s at 13:50.
+
+## 13:58 to 14:18
+
+- The lag agent finished: Claude Code writes a whole response at once after it streams, so the reply pane shows text only once complete, with no transcript change.
+- Its proposed fixes: show Claude as writing from the request start, and re-read the file once after each read to cover dropped watcher events.
+- The code map agent finished, mapping files, data flow, focus as two state machines and every key, with five risky spots ranked.
+- A peek dead end went to the Inbox: with the peek over a focused terminal, typing reaches claude unseen and Esc interrupts claude.
+- Project indicator, jump to reply start, app info and picking gaps finished on their own branches.
+- The user asked the running agents to finish if close, or stop and report.
+- Claude proposed integrating into main, and the user corrected it: main stays untouched, integration happens on its own branch.
+- An integration agent brought all nine branches onto its own branch, resolved conflicts in four files keeping both sides, and is writing feature tests.
+- Corrections: integrating into main, link rules pasted again, and three decisions asked without context, problem or options.
+- Open decisions: where Alt+J lands, keeping the release script change, and accepting UI built without mockups.
+- Open: 70 unpushed commits on main.
+- Where the time went: mostly reviewing agent results and planning integration, some corrections.
+- Tasks worked on: #032, #033, #034, #035, plus integration of #004, #011 and #028.
+- User reply times, 7 replies: median 27 s, longest 1 m 20 s at 14:05.
