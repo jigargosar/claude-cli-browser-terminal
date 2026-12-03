@@ -1,0 +1,21 @@
+[
+  {
+    "id": "fixture-prompt",
+    "kind": "prompt",
+    "text": "How should we size the comment box so long comments fit",
+    "at": "2026-12-03T10:00:00.000Z"
+  },
+  {
+    "id": "fixture-reply",
+    "kind": "reply",
+    "text": "The comment box is too small for a long comment. Today it shows only a few lines, and the rest scrolls out of sight. A wider box with a taller text area would let you read the whole comment at once.\n\nThere are three ways to size it. The first keeps a fixed width and grows the height as you type. The second follows the reading measure of the pane. The third lets you drag the corner to any size you like.\n\n- A fixed width is simple and predictable.\n- Growing with the text costs more time to build.\n- A drag handle keeps control with you.\n\nWhichever way we pick, the box must stay inside the window. A box that spills past the edge hides the text you are writing. It also hides the buttons that save or cancel the comment.\n\nThe narrow layout stacks the panes, so the reply pane gets less height. The box then has less room above and below the sentence you picked. A short window has the same problem in the wide layout.\n\nThe placement library flips the box below the sentence when there is no room above it. It also shifts the box sideways to keep it inside the window edges. Neither of these helps when the box is taller than the room on both sides.\n\nA browser test can check every one of these cases in a few seconds. It opens the page at each window size, picks a sentence, opens the box and measures it. Each check that fails names the window size and the sentence it picked.\n\nThe last paragraph is here to make the reply long enough to scroll. It repeats the point that nothing should move under your eyes. It also repeats that no comment should ever be lost.",
+    "stopReason": "end_turn",
+    "at": "2026-12-03T10:00:05.000Z"
+  },
+  {
+    "id": "fixture-turn-end",
+    "kind": "turn_end",
+    "durationMs": 5000,
+    "at": "2026-12-03T10:00:05.500Z"
+  }
+]
