@@ -20,3 +20,17 @@ Started: 10:20
 - Open: weeding the first ticked task, showcase. 38 commits wait to push.
 - Where the time went: mostly workflow editing and corrections.
 - No task from the Task List was worked on.
+
+## 12:01 to 12:38
+
+- The journal moved to one file per session in a date folder, with a Journal section in the workflow holding the job's instructions.
+- The folder is docs/journals, since Claude Code's local exclude hides any folder named journal.
+- Weeding no longer merges duplicates.
+- All 12 ticked tasks were reviewed and moved to docs/archive.md, and five open points went to the Inbox.
+- The review line now says reversible work runs to the end, and Claude brings only doubtful or irreversible points.
+- The word batch was replaced everywhere in the project docs.
+- Corrections: a check-in mixed unrelated items, and Claude kept using a jargon label.
+- Today's goal, handling deleted items, was closed at 12:35, and comment window size was proposed as the next pick.
+- Where the time went: about half on the journal setup, a third on weeding, the rest on corrections.
+- No feature task was worked on, only the Weeding line.
+- User reply times, 13 replies: median 1 m 32 s, longest 6 m 11 s at 12:27 and 4 m 20 s at 12:13, both long pasted messages.
