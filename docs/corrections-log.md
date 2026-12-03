@@ -47,3 +47,5 @@ Three kinds of lines:
 - 2026-12-03 19:30. Workflow change from the user: the journal job runs every 45 minutes, not every 20. docs/WORKFLOW.md still says 20.
 - 2026-12-03 20:48. Claude read "ireplid no in comment unsent" as the comment still being there, and concluded the behaviour was expected. The comment was gone. User: "How do you conclude? Don't conclude"
 - 2026-12-03 20:50. Claude gave the manual check steps without saying they must run in the integration tab, so checks 1 to 3 ran in this session's tab on main's code. User: "you need to tell me not to test here … Why should I test here"
+- 2026-12-03 20:55. Claude listed the manual checks without reading the other task files' Done when lines, and said so only at the end. User: "you just now said that you haven't read everything. That is a big problem."
+- 2026-12-03 20:56. Workflow change from the user: until the handoff's manual checks are done, the handoff starts with the test setup, where to test, the one-line command and where to resume, for every new session.
