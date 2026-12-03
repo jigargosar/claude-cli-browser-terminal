@@ -123,7 +123,9 @@ export const useBrowser = () => {
     page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
     await page.setViewport({ width, height });
     await page.evaluateOnNewDocument(stubSocket, messages);
-    await page.goto(url);
+    // The test files run side by side, each with its own Chrome, so a load can be slow. The ready selector below is
+    // what the test waits for.
+    await page.goto(url, { waitUntil: "domcontentloaded", timeout: 30_000 });
     if (ready) await page.waitForSelector(ready);
     await settle(page);
     return { page, errors };
