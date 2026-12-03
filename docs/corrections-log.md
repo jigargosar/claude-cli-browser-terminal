@@ -45,3 +45,4 @@ Three kinds of lines:
 - 2026-12-03 19:07. Claude told the user what not to run without saying why. User: "When you tell me what to do, you also explain"
 - 2026-12-03 19:08. Claude answered that with six bullets. User: "Not an essay"
 - 2026-12-03 19:30. Workflow change from the user: the journal job runs every 45 minutes, not every 20. docs/WORKFLOW.md still says 20.
+- 2026-12-03 20:48. Claude read "ireplid no in comment unsent" as the comment still being there, and concluded the behaviour was expected. The comment was gone. User: "How do you conclude? Don't conclude"
