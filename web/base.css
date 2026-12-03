@@ -77,6 +77,10 @@ body[data-focus="none"] #focus-mark {
   font: 13px/1.4 var(--sans); color: var(--ink-muted); }
 #turn-nav .bar-button { font-size: 17px; line-height: 1; padding: 4px 8px; }
 #turn-nav .bar-button:disabled { opacity: 0.35; cursor: default; background: none; }
+/* Jump to the latest reply's start. Always in the bar, only dimmed while the latest turn has no text, so nothing moves.
+   The icon is lucide's, sized to the ‹ › glyphs. */
+#turn-jump { display: inline-flex; margin-right: 2px; transition: opacity 0.15s; }
+#turn-jump svg { width: 16px; height: 16px; }
 #turn-label { min-width: 92px; text-align: center; font-variant-numeric: tabular-nums; }
 #turn-new { margin-left: 4px; padding: 1px 8px; border: 0; border-radius: 10px; font: 600 12px/1.6 var(--sans);
   background: var(--ink); color: var(--paper); cursor: pointer; }

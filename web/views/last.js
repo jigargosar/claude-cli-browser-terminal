@@ -1,5 +1,6 @@
 // View "last": the page of the last turn: the prompt, Claude's text rendered as markdown, and what Claude did between
 // the texts (views/turn.js).
+import { createElement, MessageSquareText } from "lucide";
 import { render } from "../markdown.js";
 import { linkify } from "../refs.js";
 import { newTurnPage } from "./turn.js";
@@ -105,6 +106,8 @@ const prevButton = document.getElementById("turn-prev");
 const nextButton = document.getElementById("turn-next");
 const label = document.getElementById("turn-label");
 const newBadge = document.getElementById("turn-new");
+const jumpButton = document.getElementById("turn-jump");
+jumpButton.append(createElement(MessageSquareText));
 let turns = [];
 let viewing = null;
 // The latest output's id when the reader left the latest page. Newer output turns on "new".
@@ -125,6 +128,7 @@ const updateNav = () => {
   prevButton.disabled = at <= 0;
   nextButton.disabled = at >= turns.length - 1;
   newBadge.hidden = viewing === null || latestId() === leftAt;
+  jumpButton.disabled = !turns.at(-1)?.some((i) => i.kind === "reply");
   changed();
 };
 
@@ -236,6 +240,21 @@ export const openTurn = () => (turns.length ? turns[viewing ?? turns.length - 1]
 export const turnIds = () => turns.map((t) => t[0].id);
 export const goTo = (id) => go(turns.findIndex((t) => t[0].id === id));
 
+// Jump: the start of Claude's first text in the latest turn scrolls, smoothly, to just under the turn's sticky status
+// bar, with the bar's own bottom margin as the gap. From an older page it follows the latest first. Nothing happens
+// while the latest turn has no text, or while a new turn's crossfade waits to draw it.
+export const jumpToReply = () => {
+  if (jumpButton.disabled) return;
+  if (viewing !== null) go(turns.length - 1);
+  const latest = pages.get(latestTurn);
+  const text = latest && !latest.el.hidden && latest.el.querySelector(".turn-text");
+  if (!text) return;
+  const bar = latest.el.querySelector(".turn-status");
+  const gap = parseFloat(getComputedStyle(bar).marginBottom);
+  const top = reply.scrollTop + text.getBoundingClientRect().top - reply.getBoundingClientRect().top - bar.offsetHeight - gap;
+  reply.scrollTo({ top, behavior: "smooth" });
+};
+
 // The running turn's elapsed time ticks.
 const tick = () => {
   const turn = turns.at(-1);
@@ -255,6 +274,7 @@ export const init = (wiring) => {
 prevButton.addEventListener("click", () => go((viewing ?? turns.length - 1) - 1));
 nextButton.addEventListener("click", () => go((viewing ?? turns.length - 1) + 1));
 newBadge.addEventListener("click", () => go(turns.length - 1));
+jumpButton.addEventListener("click", jumpToReply);
 reply.addEventListener("keydown", (e) => {
   if (e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
   const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
