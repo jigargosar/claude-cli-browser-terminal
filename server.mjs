@@ -269,6 +269,14 @@ chokidar
 // `main.js`. A file outside the project folder is read and opened too, by its full path. The server listens on
 // 127.0.0.1 only.
 const ROOT = process.cwd();
+// The project, for the page's project bar, tab title and favicon (web/project.js): the folder's name, and a hue from
+// its full path, so the same project always gets the same color. Windows paths ignore case, so the key does too.
+const projectKey = process.platform === "win32" ? ROOT.toLowerCase() : ROOT;
+const PROJECT = {
+  name: path.basename(ROOT),
+  path: ROOT.replaceAll("\\", "/"),
+  hue: parseInt(createHash("sha1").update(projectKey).digest("hex").slice(0, 8), 16) % 360,
+};
 const insideRoot = (abs) => {
   const rel = path.relative(ROOT, abs);
   return rel !== "" && !rel.startsWith("..") && !path.isAbsolute(rel);
@@ -447,6 +455,7 @@ new WebSocketServer({ server }).on("connection", (ws) => {
   }
   reloadLog("tab connected");
   clients.add(ws);
+  ws.send(JSON.stringify({ t: "project", project: PROJECT }));
   ws.send(JSON.stringify({ t: "settings", settings: readConfig() }));
   if (pty) ws.send(JSON.stringify({ t: "o", d: serializer.serialize() }));
   ws.send(itemsMessage());
