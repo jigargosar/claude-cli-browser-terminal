@@ -1,0 +1,10 @@
+- [ ] Pain: In another project I can't tell whether its ccw copy is stale, what it is missing, or which keyboard shortcuts it has.
+
+From the Inbox, verbatim:
+
+- Static app info, written into the code at release: version, changelog with Unreleased, known issues, and help such as the keyboard shortcuts.
+    - Pain: in another project I can't tell whether its ccw copy is stale, what it is missing, or which keyboard shortcuts it has and what they do.
+
+- Today: the page shows no version, changelog or shortcut list.
+- Done when: the page shows its version, the Unreleased part of the changelog and the shortcut list, written in at build time.
+- The Done when lines are Claude's drafts.

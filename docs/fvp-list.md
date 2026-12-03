@@ -20,32 +20,26 @@
 - [ ] Pain: Pane traversal is frustrating. It uses a poor shortcut, focus doesn't move to the reading pane after I send a response, and the divider can't be moved with the keyboard. [#028](tasks/028-pane-traversal.md)
 - [ ] Pain: The name `claude-cli-browser-terminal` doesn't say what the project is about. [#030](tasks/030-project-name.md)
 - [.] Pain: Replies don't follow the context and link rules, or the output rules on long paragraphs. Losing the signal is extremely painful. Claude also adds unasked connections to other items, and when naming a mistake it adds reasons and conclusions. [#029](tasks/029-reply-rules-ignored.md)
+- [ ] Pain: Tabs of different projects look alike, so I type into the wrong one. The terminal's project name and color don't help. [#032](tasks/032-project-indicator.md)
+- [ ] Pain: Picking text is inconsistent. F on a commented sentence adds a second comment, a double click on a link selects a word and opens the pills, and some text, such as my previous message at the top, can't be picked. [#033](tasks/033-picking-gaps.md)
+- [ ] Pain: When a reply arrives, I have to scroll to find its start. [#034](tasks/034-jump-to-reply-start.md)
+- [ ] Pain: In another project I can't tell whether its ccw copy is stale, what it is missing, or which keyboard shortcuts it has. [#035](tasks/035-app-info.md)
 
 
 
 # Inbox
 - rewinding has been a nightmare since first time I used it, there is no way to figure out where are we stopping, perhaps there is some way that i dont know
 - Pain: When a reply breaks a rule, I type the rule again to get a proper re-reply, since rules alone will never be followed every time. Rules such as copy edit, restructure, rephrase, less verbosity, more clarity, and the paragraph and link rules, as a reminder for the rest of the session. Solutions: popup pills, dedicated buttons, or shortcuts that name the broken rule and ask for a re-reply. Salvage the common-replies finder from the scripts project.
-- Dynamic info about the running session: where it runs, the project, and the session details the statusline shows.
-    - need to be able distinguish which session/project I am working on. the project name and color in terminal doesnt help, we need something in UI.
-    - we need strong indicator of what this window. so any window cleary visible what project is it, and we also choose some color so I dont mistankly type in it. perhaps also write the name of the session.
-- Some text on the page can't be selected like the rest. In the last reply, my message from the previous turn, shown at the top, gets no F hints, and click doesn't select a sentence, though mouse selection works. Points that start with a link don't select the line. Check everything the rest of the page supports, then fix the gaps.
-- Static app info, written into the code at release: version, changelog with Unreleased, known issues, and help such as the keyboard shortcuts.
-    - Pain: in another project I can't tell whether its ccw copy is stale, what it is missing, or which keyboard shortcuts it has and what they do.
 - Pain: xterm displays the file write diff, which adds too much friction, especially I have to keep resizing it. 
 - Time box for long tool runs: a hook counts calls and minutes, and stops the run with a report at the limit. From [#003](tasks/003-collaboration.md), item 6.
     - Time limits on background commands, when do they help?
         - Example: `timeout 3600 pnpm process-task-list` stops the dotting server mid-pass, and the skips are lost.
 - wat?: Banner in the page when Claude refuses a message, so it can be resent. From [#003](tasks/003-collaboration.md), item 7.
-- when a response comes, I have to scroll to its start. some button/keyboard shortcut that navigates to start of response.
-    - limiting my response and fold it. and scroll to top.
 - Pain: Links in replies are hard to read. Their names are long, they sit apart from the prose, and every kind of link looks the same.
-- bug: with the keyboard, a comment on an already commented range is added as a new comment. With the mouse, the existing one opens. Both should edit the existing comment.
 - Workflow: processing the Inbox can use any technique: quick delete, quick Someday/Maybe, merges, then one item at a time. An Inbox item can carry solutions after its pain, since it isn't a task yet. Whether it is worth doing gets challenged once it grows into a task.
     - Merges: closest pairs first, one merge at a time. Each item gets a short paragraph that sums it up, with its link inside: a task links to its task file, an Inbox item to its line. Then a line or two on how they connect. Then the proposed merged text. Claude points out anything tighter. A merge that later shows an overlap can split again.
     - A merged or dropped task closes with a date and a log line in its file.
     - Figure out a simpler workflow overall. Today it feels like playing workflow.
-- bug: double-clicking a link in a reply does a single-click word selection, and the popup pills misbehave.
 - Common-replies finds short replies but misses long instructions retyped in different words. A sentence-level algorithm with fast dry runs, in the scripts repo.
 - Renaming the project folder breaks every rule that names its path, such as the rebase allow in ~/.claude/settings.json. Perhaps a hook. Related to the project name task, #030.
 - Daily review reminder for delegation, through the tickler: what worked, what didn't, mistakes the user caught.
