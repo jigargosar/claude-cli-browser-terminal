@@ -44,10 +44,13 @@ const server = connect({
   },
   onItem: (item) => {
     items.push(item);
-    // Every turn keeps its page, so a new turn clears no comments. A prompt may be the comments that were sent.
+    // Every turn keeps its page, so a new turn clears no comments. A prompt may be the comments that were sent, or a
+    // prompt typed in the terminal (readAfterSend).
     last.show(items);
-    if (item.kind === "prompt") comments.confirmSent(item);
-    if (item.kind === "prompt") readAfterSend();
+    if (item.kind === "prompt") {
+      comments.confirmSent(item);
+      readAfterSend();
+    }
     if (item.kind === "turn_end" && reloadPending) {
       server.log("reload at turn end");
       location.reload();
@@ -85,7 +88,8 @@ const readAfterSend = () => {
 terminal.onResize(server.resize);
 settings.onSave(server.saveSettings);
 // Comments go to claude as one pasted message, then Enter, as if typed in the terminal. Focus stays in the reply pane,
-// on the reply text, so the reply is read next. The Send button hides once sent, so it can't keep the focus.
+// on the reply text, so the reply is read next. The Send button stays while the comments are on their way, so the
+// focus goes to the reply text, not to it.
 comments.init({
   send: (text) => {
     terminal.paste(text);
