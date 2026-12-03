@@ -24,3 +24,24 @@
 - No task from the Task List was worked on.
 - The script work has no Pain line in docs/fvp-list.md.
 - User answer times in seconds, in order: 104, 66, 75, 118, 94, 68, 264, 41, 42, 42, 32, 100, 80, 46, 124, 316, 123, 310, 167, 50, 127, 227, 165, 58, 66, 75, 56, 179, 32, 9, 36, 13, 25, 10, 32.
+
+## 16:29 to 18:30
+
+- The session was idle from 16:29 to 17:53.
+- The user ran dev-session.ps1 through the session shell, which is Bash, and it failed on PowerShell syntax.
+- Run through pwsh, the tabs opened in a generic Windows Terminal profile, so Claude read settings.json and added -p PowerShell.
+- The user reported focus jumping between windows and ccw starting before the first build.
+- Claude found that pnpm watch holds its port before its first build, so the port wait was too early.
+- The user proposed a folder watcher on dist/, and Claude used it, waiting for the first file written, since the first build empties dist/.
+- ws moved out of the watch tab to run last, cutting the focus jumps.
+- The user confirmed the script worked.
+- The script moved to scripts/dev-session/, and the user pushed back on path math and on git rev-parse.
+- Decision: the script runs as pnpm dev-session, which always starts in the repo root.
+- pnpm add-dev-session-link created the Start menu link ccw dev, which runs pnpm dev-session.
+- The user asked Claude to show pending steps and announce each step before doing it.
+- Commits: one window with watch and ccw tabs, the move, pnpm dev-session, and the Start menu link.
+- Open: pnpm dev-session and the Start menu link are untested.
+- Open: the work has no Pain line in docs/fvp-list.md.
+- Time went roughly 60% to the script and the link, 40% to explanations and corrections.
+- No task from the Task List was worked on.
+- User answer times in seconds, in order: 57, 69, 21, 36, 55, 91, 28, 97, 108, 695, 45, 66, 179, 90, 64, 78.
