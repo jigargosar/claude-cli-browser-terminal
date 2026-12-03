@@ -10,6 +10,9 @@ import * as comments from "./views/comments.js";
 import { tabbable } from "tabbable";
 
 const status = document.getElementById("reply-status");
+const terminalPane = document.getElementById("terminal-pane");
+const replyPane = document.getElementById("reply-pane");
+const reply = document.getElementById("reply");
 
 initDivider({ onDragEnd: terminal.refit });
 
@@ -64,12 +67,13 @@ const server = connect({
 terminal.onInput(server.input);
 terminal.onResize(server.resize);
 settings.onSave(server.saveSettings);
-// Comments go to claude as one pasted message, then Enter, as if typed in the terminal.
+// Comments go to claude as one pasted message, then Enter, as if typed in the terminal. Focus stays in the reply pane,
+// on the reply text, so the reply is read next. The Send button hides once sent, so it can't keep the focus.
 comments.init({
   send: (text) => {
     terminal.paste(text);
     server.input("\r");
-    terminal.focus();
+    reply.focus({ preventScroll: true });
   },
   turns: { open: last.openTurn, ids: last.turnIds, go: last.goTo },
 });
@@ -80,9 +84,6 @@ terminal.focus();
 // Focus: Alt+` is the only way between the panes (capture phase, so xterm never sees the key). Into the reply pane,
 // it lands on the pane's first stop, e.g. the Send button; with no stop, on the reply text, so the keys still scroll
 // it.
-const terminalPane = document.getElementById("terminal-pane");
-const replyPane = document.getElementById("reply-pane");
-const reply = document.getElementById("reply");
 // The reply's content is read, never focused: its folds, their checkboxes, code buttons and links are many, and focus
 // on them would scroll the reply and take keys such as Space. Tab skips everything inside the reply. A click on any of
 // them still works, but the focus goes to the reply itself, as a click on its text does, so Space still scrolls and F
