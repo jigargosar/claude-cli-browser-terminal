@@ -76,3 +76,20 @@ Started: 10:20
 - Where the time went: planning parallel work and parking items, no code yet.
 - No task was worked on, though comment send safety and pane traversal were briefed.
 - User reply times, 4 replies: median about 3 m 45 s, longest 7 m 8 s at 13:37, around the permission change.
+
+## 13:38 to 13:58
+
+- Four agents started in worktrees after the Agent ask rule was removed: reply pane lag, browser tests, comment send safety, pane traversal.
+- The quality-of-life list was written to docs/qol-list.md, then rewritten so each item says what happens today and when it counts as done.
+- The user found the first list unclear, while the agents' result summaries were clear.
+- Comment send safety and older pages comments are built on a branch, waiting on the user's test.
+- Pane traversal is built on a branch: focus moves to the reply after a send, and the divider works from the keyboard.
+- Browser tests run with pnpm test:browser, all 9 checks pass, and the comment box leaves the viewport only in very short windows.
+- The lag agent found Claude Code writes a response's lines at once, about 0.2 to 0.3 s after it ends, with no transcript format change.
+- Four Inbox items became tasks with Pain lines: project indicator, picking gaps, jump to reply start, app info.
+- Five more agents started: those four tasks plus a read-only code map.
+- Correction: the browser test agent was started from an Inbox line with no Pain line.
+- The user's private inbox was read in full and held no page annoyances.
+- Where the time went: mostly features through agents, some list writing and tracking.
+- Tasks worked on: #004, #011, #028, #032, #033, #034, #035, and the browser test for #008.
+- User reply times, 4 replies: mostly under a minute, longest 2 m 9 s at 13:50.
