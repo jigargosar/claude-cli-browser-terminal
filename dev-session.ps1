@@ -1,0 +1,25 @@
+# Opens one Windows Terminal window with two tabs in this folder: pnpm watch, then pnpm ccw. Then opens WebStorm with ws.
+$ErrorActionPreference = "Stop"
+
+$dist = Join-Path $PSScriptRoot "dist"
+New-Item -ItemType Directory -Force $dist | Out-Null
+
+# Watches dist/ before pnpm watch starts, so its first build can't be missed.
+$watcher = New-Object System.IO.FileSystemWatcher $dist
+$watcher.IncludeSubdirectories = $true
+
+wt -w ccw-dev new-tab -p PowerShell --title watch -d $PSScriptRoot pwsh -NoLogo -NoExit -Command "pnpm watch"
+
+# pnpm ccw refuses to start without pnpm watch, and would serve a stale page before its first build.
+# The first build empties dist/ and then writes it, so the first file written means the build is done.
+$written = [System.IO.WatcherChangeTypes]::Created -bor [System.IO.WatcherChangeTypes]::Changed
+$result = $watcher.WaitForChanged($written, 120000)
+$watcher.Dispose()
+if ($result.TimedOut) { throw "pnpm watch wrote nothing to dist/ within 120 s." }
+
+wt -w ccw-dev new-tab -p PowerShell --title ccw -d $PSScriptRoot pwsh -NoLogo -NoExit -Command "pnpm ccw"
+
+# WebStorm opens last, so the focus moves only from the terminal to the browser to WebStorm.
+Push-Location $PSScriptRoot
+ws
+Pop-Location
