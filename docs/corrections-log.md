@@ -34,3 +34,4 @@ Three kinds of lines:
 - 2026-12-03 14:07. Claude's replies named branches, files and decisions without links or carried context. User pasted the link rules again.
 - 2026-12-03 14:09. Claude asked for three decisions without the context, the problem or the options, as if the user knew everything the agents had done. User: "Are you assuming that you have I have all the knowledge of everything that has been worked on"
 - 2026-12-03 14:21. Workflow change: for UI work, the agent first presents a mockup, and builds only after the user approves it.
+- 2026-12-03 14:35. Claude started a docs agent without asking, though starting agents needs the user's approval, and a single downloaded doc page would have done. User: "Not a good idea. Agents, every agent's form should get my approval"
