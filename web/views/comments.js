@@ -192,12 +192,18 @@ document.addEventListener("mousedown", (event) => {
   else hideAll();
 });
 
-// A label names a sentence: pick it as a click near its start would. A capital last letter skips the grid and opens
-// the comment box.
+// A label names a sentence: pick it as a click near its start would. A comment there opens, as a click on it does. A
+// capital last letter skips the grid and opens the comment box.
 const pickLabeled = async (range, secondary) => {
   getSelection().removeAllRanges();
   const first = range.getClientRects()[0];
-  await pickRange(range, near(range, first.left + 8, first.top + first.height / 2));
+  const point = { clientX: first.left + Math.min(8, first.width / 2), clientY: first.top + first.height / 2 };
+  const index = comments.findIndex((c) => hits(c.range, point));
+  if (index !== -1) {
+    const { range: commented } = comments[index];
+    return openBox(commented, near(commented, point.clientX, point.clientY), index);
+  }
+  await pickRange(range, near(range, point.clientX, point.clientY));
   if (secondary) return openBox(current, pickAnchor);
 };
 // A label names a sentence or a link. A link's capital last letter opens the editor instead of the peek.
