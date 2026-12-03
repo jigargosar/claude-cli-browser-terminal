@@ -104,6 +104,18 @@ document.addEventListener(
   },
   true,
 );
+// Alt+J jumps to the latest reply's start (views/last.js), from either pane, and the focus stays where it is. Capture
+// phase, so xterm never sees the key. Claude Code's docs list no Alt+J.
+document.addEventListener(
+  "keydown",
+  (e) => {
+    if (!(e.altKey && !e.ctrlKey && !e.shiftKey && !e.metaKey && e.code === "KeyJ")) return;
+    e.preventDefault();
+    e.stopPropagation();
+    last.jumpToReply();
+  },
+  true,
+);
 // Tab and Shift+Tab cycle the reply pane's stops and wrap at either end, so focus stays trapped in the pane. Nothing in
 // the reply is a stop. From it, or from nowhere, Tab picks the first stop and Shift+Tab the last. With no stop,
 // Tab does nothing. The terminal keeps Tab for claude.
