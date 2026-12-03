@@ -24,6 +24,8 @@
     "ccw": "node scripts/build-watch/refuse-start-without-build-watch.mjs && node server.mjs",
     "dev-session:about": "echo Opens one Windows Terminal window with a pnpm watch tab and a pnpm ccw tab, then WebStorm. ccw starts after the first build.",
     "dev-session": "pwsh -NoLogo -File scripts/dev-session/dev-session.ps1",
+    "add-dev-session-link:about": "echo One-time per machine: adds ccw dev to the Start menu, which runs pnpm dev-session here.",
+    "add-dev-session-link": "pwsh -NoLogo -NoProfile -File scripts/dev-session/add-start-menu-link.ps1",
     "process-task-list:about": "echo Dots the Task List in docs/fvp-list.md the FVP way, in a browser page. Every dot is saved at once.",
     "process-task-list": "node scripts/process-task-list/server.mjs",
     "release:about": "echo Needs entries under Unreleased in CHANGELOG.md. Builds, bumps the patch version, stamps the changelog, puts the version into the README install command, packs one tarball into published-versions/, commits it all with a tag, pushes.",
