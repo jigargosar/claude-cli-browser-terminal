@@ -21,7 +21,7 @@
 - For everything else, Claude says in one line what it is starting, then does it.
 - At each finished piece of work, Claude checks in with three lines: done, open, next. It names each commit by its subject.
 - A check-in quotes any rule it relies on.
-- Claude makes small WIP commits, one per change, so each can be reverted. Claude never pushes.
+- Claude makes small WIP commits, one per change, so each can be reverted. Claude never pushes. Claude reminds the user to push when commits are waiting.
 - Release happens only after the user's review. Rebase, not merge.
 - A new topic gets parked in the Inbox in one line, unless the user switches to it.
 - Every agent's brief asks it to report at each milestone, through SendMessage to "main".
