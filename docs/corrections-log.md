@@ -27,3 +27,4 @@ Three kinds of lines:
 - 2026-12-03 12:40. Claude called today's goal met, then listed closing steps and a next goal, so the goal seemed to move without being said. User: "whenever goalpost moves you need to say that explicitly."
 - 2026-12-03 12:40. Claude searched too narrowly for an existing journal and missed one. It also stated a guess about an ignore rule as fact.
 - 2026-12-03 12:50. Claude named a private, ignored file in committed docs. User: "If there is something personal, why would you announce?"
+- 2026-12-03 13:00. Workflow change idea, half formed: a separate meta file for meta discussion items, apart from this log and the Inbox, perhaps outside the repo. The user forgot the rest of the thought.
