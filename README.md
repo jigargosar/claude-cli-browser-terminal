@@ -71,6 +71,7 @@ A browser tab opens with the session. Flags pass through to `claude`, for exampl
 | F | Reply | Label every sentence in view; type a label to pick it |
 | F, E, C, T, X, S, R, Y, N, G, D | Reply icons | Send that reply |
 | ← → | Reply | Previous / next turn |
+| Alt+J | Anywhere | Jump to the start of the latest reply (or the speech bubble beside ‹) |
 | Ctrl+Enter, Alt+Enter | Anywhere | Send all comments |
 | Click | File reference | Show the file over the terminal, lines marked |
 | Double click | File reference | Open the file in your editor at that line |
