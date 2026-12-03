@@ -1,7 +1,8 @@
 # Opens one Windows Terminal window with two tabs in the repo root: pnpm watch, then pnpm ccw. Then opens WebStorm with ws.
+# Run it with pnpm dev-session, which always starts it in the repo root.
 $ErrorActionPreference = "Stop"
 
-$repo = (Resolve-Path "$PSScriptRoot/../..").Path
+$repo = (Get-Location).Path
 $dist = Join-Path $repo "dist"
 New-Item -ItemType Directory -Force $dist | Out-Null
 
