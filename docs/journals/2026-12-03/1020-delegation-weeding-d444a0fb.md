@@ -11,7 +11,7 @@ Started: 10:20
 - Today's goal: figure out how to handle deleted items, the weed step.
 - The Weeding section got an archive rule, and 12 ticked lines moved to `docs/archive.md`.
 - The move skipped the review that weeding requires, since the ticked task files were never read. The commit was reverted.
-- Delegation got checkpoint lines: mark Claude's own choices, read before moving content, show a batch's first item, quote rules in check-ins.
+- Delegation got checkpoint lines: mark Claude's own choices, read before moving content, show the first of several moves for review, quote rules in check-ins.
 - Delegation also got: every question comes with a recommendation, and a reminder to push.
 - The archive rule now carries the review of each ticked task.
 - Merging duplicates is to be removed from Weeding, logged as a workflow change.

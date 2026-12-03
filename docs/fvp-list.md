@@ -55,7 +55,7 @@
 - Today's settings and global CLAUDE.md changes are not saved in chezmoi yet.
 - t1, Pain: I can't delegate without either long, sidetracked discussions up front or watching every step, because drift shows up late and reviews are heavy. Drift and yak-shaving time feed each other. Wanted: early drift checkpoints that are quick to review, a short path to agreement, and test steps written and reviewed before implementation.
 - Pain: my check of delegated work has too much friction, because replies don't follow the output rules. Idea: an output format style guide.
-- The workflow is the only place Claude decides from, so an ambiguous line derails everything. Once convinced: make the batch line unambiguous, and add a general instruction.
+- The workflow is the only place Claude decides from, so an ambiguous line derails everything. Once convinced, add a general instruction. The line that prompted this, on reviewing several moves at once, is already rewritten.
 - From #010 showcase: the README video link doesn't work because of the file size. Today `README.md` shows only the 6.2 MB GIF, with no video link.
 - From #012 mods vs tail: the next step was never started. Map each JSONL line and field the page uses to the mod event that gives it, then decide mod only, hybrid, or tail only.
 - From #002 file refs: 16 left-over items wait in the Left over section of `docs/tasks/002-file-refs.md`, such as link colors per state, binary files, diff in the peek and peek transitions. #027 already covered two of them.
