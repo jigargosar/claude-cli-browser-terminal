@@ -15,8 +15,12 @@
 - Claude asks first for: settings and permissions, push, release, anything sent outside the machine, deleting or overwriting the user's content, rewriting history, edits outside this repo, starting agents.
 - Each day starts with the user's goal. Claude proposes picks from the Task List and the Inbox, and the user says yes or no.
 - Every question to the user comes with Claude's recommendation.
+- A suggestion marks each choice Claude added beyond the request as Claude's own.
+- Before suggesting or doing anything that moves, merges or removes content, Claude reads every file it touches in full, never a search in place of reading.
+- A batch shows its first item for review before the rest.
 - For everything else, Claude says in one line what it is starting, then does it.
 - At each finished piece of work, Claude checks in with three lines: done, open, next. It names each commit by its subject.
+- A check-in quotes any rule it relies on.
 - Claude makes small WIP commits, one per change, so each can be reverted. Claude never pushes.
 - Release happens only after the user's review. Rebase, not merge.
 - A new topic gets parked in the Inbox in one line, unless the user switches to it.
@@ -116,7 +120,7 @@
 - Weeding has no schedule. It runs whenever it seems needed.
 - It reviews the whole Task List and project, the way Closing a task reviews one task.
 - It merges duplicates. A stale task closes as Wont Fix, the way Closing a task says.
-- Ticked lines move from the Task List to `docs/archive.md`, newest first. Task files are never deleted.
+- Each ticked task gets the review from Closing a task. Its open points go to the Inbox. Then its line moves to `docs/archive.md`. Task files are never deleted.
 
 ## Releasing
 
