@@ -49,3 +49,16 @@ Started: 10:20
 - Where the time went: nearly all on workflow editing and corrections.
 - No task from the Task List was worked on.
 - User reply times, 6 replies: median about 2 m 8 s, longest 6 m 6 s at 12:47 on a long pasted message.
+
+## 12:58 to 13:18
+
+- A half-formed idea for a separate meta file went into the corrections log.
+- Comment window size: the only requirement is now that the box stays inside the viewport, with no auto-growth for now.
+- Its check waits on a new Inbox item for browser tests with Puppeteer and Chrome CDP, covering the comment window and the focus state machine.
+- The ignore rule for local files was confirmed safe, and it also covers folders whose names end the same way.
+- A new Inbox item asks how sessions discover private local files and how those files are backed up.
+- Correction: after a goal was met, Claude jumped to a task by FVP instead of first asking for the next goal.
+- Open: the next goal, with Claude recommending deciding which ccw issues are critical before moving to QN.
+- Where the time went: mostly workflow and privacy questions, a little on the comment window task.
+- Comment window size was touched in its task file only, with no code change.
+- User reply times, 7 replies: median about 2 m 20 s, longest 4 m 27 s at 13:05.
