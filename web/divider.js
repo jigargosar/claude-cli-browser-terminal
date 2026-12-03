@@ -1,17 +1,23 @@
 // Pane divider: drag, arrow keys, double-click resets. Saved per project (settings.js) when a change ends.
-// body.dragging is set during a drag; the terminal pauses its refit while it is set.
+// body.dragging is set during a drag, and while an arrow key is held; the terminal pauses its refit while it is set.
+// A screen reader announces it as a separator, with the terminal pane's share as its value (index.html).
 import * as saved from "./settings.js";
 
 const SPLIT_KEY = "split";
 const SPLIT_DEFAULT = 50;
+const STEP = 2;
 
 export const initDivider = ({ onDragEnd }) => {
   const divider = document.getElementById("divider");
+  const terminalPane = document.getElementById("terminal-pane");
   let dragging = false;
+  let keying = false;
   let split = SPLIT_DEFAULT;
   const showSplit = (percent) => {
     split = percent;
     document.body.style.setProperty("--split", `${percent}%`);
+    divider.setAttribute("aria-valuenow", String(Math.round(percent)));
+    divider.setAttribute("aria-valuetext", `Terminal ${Math.round(percent)}%`);
   };
   const setSplit = (percent) => {
     showSplit(percent);
@@ -19,6 +25,9 @@ export const initDivider = ({ onDragEnd }) => {
   };
   showSplit(split);
   saved.onLoad(() => showSplit(saved.get(SPLIT_KEY) ?? SPLIT_DEFAULT));
+  // A click or drag leaves the focus where it was, so the keys keep going to the pane that had them. Only Tab focuses
+  // the divider (main.js).
+  divider.addEventListener("mousedown", (e) => e.preventDefault());
   divider.addEventListener("pointerdown", (e) => {
     dragging = true;
     divider.setPointerCapture(e.pointerId);
@@ -33,9 +42,29 @@ export const initDivider = ({ onDragEnd }) => {
     saved.set(SPLIT_KEY, split);
     onDragEnd();
   });
+  // The split as it shows. The panes' minimum widths can hold the terminal pane short of the set split, so each key
+  // steps from what shows, and the first press always moves the divider.
+  const shownSplit = () => Math.round((terminalPane.offsetWidth / document.body.clientWidth) * 1000) / 10;
+  // A held key steps on each repeat, and claude gets one resize when it is released, as with a drag.
   divider.addEventListener("keydown", (e) => {
-    const step = { ArrowLeft: -2, ArrowRight: 2 }[e.key];
-    if (step) setSplit(Math.min(90, Math.max(10, split + step)));
+    const step = { ArrowLeft: -STEP, ArrowRight: STEP }[e.key];
+    if (!step || e.ctrlKey || e.altKey || e.metaKey) return;
+    e.preventDefault();
+    keying = true;
+    document.body.classList.add("dragging");
+    showSplit(Math.min(90, Math.max(10, shownSplit() + step)));
   });
+  const endKeys = () => {
+    if (!keying) return;
+    keying = false;
+    document.body.classList.remove("dragging");
+    saved.set(SPLIT_KEY, split);
+    onDragEnd();
+  };
+  divider.addEventListener("keyup", (e) => {
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") endKeys();
+  });
+  // Focus that leaves mid-press never gets the keyup.
+  divider.addEventListener("blur", endKeys);
   divider.addEventListener("dblclick", () => setSplit(SPLIT_DEFAULT));
 };

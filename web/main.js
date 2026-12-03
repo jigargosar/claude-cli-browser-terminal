@@ -7,7 +7,7 @@ import "./reader.js";
 import * as settings from "./settings.js";
 import * as last from "./views/last.js";
 import * as comments from "./views/comments.js";
-import { tabbable } from "tabbable";
+import { isTabbable, tabbable } from "tabbable";
 
 const status = document.getElementById("reply-status");
 const terminalPane = document.getElementById("terminal-pane");
@@ -131,9 +131,10 @@ document.addEventListener(
   },
   true,
 );
-// Tab and Shift+Tab cycle the reply pane's stops and wrap at either end, so focus stays trapped in the pane. Nothing in
-// the reply is a stop. From it, or from nowhere, Tab picks the first stop and Shift+Tab the last. With no stop,
-// Tab does nothing. The terminal keeps Tab for claude.
+// Tab and Shift+Tab cycle the reply pane's stops, then the divider, and wrap at either end, so focus stays out of the
+// terminal. Nothing in the reply is a stop. From it, or from nowhere, Tab picks the first stop and Shift+Tab the last,
+// the divider. With no stop, Tab does nothing; the narrow layout hides the divider. The terminal keeps Tab for claude.
+const divider = document.getElementById("divider");
 document.addEventListener(
   "keydown",
   (e) => {
@@ -141,7 +142,7 @@ document.addEventListener(
     const active = document.activeElement;
     if (terminalPane.contains(active)) return;
     e.preventDefault();
-    const stops = paneStops();
+    const stops = [...paneStops(), divider].filter((stop) => isTabbable(stop));
     if (!stops.length) return;
     const step = e.shiftKey ? -1 : 1;
     const at = stops.indexOf(active);
@@ -150,11 +151,17 @@ document.addEventListener(
   },
   true,
 );
-// The focus mark on the divider (base.css) shows which pane gets the keys, or none. Focusout runs before focus
-// lands, so it reads the result after the move.
+// The focus mark on the divider (base.css) shows which pane gets the keys, the divider, or none. Focusout runs before
+// focus lands, so it reads the result after the move.
 const markFocus = () => {
   const active = document.activeElement;
-  document.body.dataset.focus = terminalPane.contains(active) ? "terminal" : replyPane.contains(active) ? "reply" : "none";
+  document.body.dataset.focus = terminalPane.contains(active)
+    ? "terminal"
+    : replyPane.contains(active)
+      ? "reply"
+      : active === divider
+        ? "divider"
+        : "none";
 };
 document.addEventListener("focusin", markFocus);
 document.addEventListener("focusout", () => setTimeout(markFocus));
@@ -171,10 +178,18 @@ document.addEventListener("focusin", () => {
   if (terminalPane.contains(document.activeElement)) lastPane = "terminal";
   else if (replyPane.contains(document.activeElement)) lastPane = "reply";
 });
+const backToPane = () => {
+  if (lastPane === "reply") reply.focus({ preventScroll: true });
+  else terminal.focus();
+};
 document.addEventListener("focusout", () =>
   setTimeout(() => {
-    if (document.activeElement !== document.body) return;
-    if (lastPane === "reply") reply.focus({ preventScroll: true });
-    else terminal.focus();
+    if (document.activeElement === document.body) backToPane();
   }),
 );
+// Esc on the divider hands the keys back to the pane that had them. Only that: an open peek stays open.
+divider.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  e.preventDefault();
+  backToPane();
+});

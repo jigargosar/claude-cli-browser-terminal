@@ -11,8 +11,12 @@
 </head>
 <body>
 <main id="terminal-pane"><div id="term"></div></main>
-<div id="divider" role="separator" aria-orientation="vertical" aria-label="Resize panes" tabindex="0">
-  <!-- Points into the pane that gets the keys (main.js); a diamond when nothing has focus. -->
+<!-- A window splitter: Shift+Tab from the reply pane focuses it, ← → move it (divider.js). Its value, set by divider.js,
+     is the terminal pane's share of the width. -->
+<div id="divider" role="separator" aria-orientation="vertical" aria-label="Resize panes" aria-controls="terminal-pane"
+     aria-valuemin="10" aria-valuemax="90" aria-valuenow="50" tabindex="0">
+  <!-- Points into the pane that gets the keys (main.js); a diamond when nothing has focus; hidden when the divider
+       has it. -->
   <div id="focus-mark" aria-hidden="true"></div>
 </div>
 <aside id="reply-pane" aria-label="Last reply">

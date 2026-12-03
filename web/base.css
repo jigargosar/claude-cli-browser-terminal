@@ -42,7 +42,11 @@ body.dragging { cursor: col-resize; user-select: none; }
 /* Which pane gets the keys (docs/focus-indicator.md, idea 12): a triangle from the divider's center into that pane, in
    the other pane's color, so it reads on both. Nothing focused: a diamond, sepia half over the terminal, dark half over
    the reply. body[data-focus] is set by main.js. */
-#focus-mark { position: absolute; top: 50%; z-index: 6; width: 36px; height: 72px; transform: translateY(-50%); pointer-events: none; }
+#focus-mark { position: absolute; top: 50%; z-index: 6; width: 36px; height: 72px; transform: translateY(-50%); pointer-events: none;
+  transition: opacity 0.15s; }
+/* The divider has the keys (Tab, main.js): its bar turns link blue, and the mark fades out. Its shape holds until the
+   fade ends, then drops. Coming back, the next shape fades in. */
+body[data-focus="divider"] #focus-mark { opacity: 0; transition: all 0s 0.15s allow-discrete, opacity 0.15s; }
 body[data-focus="terminal"] #focus-mark { right: 50%; clip-path: polygon(100% 0, 0 50%, 100% 100%); background: var(--paper); }
 body[data-focus="reply"] #focus-mark { left: 50%; clip-path: polygon(0 0, 100% 50%, 0 100%); background: var(--term-bg); }
 body[data-focus="none"] #focus-mark {
