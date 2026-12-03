@@ -1,7 +1,7 @@
 // View "comments": select reply text, comment on it, repeat, then send all comments to claude as one message.
 // Approved mockup: docs/mockups/comments.html. Highlights use the CSS Custom Highlight API, so the reply's DOM is never
-// changed. A growing turn only appends to the page (views/last.js). A new turn replaces it and clears the comments,
-// sent or not.
+// changed. Every turn keeps its page (views/last.js), so comments live on every page and a new turn clears none.
+// Send sends the comments of all pages as one message. Spec: docs/tasks/004-comment-send-safety.md.
 import { computePosition, offset, flip, shift, inline } from "@floating-ui/dom";
 import { createElement } from "lucide";
 import { sentenceAt, sentencesIn } from "../sentence.js";
@@ -16,11 +16,25 @@ const pick = document.getElementById("comment-pick");
 const box = document.getElementById("comment-box");
 const input = box.querySelector("textarea");
 const submit = document.getElementById("comment-submit");
+const pill = document.getElementById("turn-pending");
 
-/** @type {{range: Range, text: string, comment: string}[]} */
+// A comment's state. unsent: written or edited, not sent yet. sending: sent, not yet seen in the transcript. sent: seen
+// in a prompt (confirmSent). turn: its page's turn, as data-turn names it (views/last.js). In the order written.
+/** @type {{range: Range, text: string, comment: string, state: "unsent" | "sending" | "sent", turn: string}[]} */
 const comments = [];
-const highlight = new Highlight();
-CSS.highlights.set("comment", highlight);
+// One highlight per state (base.css).
+const looks = { unsent: new Highlight(), sending: new Highlight(), sent: new Highlight() };
+CSS.highlights.set("comment", looks.unsent);
+CSS.highlights.set("comment-sending", looks.sending);
+CSS.highlights.set("comment-sent", looks.sent);
+// What Send sends: every comment not yet seen in the transcript, from all pages.
+const pending = () => comments.filter((c) => c.state !== "sent");
+// The page a node is on, or null, e.g. for the empty note.
+const pageOf = (node) => (node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement).closest("[data-turn]");
+const turnOf = (range) => pageOf(range.startContainer).dataset.turn;
+const add = (range, comment) => comments.push({ range, text: range.toString(), comment, state: "unsent", turn: turnOf(range) });
+// The turns, from views/last.js. Set by init.
+let turns = { open: () => null, ids: () => [], go: () => {} };
 // Shows the pick (see `current`). The browser selection can't: the comment box takes it when it gets the focus.
 const picked = new Highlight();
 CSS.highlights.set("picked", picked);
@@ -43,8 +57,6 @@ const same = (a, b) =>
 // The one pick: a clicked sentence, or a selection in the reply. The highlight and the popup read only this. The
 // browser selection is an input to it, and stays until a popup button is pressed, so Ctrl+C still copies it.
 let current = null;
-// True while an older page is open (setReadOnly).
-let readOnly = false;
 
 // Floating UI places the element at the anchor once. It stays there while #reply scrolls. Resolves once it is placed.
 // Only then can it take focus.
@@ -76,21 +88,37 @@ const openBox = async (range, anchor, index) => {
   input.focus();
 };
 
+// The pill's turn: the nearest other page with comments to send.
+let pillTurn = null;
 const render = () => {
-  highlight.clear();
-  for (const c of comments) highlight.add(c.range);
-  submit.hidden = readOnly || comments.length === 0;
-  submit.textContent = `Send ${comments.length} comment${comments.length === 1 ? "" : "s"} · Alt+Enter`;
+  for (const look of Object.values(looks)) look.clear();
+  for (const c of comments) looks[c.state].add(c.range);
+  const out = pending();
+  const ids = turns.ids();
+  const older = out.filter((c) => c.turn !== ids.at(-1)).length;
+  submit.hidden = out.length === 0;
+  submit.textContent =
+    `Send ${out.length} comment${out.length === 1 ? "" : "s"} · Alt+Enter` + (older ? ` · ${older} from older turns` : "");
+  // The pill: comments to send on other pages, and the nearest such page. A tie goes to the newer page.
+  const open = ids.indexOf(turns.open());
+  const away = out.filter((c) => c.turn !== turns.open() && ids.includes(c.turn));
+  pill.hidden = away.length === 0;
+  if (!away.length) return;
+  const at = away
+    .map((c) => ids.indexOf(c.turn))
+    .reduce((best, i) => (Math.abs(i - open) < Math.abs(best - open) || (Math.abs(i - open) === Math.abs(best - open) && i > best) ? i : best));
+  pillTurn = ids[at];
+  pill.textContent = `${away.length} unsent · turn ${at + 1}`;
 };
 
-// An empty comment deletes it. That is the only way to delete one.
+// An empty comment deletes it. That is the only way to delete one. Changed text makes a comment unsent again.
 const save = () => {
   const text = input.value.trim();
   const { range, index } = editing;
   if (index === undefined) {
-    if (text) comments.push({ range, text: range.toString(), comment: text });
+    if (text) add(range, text);
   } else if (text) {
-    comments[index].comment = text;
+    if (text !== comments[index].comment) Object.assign(comments[index], { comment: text, state: "unsent" });
   } else {
     comments.splice(index, 1);
   }
@@ -100,17 +128,15 @@ const save = () => {
 };
 
 // Numbered list: each quote as a blockquote, its comment under it.
-const message = () =>
-  comments
-    .map((c, i) => `${i + 1}. ${c.text.trim().split("\n").map((line) => `> ${line}`).join("\n   ")}\n   ${c.comment}`)
-    .join("\n\n");
+const quoted = (c) => c.text.trim().split("\n").map((line) => `> ${line}`).join("\n   ");
+const message = (list) => list.map((c, i) => `${i + 1}. ${quoted(c)}\n   ${c.comment}`).join("\n\n");
 
 // The grid's buttons, built once. Each one acts on the current pick: its text becomes the comment, with no box to write
 // in; an entry with no text (Reply) opens the box. The key, tiny in the corner, does the same (see the keydown below).
 const run = (phrase) => {
   getSelection().removeAllRanges();
   if (!phrase.text) return openBox(current, pickAnchor);
-  comments.push({ range: current, text: current.toString(), comment: phrase.text });
+  add(current, phrase.text);
   hideAll();
   render();
 };
@@ -137,8 +163,10 @@ const span = (range, x) => {
 };
 let pickAnchor = null;
 
-// The pick changes only here. A pick that is already on view keeps its popup where it is.
+// The pick changes only here. A pick that is already on view keeps its popup where it is. Only text on a page takes a
+// comment, since each comment belongs to a turn.
 const pickRange = (range, anchor) => {
+  if (!pageOf(range.startContainer)) return;
   if (!pick.hidden && same(range, current)) return;
   if (!box.hidden) save();
   current = range;
@@ -164,13 +192,12 @@ let pressed = false;
 document.addEventListener("mousedown", () => (pressed = true), true);
 window.addEventListener("mouseup", () => (pressed = false), true);
 document.addEventListener("selectionchange", () => {
-  if (pressed || readOnly) return;
+  if (pressed) return;
   const range = selected();
   if (range) return pickRange(range, near(range, Infinity, 0));
 });
 
 reply.addEventListener("mouseup", (event) => {
-  if (readOnly) return;
   const range = selected();
   if (range) return pickRange(range, near(range, event.clientX, event.clientY));
   const index = comments.findIndex((c) => hits(c.range, event));
@@ -207,7 +234,7 @@ const pickTarget = (target, secondary) => {
 };
 
 // What F labels: sentences and links, sentences only, or links only. Shift+F moves to the next mode. The mode is saved
-// (settings.js) and shows in the turn bar. An older page has no picks, so F labels its links only, in any mode.
+// (settings.js) and shows in the turn bar. Only sentences on a page get a label, not the empty note.
 const MODES = { mixed: "sentences + links", sentences: "sentences", links: "links" };
 const modeLabel = document.getElementById("label-mode");
 const labelMode = () => (Object.hasOwn(MODES, settings.get("labelMode")) ? settings.get("labelMode") : "mixed");
@@ -220,8 +247,9 @@ const nextMode = () => {
   showMode();
 };
 const labelTargets = () => {
-  const mode = readOnly ? "links" : labelMode();
-  const sentences = mode === "links" ? [] : sentencesIn(reply).filter((range) => hints.inView(range, reply));
+  const mode = labelMode();
+  const sentences =
+    mode === "links" ? [] : sentencesIn(reply).filter((range) => hints.inView(range, reply) && pageOf(range.startContainer));
   const links = mode === "sentences" ? [] : linksInView();
   return [...sentences, ...links];
 };
@@ -272,14 +300,14 @@ input.addEventListener("keydown", (event) => {
 // Every reload or close asks first. Comments live only in page memory.
 window.addEventListener("beforeunload", (event) => event.preventDefault());
 
-// An older page is read-only (views/last.js): no picks, no Send. The comments stay on the latest page, which is only
-// hidden, so nothing is lost.
-export const setReadOnly = (flag) => {
-  readOnly = flag;
+// The page on view is about to hide (views/last.js). An open box saves, so nothing typed is lost, and the popups close.
+export const leavePage = () => {
   if (!box.hidden) save();
   hideAll();
-  render();
 };
+
+// Re-reads the turns: a new turn, or another page on view, changes the Send label and the pill.
+export const refresh = () => render();
 
 export const clear = () => {
   comments.length = 0;
@@ -288,17 +316,32 @@ export const clear = () => {
   render();
 };
 
-// Sends every comment to claude as one message. Set by init.
+// Compared with the paste tags gone and the whitespace collapsed: the terminal and Claude Code change both.
+const flat = (text) => text.replace(/<\/?pasted_content\b[^>]*>/g, "").replace(/\s+/g, " ").trim();
+// A comment on its way is sent once a prompt holds both its quote, as the message writes it, and its comment. One that
+// never shows up stays on its way, and the next Send includes it.
+export const confirmSent = (prompt) => {
+  const text = flat(prompt.text);
+  const seen = comments.filter(
+    (c) => c.state === "sending" && text.includes(flat(quoted(c))) && text.includes(flat(c.comment)),
+  );
+  for (const c of seen) c.state = "sent";
+  if (seen.length) render();
+};
+
+// Sends every unsent and on-its-way comment, from all pages, to claude as one message. Set by init.
 let send = null;
 const sendAll = () => {
-  if (readOnly || comments.length === 0) return;
-  send(message());
-  comments.length = 0;
+  const out = pending();
+  if (!out.length) return;
+  send(message(out));
+  for (const c of out) c.state = "sending";
   render();
 };
 
 export const init = (wiring) => {
-  send = wiring.send;
+  ({ send, turns } = wiring);
+  pill.addEventListener("click", () => turns.go(pillTurn));
   submit.addEventListener("click", sendAll);
   // Alt+Enter or Ctrl+Enter anywhere in the reply pane sends. In the comment box it saves that comment first.
   // Alt+Enter, because right Ctrl is the speech-to-text key.
