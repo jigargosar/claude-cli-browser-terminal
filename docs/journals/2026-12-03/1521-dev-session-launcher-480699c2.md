@@ -107,3 +107,16 @@
 - Time went roughly 55% to the cron discussion, 45% to the #004 checks.
 - Task #004 from the Task List was tested on the integration branch.
 - User answer times in seconds, in order: 34, 44, 28, 57, 37, 53, 55, 34, 27, 17, 473, 31, 36, 26, 40, 56, 1446, 35, 248.
+
+## 20:33 to 21:00, session end
+
+- The user's manual-control idea for comments went into the Inbox: comments kept on every page, and only the chosen ones sent.
+- Claude explained how comments are confirmed: Send marks them sending, and a prompt in the transcript holding their quote and text marks them sent, with no timeout.
+- A message typed in the terminal removed an unsent comment, and Claude wrongly concluded it was still there.
+- The user found that checks 1 to 3 ran in this session's tab, on main's code, because Claude never said to test in the integration tab.
+- Claude reverted the handoff marks and the task tick that rested on those checks, and reworded the dialog bug as seen on main.
+- Claude had not read the other task files' Done when lines, then read them in full.
+- docs/handoff.md now starts with the test setup and lists 20 manual checks, all pending.
+- Corrections: concluding without asking, the wrong test tab, unread task files.
+- Time went roughly 40% to the wrong-tab discovery and cleanup, 30% to the handoff, 30% to explanations.
+- Tasks #004, #028, #032, #033, #034 and #035 from the Task List were worked on as test planning.
