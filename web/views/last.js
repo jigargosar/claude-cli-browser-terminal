@@ -8,13 +8,10 @@ const reply = document.getElementById("reply");
 const status = document.getElementById("reply-status");
 const timeFormat = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" });
 
-// Two pages inside #reply, which stays the scroller. live follows the latest turn and holds the comments. old shows
-// an older turn, read-only. Stepping back only hides live, so its text nodes, and the comments on them, survive.
-const live = document.createElement("div");
-const old = document.createElement("div");
-old.hidden = true;
-live.innerHTML = reply.innerHTML;
-reply.replaceChildren(live, old);
+// One kept page per turn inside #reply, which stays the scroller. A page is drawn once, when its turn first shows, and
+// only hidden while another page shows, so its text nodes, and the comments on them, survive. Each page keeps its own
+// scroll. The empty note shows while there are no turns.
+const placeholder = reply.querySelector(".empty");
 
 // Each code block gets a bar with Wrap and Copy. Blocks start wrapped. marked has no extension for this
 // (marked.js.org, Known Extensions).
@@ -75,13 +72,30 @@ const replyNode = (item) => {
   return node;
 };
 
-// A page grows only by appending. No text node already on the page is replaced or moved, so its comments survive.
-const newPage = (root) => newTurnPage(root, { replyNode });
 // True while claude waits on a dialog (server.mjs). Only the latest turn can wait.
 let waiting = false;
+// A page grows only by appending. No text node already on the page is replaced or moved, so its comments survive.
 const fill = (page, turn, latest) => {
   for (const item of turn) page.add(item);
   page.update({ latest, mode: turn.mode, cost: turn.cost, waiting: latest && waiting });
+};
+
+// The kept pages, keyed by their turn's first item. data-turn names the page's turn to the comments
+// (views/comments.js).
+/** @type {Map<string, {el: HTMLDivElement, page: ReturnType<typeof newTurnPage>, scroll: number}>} */
+const pages = new Map();
+// The page on view, or null.
+let onView = null;
+const pageFor = (turn) => {
+  const id = turn[0].id;
+  if (!pages.has(id)) {
+    const el = document.createElement("div");
+    el.dataset.turn = id;
+    el.hidden = true;
+    reply.append(el);
+    pages.set(id, { el, page: newTurnPage(el, { replyNode }), scroll: 0 });
+  }
+  return pages.get(id);
 };
 
 // Back and forward: ‹ › beside the gear, or ← → while the reply has focus. viewing is the open page's index, or null
@@ -95,12 +109,12 @@ let turns = [];
 let viewing = null;
 // The latest output's id when the reader left the latest page. Newer output turns on "new".
 let leftAt = null;
-// live's scroll while an older page is open, restored on the way back.
-let liveScroll = 0;
-// Tells the comments whether the open page is read-only (main.js).
-let setReadOnly = () => {};
-// The turn's first item names it on the page, so new output can tell growth from a new turn.
-let shownTurn = null;
+// Set by init (main.js). leaving: the page on view is about to hide, so the comments save an open box first.
+// changed: the turns or the open page changed.
+let leaving = () => {};
+let changed = () => {};
+// The latest turn's first item names it, so new output can tell growth from a new turn.
+let latestTurn = null;
 
 const latestId = () => turns.at(-1)?.findLast((i) => i.at).id ?? null;
 // The open page's turn, e.g. "Turn 5 of 12".
@@ -111,37 +125,52 @@ const updateNav = () => {
   prevButton.disabled = at <= 0;
   nextButton.disabled = at >= turns.length - 1;
   newBadge.hidden = viewing === null || latestId() === leftAt;
+  changed();
 };
 
-// The live page. Null until a turn is drawn, and while a new turn's crossfade waits to swap.
-let livePage = null;
+// Shows the turn's page at the scroll it had, and hides the page that was on view. A new page starts at its top.
+const reveal = (turn) => {
+  const next = pageFor(turn);
+  fill(next.page, turn, turn === turns.at(-1));
+  if (next === onView) return;
+  if (onView) {
+    onView.scroll = reply.scrollTop;
+    onView.el.hidden = true;
+  }
+  placeholder.hidden = true;
+  next.el.hidden = false;
+  reply.scrollTop = next.scroll;
+  onView = next;
+};
 
-// live follows the latest turn, on view or hidden. Returns true only for a new turn, so main.js clears the comments
-// then and never while the turn grows.
-const drawLive = (turn) => {
+// The latest turn's page follows it, on view or hidden.
+const drawLatest = (turn) => {
   const last = turn.findLast((i) => i.at);
   status.textContent = `Updated ${timeFormat.format(new Date(last.at))}`;
   // The same turn grew: append, so the text on the page, its comments and its scroll stay as they are. During a
   // pending crossfade there is no page yet; the swap draws the turn as it is by then.
-  if (turn[0].id === shownTurn) {
-    if (livePage) fill(livePage, turn, true);
-    return false;
+  if (turn[0].id === latestTurn) {
+    if (pages.has(latestTurn)) fill(pages.get(latestTurn).page, turn, true);
+    return;
   }
-  shownTurn = turn[0].id;
-  livePage = null;
-  // Hidden behind an older page: no crossfade, and the older page keeps its scroll. live starts at its top on return.
+  // The page that was latest stops showing "Running".
+  const before = turns.find((t) => t[0].id === latestTurn);
+  if (before && pages.has(latestTurn)) fill(pages.get(latestTurn).page, before, false);
+  latestTurn = turn[0].id;
+  // Hidden behind an older page: no crossfade, and the older page keeps its scroll. The new page starts at its top.
   if (viewing !== null) {
-    livePage = newPage(live);
-    fill(livePage, turn, true);
-    liveScroll = 0;
-    return true;
+    fill(pageFor(turn).page, turn, true);
+    return;
   }
+  // The page on view hides, so an open comment box saves first.
+  leaving();
   // A new turn starts at its top. The swap runs in a view transition, so the old page crossfades into the new one
-  // (base.css) and the text never slides past the eye. It draws the latest turn, which may have grown meanwhile.
+  // (base.css) and the text never slides past the eye. It draws the latest turn, which may have grown meanwhile. An
+  // older page opened in between keeps the view.
   const swap = () => {
-    livePage = newPage(live);
-    fill(livePage, turns.at(-1), true);
-    reply.scrollTop = 0;
+    const latest = turns.at(-1);
+    if (viewing === null) reveal(latest);
+    else fill(pageFor(latest).page, latest, true);
   };
   document.startViewTransition(swap).ready.catch(() => {
     // A skipped transition rejects ready, e.g. a hidden tab or a newer transition. The swap still runs, so only the
@@ -149,35 +178,36 @@ const drawLive = (turn) => {
     // Empty on purpose: this catch recovers, so it does not break the no-empty-catch rule. No error is swallowed.
     // https://drafts.csswg.org/css-view-transitions-1/#skip-the-view-transition-algorithm
   });
-  return true;
 };
 
-// Back to live: old empties, live shows at the scroll it had, and comments work again.
+// Back to the latest page, at the scroll it had.
 const followLatest = () => {
   viewing = null;
-  old.hidden = true;
-  old.replaceChildren();
-  live.hidden = false;
-  reply.scrollTop = liveScroll;
-  setReadOnly(false);
+  if (turns.length) reveal(turns.at(-1));
 };
 
-// Called on every new item. Returns true when live shows a new turn, so main.js clears the comments only then.
+// Called on every new item.
 export const show = (items) => {
   turns = turnsOf(items);
   if (viewing !== null && viewing >= turns.length - 1) followLatest();
-  let changed;
+  // Pages of turns no longer in the list, e.g. after /clear, go. The page on view stays until another replaces it.
+  const ids = new Set(turns.map((t) => t[0].id));
+  for (const [id, p] of pages) {
+    if (ids.has(id) || p === onView) continue;
+    p.el.remove();
+    pages.delete(id);
+  }
   if (!turns.length) {
-    shownTurn = null;
-    livePage = null;
-    live.innerHTML = '<p class="empty">Replies from this session show up here.</p>';
+    latestTurn = null;
+    for (const p of pages.values()) p.el.remove();
+    pages.clear();
+    onView = null;
+    placeholder.hidden = false;
     status.textContent = "Waiting for the first reply";
-    changed = true;
   } else {
-    changed = drawLive(turns.at(-1));
+    drawLatest(turns.at(-1));
   }
   updateNav();
-  return changed;
 };
 
 // A new session, e.g. /clear: its turns are not the old ones, so the page follows the latest again.
@@ -188,27 +218,28 @@ export const reset = () => {
 const go = (to) => {
   const at = viewing ?? turns.length - 1;
   if (to < 0 || to >= turns.length || to === at) return;
+  // The page on view hides, so an open comment box saves first.
+  leaving();
   if (to === turns.length - 1) {
     followLatest();
   } else {
-    if (viewing === null) {
-      leftAt = latestId();
-      liveScroll = reply.scrollTop;
-      setReadOnly(true);
-    }
+    if (viewing === null) leftAt = latestId();
     viewing = to;
-    fill(newPage(old), turns[to], false);
-    live.hidden = true;
-    old.hidden = false;
-    reply.scrollTop = 0;
+    reveal(turns[to]);
   }
   updateNav();
 };
 
+// For the comments (views/comments.js): the open page's turn, every turn in order, and a jump to a turn's page. A turn
+// is named by its first item's id, as data-turn names its page.
+export const openTurn = () => (turns.length ? turns[viewing ?? turns.length - 1][0].id : null);
+export const turnIds = () => turns.map((t) => t[0].id);
+export const goTo = (id) => go(turns.findIndex((t) => t[0].id === id));
+
 // The running turn's elapsed time ticks.
 const tick = () => {
   const turn = turns.at(-1);
-  if (livePage && turn) livePage.update({ latest: true, mode: turn.mode, cost: turn.cost, waiting });
+  if (turn && pages.has(latestTurn)) pages.get(latestTurn).page.update({ latest: true, mode: turn.mode, cost: turn.cost, waiting });
 };
 setInterval(tick, 1000);
 
@@ -217,8 +248,8 @@ export const setWaiting = (next) => {
   tick();
 };
 
-export const init = ({ readOnly }) => {
-  setReadOnly = readOnly;
+export const init = (wiring) => {
+  ({ leaving, changed } = wiring);
 };
 
 prevButton.addEventListener("click", () => go((viewing ?? turns.length - 1) - 1));

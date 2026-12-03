@@ -38,10 +38,9 @@ const server = connect({
   },
   onItem: (item) => {
     items.push(item);
-    // Comments live on the latest page. A growing turn only appends, so they clear only when a new turn starts.
-    if (last.show(items)) {
-      comments.clear();
-    }
+    // Every turn keeps its page, so a new turn clears no comments. A prompt may be the comments that were sent.
+    last.show(items);
+    if (item.kind === "prompt") comments.confirmSent(item);
     if (item.kind === "turn_end" && reloadPending) {
       server.log("reload at turn end");
       location.reload();
@@ -72,9 +71,10 @@ comments.init({
     server.input("\r");
     terminal.focus();
   },
+  turns: { open: last.openTurn, ids: last.turnIds, go: last.goTo },
 });
-// An older page is read-only. The latest page, and its comments, wait hidden until the reader steps back to it.
-last.init({ readOnly: comments.setReadOnly });
+// Before a page hides, an open comment box saves. A new turn or another page re-reads the Send label and the pill.
+last.init({ leaving: comments.leavePage, changed: comments.refresh });
 terminal.focus();
 
 // Focus: Alt+` is the only way between the panes (capture phase, so xterm never sees the key). Into the reply pane,
