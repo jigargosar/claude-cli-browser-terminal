@@ -2,16 +2,34 @@
 
 Written at the end of a session for the next one.
 Each session rewrites it when it ends.
-Last written: 2026-12-03, about 14:30, by the session in `docs/journals/2026-12-03/1020-delegation-weeding-d444a0fb.md`.
+Last written: 2026-12-03, about 21:00, by the session in `docs/journals/2026-12-03/1521-dev-session-launcher-480699c2.md`.
+
+## Start here, every session, until the manual checks are done
+
+- Every manual check runs in the integration tab, never in the tab of the session you talk to.
+- The session's own tab runs main's code, which has none of the features below.
+- On 2026-12-03, checks 1 to 3 ran in the wrong tab by mistake, so their results were thrown away.
+- Each check Claude gives starts with "In the integration tab".
+- Setup, done by the user in a new PowerShell window, one line:
+
+```
+cd C:/Users/jigar/projects/claude-cli-browser-terminal/.claude/worktrees/agent-a45166353b410cb28 && pnpm exec vite build && node server.mjs
+```
+
+- Claude copies that line to the clipboard as a single line when asked.
+- The build is needed whenever the integration branch's code changed since the last build.
+- Never run `pnpm ccw` or `pnpm watch` there.
+- Every checkout shares the watch port 7689, so `pnpm watch` there fails while main's watch runs.
+- `pnpm ccw` there would start against main's watch and serve a stale page.
+- Resume at the first check below that isn't marked done.
 
 ## Where things are
 
-- `main` holds only docs, workflow and tracking changes from today, plus the comment window size CSS from #008.
-- Restarting the server on `main` changes nothing.
-- 70 or more commits on `main` wait for the user to push.
-- All of today's feature code waits on one integration branch, `worktree-agent-a45166353b410cb28`.
+- `main` holds docs, workflow and tracking changes, plus the comment window size CSS from #008, and the dev session scripts.
+- Many commits on `main` wait for the user to push.
+- All feature code waits on one integration branch, `worktree-agent-a45166353b410cb28`.
 - Its worktree is `.claude/worktrees/agent-a45166353b410cb28`.
-- It holds nine agent branches in a straight line on top of `main` as it was at about 14:05, with no merge commits.
+- It holds nine agent branches in a straight line on top of `main` as it was at about 14:05 on 2026-12-03, with no merge commits.
 - `pnpm test:browser` passes 28 of 28 there.
 
 ## What the integration branch holds
@@ -26,31 +44,62 @@ Last written: 2026-12-03, about 14:30, by the session in `docs/journals/2026-12-
 - `docs/reference/reply-pane-lag.md`: why the reply pane lags the terminal.
 - `docs/reference/code-map.md`: files, data flow, focus as state machines, keys by layer, risky spots.
 
+## Manual checks, all pending
+
+- None is done on the integration branch yet.
+- Sources: the old handoff list, and the Done when lines in each task file, read in full on 2026-12-03.
+- #028 and #011 have no Done when lines, so their checks come from the old handoff list.
+
+### #004 comment send safety, also #011
+
+1. Comment on a page, then answer "No" in a dialog: the comments stay, the Send button says "from older turns", and the turn-bar pill shows.
+2. With a dialog open, Send leaves the comments dashed.
+3. After Send, the comments get the dashed underline, then fade when the prompt appears.
+4. On an older page, click, F, edit and delete work.
+5. Editing a sent comment makes it unsent.
+6. A message typed in the terminal leaves unsent comments on the page. On main's build, it removed them.
+
+### #028 pane traversal
+
+7. After a send, check whether Esc still reaches Claude to interrupt it. The agent expected it doesn't until Alt+` moves focus back.
+8. A dictation tool that sends text and Enter in one chunk moves the focus to the reply.
+9. The divider's focus look.
+
+### #032 project indicator
+
+10. Each tab shows its project name and its own color at the top of the page, and in the tab title.
+11. Two real projects get different colors, after a server restart.
+
+### #033 picking gaps
+
+12. F on a commented sentence opens the existing comment, as a click does.
+13. A double click on a link opens the real editor at the line, and no pills show.
+14. Click and F work on the previous message at the top, and on points that start with a link.
+
+### #034 jump to reply start
+
+15. One key, Alt+J, and one button jump to the start of the latest reply.
+16. The jump icon's look.
+
+### #035 app info
+
+17. The page shows its version, the Unreleased part of the changelog and the shortcut list.
+18. The version label in the narrow layout.
+19. Blocked: `pnpm watch` rebuilds when `CHANGELOG.md` or `README.md` change. It needs main's watch stopped first.
+20. Blocked: the next `pnpm release` puts the new version in the tarball's page.
+
 ## Next steps, in order
 
-1. The user runs ccw from the integration worktree: `pnpm exec vite build && node server.mjs` in that folder.
-2. Don't use `pnpm ccw` or `pnpm watch` there, since their lock port is shared with the main checkout.
-3. The user does the manual checks below.
-4. Fixes from those checks happen on the integration branch, never on `main`.
-5. Change #034 to jump to the start of the final answer, the last stretch of text after the last tool call, not the first text of the turn.
-6. Once the user approves, bring the integration branch into `main` by rebase, add the changelog lines below under Unreleased, and propose a release.
-7. Ask the user before deleting the 10 agent worktrees and branches under `.claude/worktrees/`.
-
-## Manual checks left
-
-1. #004 with real claude: comment, answer "No" on a permission dialog, and check the comments remain.
-2. #004: press Send with a dialog open, and check the comments stay dashed.
-3. #004: a real sent message fades its comments.
-4. #028: after a send, check whether Esc still reaches claude to interrupt it. The agent expects it doesn't until Alt+` moves focus back.
-5. #028: a dictation tool that sends text and Enter in one chunk moves focus to the reply.
-6. #033: a double click on a link opens the real editor at that line.
-7. #032: two real projects get different colors, after a server restart.
-8. #035: `pnpm watch` rebuilds when `CHANGELOG.md` or `README.md` change.
-9. #035: the next `pnpm release` puts the new version in the tarball's page.
-10. Visual: the project bar, the version label in the narrow layout, the jump icon, the divider's focus look.
+1. The manual checks above, in the integration tab.
+2. Fixes from those checks happen on the integration branch, never on `main`.
+3. Change #034 to jump to the start of the final answer, the last stretch of text after the last tool call, not the first text of the turn.
+4. Once the user approves, bring the integration branch into `main` by rebase, add the changelog lines below under Unreleased, and propose a release.
+5. Ask the user before deleting the 10 agent worktrees and branches under `.claude/worktrees/`.
 
 ## Open decisions and doubts
 
+- Send with a permission dialog open approves the dialog, seen on main's build. It's in the Inbox. Until it's fixed, the user avoids Send while a dialog is open.
+- Manual control of comments, chosen by the user per comment, is in the Inbox. #004 sends every pending comment.
 - #034: the user wants vim-like keys to traverse the parts of a reply. The design is open.
 - #004: the unsent-comments pill pushes the other turn-bar items sideways, against "nothing shifts". The "new" badge already does the same.
 - #032: two projects can get similar colors, and there is no override.
@@ -60,6 +109,8 @@ Last written: 2026-12-03, about 14:30, by the session in `docs/journals/2026-12-
 - #033: "points that start with a link don't select the line" could not be reproduced.
 - Reply pane lag: proposed fixes are a "Claude is writing" status from the request start, and one extra read after each read in `follow-jsonl.mjs`. Not built.
 - For UI work, an agent now presents a mockup first, per `docs/corrections-log.md`.
+- The dev session launcher, `pnpm dev-session` and the Start menu link from `pnpm add-dev-session-link`, is parked. The hidden launcher shows nothing and hides its errors. Its last two fixes are untested.
+- The journal job now runs every 45 minutes as a chain of one-shot jobs. `docs/WORKFLOW.md` still says 20 minutes.
 
 ## Changelog lines, collected from the agents' reports
 
@@ -76,5 +127,5 @@ Last written: 2026-12-03, about 14:30, by the session in `docs/journals/2026-12-
 
 - `docs/qol-list.md`: every quality-of-life annoyance in one order, each with today and done when.
 - `docs/corrections-log.md`: corrections and workflow changes, loaded at every session start.
-- `docs/journals/`: one public journal per session, written every 20 minutes.
+- `docs/journals/`: one public journal per session, written about every 45 minutes.
 - `docs/fvp-list.md`: the Task List and the Inbox.
