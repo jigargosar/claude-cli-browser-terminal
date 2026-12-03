@@ -63,3 +63,4 @@
 - From #031 delegation: a process-check agent, only if a review shows drift.
 - Browser tests: Puppeteer and Chrome CDP, for the comment window and the focus state machine, instead of tedious manual checks.
 - Private local files: how a session discovers them without any committed file naming them, and how they are backed up so nothing is lost.
+- bug: output shows in the terminal well before it shows in the reply pane. Something may have changed recently.
