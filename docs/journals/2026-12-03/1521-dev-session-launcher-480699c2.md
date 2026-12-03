@@ -90,3 +90,20 @@
 - Time went mostly to the manual checks.
 - Task #004 from the Task List was tested, on the integration branch.
 - User answer times in seconds, in order: 43, 54, 226, 671.
+
+## 19:29 to 20:33
+
+- The user asked to change the journal job from 20 to 45 minutes.
+- Claude first set up three cron jobs, since one cron line can't express 45 minutes, and the scheduler's per-job offsets made the gaps uneven, one of them 17 minutes.
+- The user challenged the cron explanation several times, and Claude explained it with the old job's actual run times.
+- The old 20-minute job missed 4 of 10 runs between 16:29 and 19:29, cause unknown.
+- The user accepted imprecision but not a 20-minute gap.
+- Decision: a chain of one-shot jobs, each journal run scheduling the next one 45 minutes later.
+- The three jobs were deleted, and the first one-shot job fired at 20:33.
+- Send approving an open dialog went into the Inbox as a bug, since #004 lists Send into a dialog as unchanged.
+- In the #004 task file, the dialog check was ticked, and the "No" check stays open, since its button label and pill weren't checked.
+- The user questioned why Send is allowed with a dialog open, and how long comments stay dashed: forever, until the next Send.
+- Open: manual check 3, whether a sent comment fades.
+- Time went roughly 55% to the cron discussion, 45% to the #004 checks.
+- Task #004 from the Task List was tested on the integration branch.
+- User answer times in seconds, in order: 34, 44, 28, 57, 37, 53, 55, 34, 27, 17, 473, 31, 36, 26, 40, 56, 1446, 35, 248.
