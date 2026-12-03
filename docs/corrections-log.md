@@ -22,3 +22,4 @@ Three kinds of lines:
 - 2026-12-03 11:38. Workflow change, agreed: remove "It merges duplicates." from the Weeding section. A duplicate found during work goes through the task change rule in Task File.
 - 2026-12-03 11:52. Claude started check-in items with the bare label "Open.", without saying what is open or why. User: "explain", twice.
 - 2026-12-03 10:39. Claude suggested and ran the weeding move without reading the ticked task files, and drew a wrong conclusion. Yesterday's agent did the same. User: "The only point is not reading relevant point with these things points and doing a bad conclusion."
+- 2026-12-03 12:18. Claude's check-in put the untested transcript reading next to the weeding next step, and the user read them as connected. User: "None of these tasks have anything to do with transcript. Is that clear?"
