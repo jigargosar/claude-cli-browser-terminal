@@ -173,13 +173,15 @@ reply.addEventListener("mouseup", (event) => {
   if (readOnly) return;
   const range = selected();
   if (range) return pickRange(range, near(range, event.clientX, event.clientY));
+  // Links, file references (web/refs.js) and buttons keep their click, also inside a commented range.
+  if (event.target.closest("a, button, .file-ref.ok")) return;
   const index = comments.findIndex((c) => hits(c.range, event));
   if (index !== -1) {
     const { range: commented } = comments[index];
     return openBox(commented, near(commented, event.clientX, event.clientY), index);
   }
-  // A single click picks the sentence under it. Links, file references (web/refs.js) and buttons keep their click.
-  if (event.detail !== 1 || event.target.closest("a, button, .file-ref.ok")) return;
+  // A single click picks the sentence under it.
+  if (event.detail !== 1) return;
   const sentence = sentenceAt(event.clientX, event.clientY);
   if (sentence) return pickRange(sentence, near(sentence, event.clientX, event.clientY));
 });
