@@ -43,7 +43,8 @@ export const initDivider = ({ onDragEnd }) => {
     onDragEnd();
   });
   // The split as it shows. The panes' minimum widths can hold the terminal pane short of the set split, so each key
-  // steps from what shows, and the first press always moves the divider.
+  // steps from what shows, and keeps what shows: the first press back always moves the divider, and the screen reader
+  // reads the real share.
   const shownSplit = () => Math.round((terminalPane.offsetWidth / document.body.clientWidth) * 1000) / 10;
   // A held key steps on each repeat, and claude gets one resize when it is released, as with a drag.
   divider.addEventListener("keydown", (e) => {
@@ -53,6 +54,7 @@ export const initDivider = ({ onDragEnd }) => {
     keying = true;
     document.body.classList.add("dragging");
     showSplit(Math.min(90, Math.max(10, shownSplit() + step)));
+    showSplit(shownSplit());
   });
   const endKeys = () => {
     if (!keying) return;
