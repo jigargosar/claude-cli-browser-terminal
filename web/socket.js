@@ -1,17 +1,18 @@
 // The socket to server.mjs. One message type per line:
-//   server -> page: settings (saved page settings, first on connect), o (terminal output), items (the whole conversation),
-//                   item (one new item), waiting (true while claude waits on a dialog), reload (page rebuilt),
+//   server -> page: project (name, path and hue, first on connect), settings (saved page settings), o (terminal output),
+//                   items (the whole conversation), item (one new item), waiting (true while claude waits on a dialog), reload (page rebuilt),
 //                   error (the server crashed; its stack)
 //   page -> server: i (typed input), r (cols and rows; the first one starts claude), s (all page settings, to save),
 //                   l (one line for the server's reload log)
 // The page sends its first r after settings, so claude starts at the saved split's size.
 // Close codes: 4000 the server refused this tab, 4001 claude exited and the server stopped, 4002 the server crashed.
-export const connect = ({ size, onSettings, onOutput, onItems, onItem, onWaiting, onReload, onError, onClosed }) => {
+export const connect = ({ size, onProject, onSettings, onOutput, onItems, onItem, onWaiting, onReload, onError, onClosed }) => {
   const ws = new WebSocket("ws://" + location.host);
   const send = (m) => ws.readyState === 1 && ws.send(JSON.stringify(m));
   ws.onmessage = (e) => {
     const m = JSON.parse(e.data);
-    if (m.t === "settings") {
+    if (m.t === "project") onProject(m.project);
+    else if (m.t === "settings") {
       onSettings(m.settings);
       send({ t: "r", ...size() });
     } else if (m.t === "o") onOutput(m.d);

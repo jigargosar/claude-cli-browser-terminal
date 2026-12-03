@@ -3,6 +3,7 @@ import { showError } from "./errors.js";
 import * as terminal from "./terminal.js";
 import { initDivider } from "./divider.js";
 import { connect } from "./socket.js";
+import * as project from "./project.js";
 import "./reader.js";
 import * as settings from "./settings.js";
 import * as last from "./views/last.js";
@@ -21,6 +22,7 @@ let reloadPending = false;
 const midTurn = () => items.findLast((i) => i.kind === "prompt" || i.kind === "turn_end")?.kind === "prompt";
 const server = connect({
   size: terminal.size,
+  onProject: project.show,
   // Applied and refit before the socket sends its first size, so claude starts at the saved split.
   onSettings: (saved) => {
     settings.load(saved);
