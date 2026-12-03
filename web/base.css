@@ -81,6 +81,12 @@ body[data-focus="none"] #focus-mark {
 #turn-new { margin-left: 4px; padding: 1px 8px; border: 0; border-radius: 10px; font: 600 12px/1.6 var(--sans);
   background: var(--ink); color: var(--paper); cursor: pointer; }
 #turn-new[hidden] { display: none; }
+/* Comments still to send on other pages (views/comments.js), in the comment yellow. It fades in and out. */
+#turn-pending { margin-left: 4px; padding: 1px 8px; border: 0; border-radius: 10px; font: 600 12px/1.6 var(--sans);
+  background: var(--comment); color: var(--ink); cursor: pointer;
+  transition: opacity 0.2s, display 0.2s allow-discrete; }
+#turn-pending[hidden] { display: none; opacity: 0; }
+@starting-style { #turn-pending { opacity: 0; } }
 
 /* The settings panel, anchored under the gear. */
 .panel {
@@ -120,9 +126,14 @@ body[data-focus="none"] #focus-mark {
 ::view-transition-group(reply) { animation-duration: 0.4s; }
 #reply ::selection { background: var(--selection); color: var(--ink); }
 
-/* Comments on reply text (views/comments.js). Picked text looks like a selection; commented text turns yellow. */
-#reply-pane { --comment: #ffd86b80; }
+/* Comments on reply text (views/comments.js). Picked text looks like a selection; commented text turns yellow. A
+   comment on its way to claude adds a dashed underline; one seen in the transcript fades. A highlight takes only colors
+   and underlines. */
+#reply-pane { --comment: #ffd86b80; --comment-sent: #ffd86b33; }
 ::highlight(comment) { background: var(--comment); }
+::highlight(comment-sending) { background: var(--comment); text-decoration-line: underline; text-decoration-style: dashed;
+  text-decoration-color: var(--ink-muted); }
+::highlight(comment-sent) { background: var(--comment-sent); }
 /* A sentence a single click picked, or a selection, before it has a comment. */
 ::highlight(picked) { background: var(--selection); color: var(--ink); }
 /* Above the focus arrow (6) and the file peek (8): shift() can push the popup and the box over the divider, onto the
