@@ -6,6 +6,9 @@ Last written: 2026-12-03, about 21:00, by the session in `docs/journals/2026-12-
 
 ## Start here, every session, until the manual checks are done
 
+- Nothing here is taken on trust. Before relying on a line, the session verifies it, and says which lines it verified.
+- Lines marked "Unverified" were carried over from an older handoff without a check.
+- Nothing goes into `main` until every manual check below has passed.
 - Every manual check runs in the integration tab, never in the tab of the session you talk to.
 - The session's own tab runs main's code, which has none of the features below.
 - On 2026-12-03, checks 1 to 3 ran in the wrong tab by mistake, so their results were thrown away.
@@ -29,10 +32,12 @@ cd C:/Users/jigar/projects/claude-cli-browser-terminal/.claude/worktrees/agent-a
 - Many commits on `main` wait for the user to push.
 - All feature code waits on one integration branch, `worktree-agent-a45166353b410cb28`.
 - Its worktree is `.claude/worktrees/agent-a45166353b410cb28`.
-- It holds nine agent branches in a straight line on top of `main` as it was at about 14:05 on 2026-12-03, with no merge commits.
-- `pnpm test:browser` passes 28 of 28 there.
+- Unverified: it holds nine agent branches in a straight line on top of `main` as it was at about 14:05 on 2026-12-03, with no merge commits.
+- Unverified: `pnpm test:browser` passes 28 of 28 there.
 
 ## What the integration branch holds
+
+- Unverified: this whole section comes from the agents' reports.
 
 - #004 comment send safety, which also covers #011 older pages comments.
 - #028 pane traversal: focus moves to the reply after a send, and the divider works from the keyboard.
@@ -94,7 +99,7 @@ cd C:/Users/jigar/projects/claude-cli-browser-terminal/.claude/worktrees/agent-a
 2. Fixes from those checks happen on the integration branch, never on `main`.
 3. Change #034 to jump to the start of the final answer, the last stretch of text after the last tool call, not the first text of the turn.
 4. Once the user approves, bring the integration branch into `main` by rebase, add the changelog lines below under Unreleased, and propose a release.
-5. Ask the user before deleting the 10 agent worktrees and branches under `.claude/worktrees/`.
+5. Ask the user before deleting the agent worktrees (unverified: 10) and branches under `.claude/worktrees/`.
 
 ## Open decisions and doubts
 
@@ -113,6 +118,8 @@ cd C:/Users/jigar/projects/claude-cli-browser-terminal/.claude/worktrees/agent-a
 - The journal job now runs every 45 minutes as a chain of one-shot jobs. `docs/WORKFLOW.md` still says 20 minutes.
 
 ## Changelog lines, collected from the agents' reports
+
+- Unverified: taken from the agents' reports.
 
 - Changed: Comments survive a new turn and work on every page. Send sends them all as one message, marks them as on their way, and fades them once Claude receives them.
 - Changed: Sending a prompt or your comments moves the focus to the reply.
