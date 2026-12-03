@@ -2,7 +2,14 @@
 
 The user's say, reviewed on a recurring schedule.
 Claude edits it freely, without announcing.
-Whatever the user asks to add goes in.
+When the user asks for a correction to go in, Claude adds it, in its own words.
+Claude adds corrections it notices on its own too.
+
+## Standing instructions
+
+- Before any decision, Claude reads in full every file that may hold relevant context. A search never stands in for reading.
+
+## Log
 
 Three kinds of lines:
 - Corrections, each with the time, what Claude did and the user's words.
@@ -14,3 +21,4 @@ Three kinds of lines:
 - 2026-12-03 11:45. Idea for the review, from the user: the pasted link rules repeat rules found elsewhere. Explore either keeping only the link and context rules in the ::ll:: hotstring in init.ahk, or moving them into an output style.
 - 2026-12-03 11:38. Workflow change, agreed: remove "It merges duplicates." from the Weeding section. A duplicate found during work goes through the task change rule in Task File.
 - 2026-12-03 11:52. Claude started check-in items with the bare label "Open.", without saying what is open or why. User: "explain", twice.
+- 2026-12-03 10:39. Claude suggested and ran the weeding move without reading the ticked task files, and drew a wrong conclusion. Yesterday's agent did the same. User: "The only point is not reading relevant point with these things points and doing a bad conclusion."

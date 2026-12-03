@@ -20,6 +20,7 @@
 - `web/`: the page.
 - `published-versions/`: release tarballs. The install command in `README.md` points here.
 - @docs/WORKFLOW.md: workflow, releasing.
+- @docs/corrections-log.md: the user's corrections, workflow changes, and information to gather.
 - `docs/fvp-list.md`: tasks.
 - `docs/tasks/`: details files, one per item, `<number>-<name>.md`.
 - `docs/reference/`: research kept for reference, not tied to a task.
