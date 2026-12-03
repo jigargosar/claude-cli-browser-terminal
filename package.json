@@ -28,6 +28,8 @@
     "release": "vite build && pnpm version patch && git push --follow-tags",
     "test:about": "echo deep investigation before we even think about running this test, so dont",
     "test:unit": "vitest run --root . --dir test",
+    "test:browser:about": "echo Builds the page into a temp folder and checks it in headless Chrome, with a fixture conversation in place of server.mjs, so claude never starts. Needs Chrome installed.",
+    "test:browser": "vitest run --root . --dir test-browser",
     "test": "vite build && cross-env CC_WEB_PORT=7682 node server.mjs --model haiku",
     "preversion": "kacl prerelease",
     "version": "kacl release && node scripts/readme-version.mjs && pnpm pack --pack-destination published-versions && git add CHANGELOG.md README.md published-versions"
