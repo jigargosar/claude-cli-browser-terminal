@@ -8,3 +8,5 @@ From the Inbox, verbatim:
 - Today: you scroll up to find where the latest reply starts.
 - Done when: one key and one button jump to the start of the latest reply.
 - The Done when lines are Claude's drafts.
+- 2026-12-03, from the user: jump to the start of the final answer, not the first text of the turn.
+- 2026-12-03, from the user: keyboard traversal between parts of the reply, with simple vim-like keys, matters more than a single jump. Its design is open.
