@@ -4,6 +4,14 @@ Written at the end of a session for the next one.
 Each session rewrites it when it ends.
 Last written: 2026-12-03, about 21:00, by the session in `docs/journals/2026-12-03/1521-dev-session-launcher-480699c2.md`.
 
+## The one goal, agreed with the user on 2026-12-03
+
+- Get the integration branch tested and into `main`.
+- Journals, corrections and workflow edits wait until that is done, since they keep everything blocked on the user.
+- Step 1: Claude runs every check marked "Claude" below, in headless Chrome with the `pnpm test:browser` setup in the integration worktree, and reports.
+- Step 2: the user runs only the checks marked "User", in the integration tab.
+- Step 3: fixes on the integration branch, then the rebase into `main` from Next steps.
+
 ## Start here, every session, until the manual checks are done
 
 - Nothing here is taken on trust. Before relying on a line, the session verifies it, and says which lines it verified.
@@ -54,42 +62,44 @@ cd C:/Users/jigar/projects/claude-cli-browser-terminal/.claude/worktrees/agent-a
 - None is done on the integration branch yet.
 - Sources: the old handoff list, and the Done when lines in each task file, read in full on 2026-12-03.
 - #028 and #011 have no Done when lines, so their checks come from the old handoff list.
+- Claude: checkable in headless Chrome with the faked socket. User: needs real Claude, a real dialog, the editor, the dictation tool, or the user's eyes.
+- The split is Claude's judgment, not verified against the test harness.
 
 ### #004 comment send safety, also #011
 
-1. Comment on a page, then answer "No" in a dialog: the comments stay, the Send button says "from older turns", and the turn-bar pill shows.
-2. With a dialog open, Send leaves the comments dashed.
-3. After Send, the comments get the dashed underline, then fade when the prompt appears.
-4. On an older page, click, F, edit and delete work.
-5. Editing a sent comment makes it unsent.
-6. A message typed in the terminal leaves unsent comments on the page. On main's build, it removed them.
+1. User: Comment on a page, then answer "No" in a dialog: the comments stay, the Send button says "from older turns", and the turn-bar pill shows.
+2. User: With a dialog open, Send leaves the comments dashed.
+3. Claude: After Send, the comments get the dashed underline, then fade when the prompt appears.
+4. Claude: On an older page, click, F, edit and delete work.
+5. Claude: Editing a sent comment makes it unsent.
+6. Claude: A message typed in the terminal leaves unsent comments on the page. On main's build, it removed them.
 
 ### #028 pane traversal
 
-7. After a send, check whether Esc still reaches Claude to interrupt it. The agent expected it doesn't until Alt+` moves focus back.
-8. A dictation tool that sends text and Enter in one chunk moves the focus to the reply.
-9. The divider's focus look.
+7. User: After a send, check whether Esc still reaches Claude to interrupt it. The agent expected it doesn't until Alt+` moves focus back.
+8. User: A dictation tool that sends text and Enter in one chunk moves the focus to the reply.
+9. User: The divider's focus look.
 
 ### #032 project indicator
 
-10. Each tab shows its project name and its own color at the top of the page, and in the tab title.
-11. Two real projects get different colors, after a server restart.
+10. Claude: Each tab shows its project name and its own color at the top of the page, and in the tab title.
+11. User: Two real projects get different colors, after a server restart.
 
 ### #033 picking gaps
 
-12. F on a commented sentence opens the existing comment, as a click does.
-13. A double click on a link opens the real editor at the line, and no pills show.
-14. Click and F work on the previous message at the top, and on points that start with a link.
+12. Claude: F on a commented sentence opens the existing comment, as a click does.
+13. User: A double click on a link opens the real editor at the line, and no pills show.
+14. Claude: Click and F work on the previous message at the top, and on points that start with a link.
 
 ### #034 jump to reply start
 
-15. One key, Alt+J, and one button jump to the start of the latest reply.
-16. The jump icon's look.
+15. Claude: One key, Alt+J, and one button jump to the start of the latest reply.
+16. User: The jump icon's look.
 
 ### #035 app info
 
-17. The page shows its version, the Unreleased part of the changelog and the shortcut list.
-18. The version label in the narrow layout.
+17. Claude: The page shows its version, the Unreleased part of the changelog and the shortcut list.
+18. User: The version label in the narrow layout.
 19. Blocked: `pnpm watch` rebuilds when `CHANGELOG.md` or `README.md` change. It needs main's watch stopped first.
 20. Blocked: the next `pnpm release` puts the new version in the tarball's page.
 
