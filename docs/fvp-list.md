@@ -58,3 +58,4 @@
 - Browser tests: Puppeteer and Chrome CDP, for the comment window and the focus state machine, instead of tedious manual checks.
 - Private local files: how a session discovers them without any committed file naming them, and how they are backed up so nothing is lost.
 - bug: output shows in the terminal well before it shows in the reply pane. Something may have changed recently.
+- bug: with the peek open over a focused terminal, typing reaches claude unseen, and Esc interrupts claude instead of closing the peek, though the peek says Esc closes. Found by the code map agent in xterm's source, not tried in a browser.
