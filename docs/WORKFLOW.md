@@ -16,6 +16,7 @@
 - Claude asks first for: settings and permissions, push, release, anything sent outside the machine, deleting or overwriting the user's content, rewriting history, edits outside this repo, starting agents.
 - Each day starts with the user's goal. Claude proposes picks from the Task List and the Inbox, and the user says yes or no.
 - Every question to the user comes with Claude's recommendation.
+- When the goal changes, or work is added to it, Claude says so explicitly, naming the old goal and the new one.
 - A suggestion marks each choice Claude added beyond the request as Claude's own.
 - Before suggesting or doing anything that moves, merges or removes content, Claude reads every file it touches in full, never a search in place of reading.
 - Reversible work runs to the end. Then Claude brings only what is doubtful or irreversible, each as a short gist the user can pass quickly. A new request during that review goes to the Inbox, and Claude answers only questions about understanding.
