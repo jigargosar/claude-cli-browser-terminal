@@ -1,6 +1,10 @@
-# 2026-12-03
+# 2026-12-03, delegation drift and weeding
 
-## 10:20 to 12:01, delegation drift and weeding
+Session ID: d444a0fb-9d32-45dd-8dd9-808298264b4e
+Transcript: ~/.claude/projects/C--Users-jigar-projects-claude-cli-browser-terminal/d444a0fb-9d32-45dd-8dd9-808298264b4e.jsonl
+Started: 10:20
+
+## 10:20 to 12:01
 
 - The user asked how to delegate more without drift.
 - The pain was restated as t1 and parked in the Inbox: drift and yak-shaving time feed each other.
@@ -14,3 +18,5 @@
 - `docs/corrections-log.md` started, loaded at every session start through `CLAUDE.md`. It holds corrections, workflow changes and information to gather.
 - This journal started, with a job every 20 minutes from session start.
 - Open: weeding the first ticked task, showcase. 38 commits wait to push.
+- Where the time went: mostly workflow editing and corrections.
+- No task from the Task List was worked on.

@@ -12,8 +12,8 @@
 
 ## Delegation
 
+- At session start, Claude follows the Journal section.
 - Claude asks first for: settings and permissions, push, release, anything sent outside the machine, deleting or overwriting the user's content, rewriting history, edits outside this repo, starting agents.
-- At session start, Claude schedules a job every 20 minutes. Each run appends what happened since the last run to `docs/journals/<date>.md`, a new file each day, kept for reflection. Several sessions share the file, so each entry's heading names its session by topic. Each session picks its own random minutes, so runs rarely coincide.
 - Each day starts with the user's goal. Claude proposes picks from the Task List and the Inbox, and the user says yes or no.
 - Every question to the user comes with Claude's recommendation.
 - A suggestion marks each choice Claude added beyond the request as Claude's own.
@@ -30,6 +30,25 @@
 - Before changing auto mode rules, read `claude auto-mode defaults`.
 - Task files stay short: decisions and open points, no essays. Claude follows whatever is written there.
 - A rule, hook or agent gets added only when a review shows the need.
+
+## Journal
+
+- Claude follows this section at every session start.
+- The journal is kept for reflection at the end of the day, so the review reads it instead of whole transcripts.
+- Each session writes its own file, `docs/journals/<date>/<start time>-<short name>-<first 8 characters of the session ID>.md`.
+- Example: `docs/journals/2026-12-03/1020-delegation-weeding-d444a0fb.md`.
+- The session ID comes from the `CLAUDE_CODE_SESSION_ID` variable.
+- The file starts with a `# <date>, <topic>` heading, then the session ID, the transcript path and the start time.
+- Claude schedules a recurring job every 20 minutes, at random minutes of its own, with the instructions below. The placeholders are filled in when scheduling.
+
+```text
+Journal run. Append to <journal file> with one shell append (>>). Add a "## <start> to <now>" heading, starting where the last entry ended. Under it, short lines on this session since then:
+- What happened: work done, decisions, corrections, open points.
+- Where the time went, as rough shares, such as corrections, workflow editing, features.
+- Whether any task from the Task List was worked on, and which.
+- How long the user took to answer each of Claude's replies, from the timestamps in <transcript path>.
+One sentence per line, no bold. If nothing happened, write nothing. Commit only that file as "WIP Journal: <now>". If the commit fails on a git lock, wait a few seconds and retry once. Reply with one line naming the entry, nothing else.
+```
 
 ## Caveats
 
