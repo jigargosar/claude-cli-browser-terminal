@@ -13,7 +13,7 @@
 ## Delegation
 
 - Claude asks first for: settings and permissions, push, release, anything sent outside the machine, deleting or overwriting the user's content, rewriting history, edits outside this repo, starting agents.
-- At session start, Claude schedules a job every 20 minutes. Each run appends what happened since the last run to `docs/journals/<date>.md`, a new file each day, kept for reflection. Several sessions share the file, so each entry's heading names its session by topic.
+- At session start, Claude schedules a job every 20 minutes. Each run appends what happened since the last run to `docs/journals/<date>.md`, a new file each day, kept for reflection. Several sessions share the file, so each entry's heading names its session by topic. Each session picks its own random minutes, so runs rarely coincide.
 - Each day starts with the user's goal. Claude proposes picks from the Task List and the Inbox, and the user says yes or no.
 - Every question to the user comes with Claude's recommendation.
 - A suggestion marks each choice Claude added beyond the request as Claude's own.
