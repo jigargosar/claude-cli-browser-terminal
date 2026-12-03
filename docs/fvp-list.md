@@ -55,7 +55,7 @@
 - bug: with the keyboard, a comment on an already commented range is added as a new comment. With the mouse, the existing one opens. Both should edit the existing comment.
 - Workflow: processing the Inbox can use any technique: quick delete, quick Someday/Maybe, merges, then one item at a time. An Inbox item can carry solutions after its pain, since it isn't a task yet. Whether it is worth doing gets challenged once it grows into a task.
     - Merges: closest pairs first, one merge at a time. Each item gets a short paragraph that sums it up, with its link inside: a task links to its task file, an Inbox item to its line. Then a line or two on how they connect. Then the proposed merged text. Claude points out anything tighter. A merge that later shows an overlap can split again.
-    - Never delete a task file. A merged or dropped task closes with a date and a log line in its file.
+    - A merged or dropped task closes with a date and a log line in its file.
     - Figure out a simpler workflow overall. Today it feels like playing workflow.
 - bug: double-clicking a link in a reply does a single-click word selection, and the popup pills misbehave.
 - Common-replies finds short replies but misses long instructions retyped in different words. A sentence-level algorithm with fast dry runs, in the scripts repo.

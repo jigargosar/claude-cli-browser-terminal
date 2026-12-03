@@ -33,6 +33,7 @@
 ## Tracking Files
 
 - `docs/fvp-list.md` holds two sections, in order: `# Task List`, `# Inbox`.
+- `docs/archive.md` holds ticked lines that weeding moves out of the Task List.
 - `docs/someday-maybe.md` parks anything the user wants neither to delete nor to promote, at any time, so it isn't lost.
 
 ## Inbox
@@ -113,7 +114,8 @@
 
 - Weeding has no schedule. It runs whenever it seems needed.
 - It reviews the whole Task List and project, the way Closing a task reviews one task.
-- It merges duplicates, and drops ticked and stale tasks.
+- It merges duplicates. A stale task closes as Wont Fix, the way Closing a task says.
+- Ticked lines move from the Task List to `docs/archive.md`, newest first. Task files are never deleted.
 
 ## Releasing
 
