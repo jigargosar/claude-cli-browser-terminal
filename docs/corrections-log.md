@@ -32,3 +32,4 @@ Three kinds of lines:
 - 2026-12-03 13:51. Claude started the browser test agent on an Inbox line with no Pain line, against the project rule. The agent flagged it.
 - 2026-12-03 14:05. Claude proposed integrating all agent branches into main. User: "why main let one other branch do it, how am I supposed to work, if main fails?!"
 - 2026-12-03 14:07. Claude's replies named branches, files and decisions without links or carried context. User pasted the link rules again.
+- 2026-12-03 14:09. Claude asked for three decisions without the context, the problem or the options, as if the user knew everything the agents had done. User: "Are you assuming that you have I have all the knowledge of everything that has been worked on"
