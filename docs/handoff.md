@@ -39,9 +39,7 @@ Last written: 2026-12-03, about 14:30, by the session in `docs/journals/2026-12-
 ## Manual checks left
 
 1. #004 with real claude: comment, answer "No" on a permission dialog, and check the comments remain.
-    - Passed 2026-12-03. The "from older turns" label and the pill were not checked.
 2. #004: press Send with a dialog open, and check the comments stay dashed.
-    - Passed 2026-12-03. The Send also approved the dialog, now an Inbox bug.
 3. #004: a real sent message fades its comments.
 4. #028: after a send, check whether Esc still reaches claude to interrupt it. The agent expects it doesn't until Alt+` moves focus back.
 5. #028: a dictation tool that sends text and Enter in one chunk moves focus to the reply.

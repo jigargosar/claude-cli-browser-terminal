@@ -59,5 +59,5 @@
 - Private local files: how a session discovers them without any committed file naming them, and how they are backed up so nothing is lost.
 - bug: output shows in the terminal well before it shows in the reply pane. Something may have changed recently.
 - bug: with the peek open over a focused terminal, typing reaches claude unseen, and Esc interrupts claude instead of closing the peek, though the peek says Esc closes. Found by the code map agent in xterm's source, not tried in a browser.
-- bug: Send with a permission dialog open presses Enter on the dialog, which approves it. Seen 2026-12-03 in the #004 manual check: Claude created the file.
+- bug: Send with a permission dialog open presses Enter on the dialog, which approves it. Seen 2026-12-03 on main's build: Claude created the file. Not yet tried on the integration branch.
 - Manual control of comments: every page keeps all its comments, never removed, any comment can be edited anywhere, and Send sends only the comments the user activated, shown by color. Differs from #004, which sends every unsent and on-its-way comment.
