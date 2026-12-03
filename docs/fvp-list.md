@@ -2,7 +2,6 @@
 
 - [.] Pain: The comment window is too small. I can't read or write a long comment in it. [#008](tasks/008-comment-window-size.md)
 - [.] Pain: The top of the pane is cluttered. Its navigation blends into the content. The sticky header doesn't show and hide properly, and I'm not sure it's needed. [#009](tasks/009-pane-top-clutter.md)
-- [x] ~~Pain: nothing shows the project's strengths at a glance. Plain screenshots and GIFs are boring, and I close them.~~ [#010](tasks/010-showcase.md)
 - [ ] Pain: I can't send information from an older reply. On older pages, click and F do nothing. Same for my own messages. [#011](tasks/011-older-pages-comments.md)
 - [ ] Pain: The reading pane doesn't show what happens between replies, such as confirmations, responses, retries and thinking. I can't tell what is really going on or where it is heading. [#001](tasks/001-response-info.md)
 - [x] ~~Parallel? Pain: the page learns about each conversation row by tailing the transcript file. Is a mod's `session.append` hook faster?~~ [#012](tasks/012-mods-vs-tail.md)
@@ -68,3 +67,4 @@
 - t1, Pain: I can't delegate without either long, sidetracked discussions up front or watching every step, because drift shows up late and reviews are heavy. Drift and yak-shaving time feed each other. Wanted: early drift checkpoints that are quick to review, a short path to agreement, and test steps written and reviewed before implementation.
 - Pain: my check of delegated work has too much friction, because replies don't follow the output rules. Idea: an output format style guide.
 - The workflow is the only place Claude decides from, so an ambiguous line derails everything. Once convinced: make the batch line unambiguous, and add a general instruction.
+- From #010 showcase: the README video link doesn't work because of the file size. Today `README.md` shows only the 6.2 MB GIF, with no video link.
