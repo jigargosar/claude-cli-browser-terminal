@@ -187,12 +187,14 @@ reply.addEventListener("click", (event) => {
   clearTimeout(pendingClick);
   pendingClick = setTimeout(() => follow(link), DOUBLE_CLICK_MS);
 });
+// A double click on a link selects no word, so no pick (views/comments.js) starts from it.
+reply.addEventListener("mousedown", (event) => {
+  if (event.detail > 1 && event.target.closest(".file-ref.ok")) event.preventDefault();
+});
 reply.addEventListener("dblclick", (event) => {
   const link = event.target.closest(".file-ref.ok");
   if (!link) return;
   clearTimeout(pendingClick);
-  // A double click selects the word under it.
-  getSelection().removeAllRanges();
   return edit(link);
 });
 document.addEventListener("mousedown", (event) => {
