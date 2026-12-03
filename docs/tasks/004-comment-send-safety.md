@@ -93,3 +93,4 @@ Pain: unsent comments are lost when a new turn starts from the terminal, and old
     - Its comments stay on their way, and the next Send sends them again.
     - Accepted: the user is fine with double sending.
 - Still not verified: how a queued message is recorded when it is delivered after the turn ends.
+- Status, 2026-12-03: built and integrated on branch `worktree-agent-a45166353b410cb28`, waiting on the user's manual checks. See `docs/handoff.md`.

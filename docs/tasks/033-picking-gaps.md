@@ -10,3 +10,4 @@ From the Inbox, verbatim:
 - Done when: a double click on a link opens the editor at the line, and no pills show.
 - Done when: click and F work on the previous message at the top, and on points that start with a link, as on the rest of the reply.
 - The Done when lines are Claude's drafts.
+- Status, 2026-12-03: built and integrated on branch `worktree-agent-a45166353b410cb28`, waiting on the user's manual checks. See `docs/handoff.md`.

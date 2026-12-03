@@ -16,6 +16,7 @@
 ## Delegation
 
 - At session start, Claude follows the Journal section.
+- At session end, Claude rewrites `docs/handoff.md` with where things are and the next steps.
 - Claude asks first for: settings and permissions, push, release, anything sent outside the machine, deleting or overwriting the user's content, rewriting history, edits outside this repo, starting agents.
 - Each day starts with the user's goal. Claude proposes picks from the Task List and the Inbox, and the user says yes or no.
 - The day's goal is project work from the Task List. Workflow and docs work don't count as the goal.

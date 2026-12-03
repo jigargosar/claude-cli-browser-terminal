@@ -21,6 +21,7 @@
 - `published-versions/`: release tarballs. The install command in `README.md` points here.
 - @docs/WORKFLOW.md: workflow, releasing.
 - @docs/corrections-log.md: the user's corrections, workflow changes, and information to gather.
+- @docs/handoff.md: where the last session stopped, and the next steps.
 - `docs/fvp-list.md`: tasks.
 - `docs/journals/`: activity journal for reflection, one folder per day, one file per session.
 - `docs/tasks/`: details files, one per item, `<number>-<name>.md`.

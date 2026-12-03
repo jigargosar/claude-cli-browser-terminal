@@ -9,32 +9,37 @@ The "Done when" lines are Claude's drafts.
 1. Comments get lost. [#004](tasks/004-comment-send-safety.md)
     - Today: a new turn or a dialog answer clears unsent comments.
     - Done when: comments survive a new turn and a dialog answer.
-    - Status: built on a branch, waiting on the user's test.
+    - Status: built and integrated on the integration branch, waiting on the user's checks.
 2. The reply pane lags. Inbox bug.
     - Today: text shows in the terminal seconds before it shows in the reply pane.
     - Done when: the reply pane shows each line within about a second of the terminal.
-    - Status: an agent is investigating.
+    - Status: cause found in docs/reference/reply-pane-lag.md on the integration branch. Fixes proposed, not built.
 3. Tabs of different projects look alike. Inbox, "Dynamic info about the running session".
     - Today: two ccw tabs look the same, so a prompt can go to the wrong project.
     - Done when: each tab shows its project name and its own color at the top, and in the tab title.
+    - Status: built and integrated on the integration branch, waiting on the user's checks.
 4. F on a commented sentence adds a second comment. Inbox bug.
     - Today: a click on a commented sentence opens its comment, but F adds a new one.
     - Done when: F opens the existing comment, as a click does.
+    - Status: built and integrated on the integration branch, waiting on the user's checks.
 5. Double-clicking a link misbehaves. Inbox bug.
     - Today: a double click on a link selects a word, and the pills open.
     - Done when: a double click opens the editor at the line, and no pills show.
+    - Status: built and integrated on the integration branch, waiting on the user's checks.
 6. Finding the start of a new reply takes scrolling. Inbox.
     - Today: when a reply arrives, you scroll up to find where it starts.
     - Done when: one key or button jumps to the start of the latest reply.
+    - Status: built and integrated on the integration branch, waiting on the user's checks.
 7. Focus after sending, and the divider by keyboard. [#028](tasks/028-pane-traversal.md)
-    - Status: built on a branch, waiting on the user's test.
+    - Status: built and integrated on the integration branch, waiting on the user's checks.
 8. Older pages take no comments. [#011](tasks/011-older-pages-comments.md)
-    - Status: built with item 1.
+    - Status: built and integrated on the integration branch, waiting on the user's checks.
 9. Some text can't be picked. Inbox.
     - Today: your previous message at the top of the reply gets no F labels, and a click picks no sentence there. A point that starts with a link doesn't pick its line.
     - Done when: click and F work on that text as on the rest of the reply.
+    - Status: built and integrated on the integration branch, waiting on the user's checks.
 10. The comment box leaves the viewport. [#008](tasks/008-comment-window-size.md)
-    - Status: a browser test is built on a branch. The box leaves the viewport only in windows about 300 px tall.
+    - Status: its browser test passes on the integration branch. The box leaves the viewport only in windows about 300 px tall.
 11. Closing expanded details is cumbersome. [#016](tasks/016-close-expanded-details.md)
     - Today: not written down. Needs the user's input.
 12. The top of the pane is cluttered. [#009](tasks/009-pane-top-clutter.md)

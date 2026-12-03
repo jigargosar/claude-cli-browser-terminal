@@ -9,3 +9,4 @@ From the Inbox, verbatim:
 - Today: two ccw tabs look the same, so a prompt can go to the wrong project.
 - Done when: each tab shows its project name and its own color at the top of the page, and in the tab title.
 - The Done when lines are Claude's drafts.
+- Status, 2026-12-03: built and integrated on branch `worktree-agent-a45166353b410cb28`, waiting on the user's manual checks. See `docs/handoff.md`.

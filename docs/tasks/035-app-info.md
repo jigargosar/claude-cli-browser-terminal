@@ -8,3 +8,4 @@ From the Inbox, verbatim:
 - Today: the page shows no version, changelog or shortcut list.
 - Done when: the page shows its version, the Unreleased part of the changelog and the shortcut list, written in at build time.
 - The Done when lines are Claude's drafts.
+- Status, 2026-12-03: built and integrated on branch `worktree-agent-a45166353b410cb28`, waiting on the user's manual checks. See `docs/handoff.md`.
