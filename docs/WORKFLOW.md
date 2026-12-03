@@ -18,7 +18,7 @@
 - Every question to the user comes with Claude's recommendation.
 - A suggestion marks each choice Claude added beyond the request as Claude's own.
 - Before suggesting or doing anything that moves, merges or removes content, Claude reads every file it touches in full, never a search in place of reading.
-- A batch shows its first item for review before the rest.
+- Reversible work runs to the end. Then Claude brings only what is doubtful or irreversible, each as a short gist the user can pass quickly. A new request during that review goes to the Inbox, and Claude answers only questions about understanding.
 - For everything else, Claude says in one line what it is starting, then does it.
 - At each finished piece of work, Claude checks in with three lines: done, open, next. It names each commit by its subject.
 - A check-in quotes any rule it relies on.
