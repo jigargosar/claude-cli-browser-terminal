@@ -5,10 +5,13 @@ $ErrorActionPreference = "Stop"
 $shell = New-Object -ComObject WScript.Shell
 $lnkPath = Join-Path ([Environment]::GetFolderPath("Programs")) "CCW Start Dev.lnk"
 $lnk = $shell.CreateShortcut($lnkPath)
-$lnk.TargetPath = (Get-Command pwsh).Source
-$lnk.Arguments = "-NoLogo -WindowStyle Hidden -Command pnpm dev-session"
+# conhost.exe, the classic console, hosts the hidden launcher.
+# Without it, Windows Terminal takes over as the default terminal and shows the launcher as a tab in an open window.
+$pwsh = (Get-Command pwsh).Source
+$lnk.TargetPath = "$env:SystemRoot\System32\conhost.exe"
+$lnk.Arguments = "`"$pwsh`" -NoLogo -WindowStyle Hidden -Command pnpm dev-session"
 $lnk.WorkingDirectory = (Get-Location).Path
-# The pwsh target is a Windows Store alias, which shows no icon, so the icon comes from Windows PowerShell.
+# conhost.exe shows a generic icon, so the icon comes from Windows PowerShell.
 $lnk.IconLocation = "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe,0"
 # 7 starts the window minimized, so the hidden window doesn't flash.
 $lnk.WindowStyle = 7
