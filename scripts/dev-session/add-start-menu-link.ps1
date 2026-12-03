@@ -1,9 +1,9 @@
-# One-time per machine: adds "ccw dev" to the Start menu. It runs pnpm dev-session in the repo root.
+# One-time per machine: adds "CCW Start Dev" to the Start menu. It runs pnpm dev-session in the repo root.
 # Run it with pnpm add-dev-session-link, which always starts it in the repo root.
 $ErrorActionPreference = "Stop"
 
 $shell = New-Object -ComObject WScript.Shell
-$lnkPath = Join-Path ([Environment]::GetFolderPath("Programs")) "ccw dev.lnk"
+$lnkPath = Join-Path ([Environment]::GetFolderPath("Programs")) "CCW Start Dev.lnk"
 $lnk = $shell.CreateShortcut($lnkPath)
 $lnk.TargetPath = (Get-Command pwsh).Source
 $lnk.Arguments = "-NoLogo -WindowStyle Hidden -Command pnpm dev-session"
