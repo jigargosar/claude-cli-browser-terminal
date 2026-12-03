@@ -79,3 +79,14 @@
 - Time went roughly 40% to the launcher fixes, 40% to corrections, 20% to the new goal.
 - No task from the Task List was worked on.
 - User answer times in seconds, in order: 21, 167, 84, 96, 40, 42, 60, 119, 37, 27, 10, 23, 110, 14, 17.
+
+## 19:09 to 19:29
+
+- Claude copied the one-line command to start ccw in the integration worktree, and the user started it.
+- Manual check 1 for #004 passed: a comment survives answering No on a permission dialog.
+- Manual check 2 for #004 passed for the dashed outline, but Send with a dialog open approved the dialog and created the file.
+- Claude's unverified inference: Send presses Enter, which picks the highlighted Yes on the dialog.
+- Open: whether to log that as finding 1 for the integration branch and continue with check 3.
+- Time went mostly to the manual checks.
+- Task #004 from the Task List was tested, on the integration branch.
+- User answer times in seconds, in order: 43, 54, 226, 671.
