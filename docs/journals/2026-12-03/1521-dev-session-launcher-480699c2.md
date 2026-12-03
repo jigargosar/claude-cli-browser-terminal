@@ -45,3 +45,19 @@
 - Time went roughly 60% to the script and the link, 40% to explanations and corrections.
 - No task from the Task List was worked on.
 - User answer times in seconds, in order: 57, 69, 21, 36, 55, 91, 28, 97, 108, 695, 45, 66, 179, 90, 64, 78.
+
+## 18:30 to 18:49
+
+- The user asked whether Claude meant pushing untested code, and Claude said no, test first.
+- Claude's count of five waiting commits was wrong, since it left out journal, corrections and older commits.
+- Claude listed the steps from test to push, including a permission request to read unpushed commits.
+- The user asked Claude to state where it is and how far it will go before fixing anything.
+- The link was renamed to CCW Start Dev, in the script and on disk, without deleting anything.
+- The link showed no icon, so Claude set the Windows PowerShell icon explicitly.
+- Claude called it the link's own icon, and the user corrected that it is the old PowerShell icon.
+- The user dropped the icon topic.
+- At 18:49 the user reported that the launch took over their terminal instead of opening a new window.
+- Open: the launch behaviour from the link.
+- Time went roughly 50% to the link name and icon, 50% to push questions and corrections.
+- No task from the Task List was worked on.
+- User answer times in seconds, in order: 53, 41, 54, 173, 81, 282, 40, 109, 21.
