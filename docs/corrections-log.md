@@ -29,3 +29,4 @@ Three kinds of lines:
 - 2026-12-03 12:50. Claude named a private, ignored file in committed docs. User: "If there is something personal, why would you announce?"
 - 2026-12-03 13:00. Workflow change idea, half formed: a separate meta file for meta discussion items, apart from this log and the Inbox, perhaps outside the repo. The user forgot the rest of the thought.
 - 2026-12-03 13:13. After a goal was met, Claude jumped to a task by FVP instead of first asking for the next goal. User: "If the goal is complete, then we should not directly move to project. We need to define the goal."
+- 2026-12-03 13:51. Claude started the browser test agent on an Inbox line with no Pain line, against the project rule. The agent flagged it.
