@@ -66,3 +66,4 @@
 - The Agent ask rule in ~/.claude/settings.json makes every agent round a new agent with its own prompt. Keep it, or remove it.
 - Today's settings and global CLAUDE.md changes are not saved in chezmoi yet.
 - t1, Pain: I can't delegate without either long, sidetracked discussions up front or watching every step, because drift shows up late and reviews are heavy. Drift and yak-shaving time feed each other. Wanted: early drift checkpoints that are quick to review, a short path to agreement, and test steps written and reviewed before implementation.
+- Pain: my check of delegated work has too much friction, because replies don't follow the output rules. Idea: an output format style guide.
