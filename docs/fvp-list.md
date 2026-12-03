@@ -65,3 +65,4 @@
 - The Delegation section of docs/WORKFLOW.md: "For everything else" no longer follows the ask-first list it refers to. "Each day" does not fit several sessions a day. The agent line does not say a finished agent cannot be resumed by message. Nothing points to docs/reference/delegation-trials-2026-12-02.md.
 - The Agent ask rule in ~/.claude/settings.json makes every agent round a new agent with its own prompt. Keep it, or remove it.
 - Today's settings and global CLAUDE.md changes are not saved in chezmoi yet.
+- t1, Pain: I can't delegate without either long, sidetracked discussions up front or watching every step, because drift shows up late and reviews are heavy. Drift and yak-shaving time feed each other. Wanted: early drift checkpoints that are quick to review, a short path to agreement, and test steps written and reviewed before implementation.
