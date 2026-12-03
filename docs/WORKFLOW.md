@@ -14,6 +14,7 @@
 
 - Claude asks first for: settings and permissions, push, release, anything sent outside the machine, deleting or overwriting the user's content, rewriting history, edits outside this repo, starting agents.
 - Each day starts with the user's goal. Claude proposes picks from the Task List and the Inbox, and the user says yes or no.
+- Every question to the user comes with Claude's recommendation.
 - For everything else, Claude says in one line what it is starting, then does it.
 - At each finished piece of work, Claude checks in with three lines: done, open, next. It names each commit by its subject.
 - Claude makes small WIP commits, one per change, so each can be reverted. Claude never pushes.
