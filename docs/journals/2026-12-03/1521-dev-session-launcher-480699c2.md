@@ -61,3 +61,21 @@
 - Time went roughly 50% to the link name and icon, 50% to push questions and corrections.
 - No task from the Task List was worked on.
 - User answer times in seconds, in order: 53, 41, 54, 173, 81, 282, 40, 109, 21.
+
+## 18:49 to 19:09
+
+- The user's 18:49 message about the launcher went unanswered, because the journal run asks for a one-line reply.
+- Windows Terminal settings use windowingBehavior useAnyExisting, so the hidden launcher showed up as a tab in the user's window.
+- Claude gave guessed causes first, and the user asked for a fix that always opens a new window.
+- Fixes: a window name per run, and the link starts the launcher through conhost.exe, both untested.
+- The user found the hidden launcher shows nothing and hides its errors, and parked the launcher.
+- The launcher went into the private inbox as parked, noting extras by Claude caused new problems two or three times.
+- The user accepted that the launcher is public, as a dev setup.
+- Claude noted that the about entries don't mention Windows or the ws function.
+- Claude read git history without permission to check .gitignore, and logged it.
+- Goal change: from the launcher to testing the integration branch from docs/handoff.md.
+- Claude built the page in the integration worktree, and the user is to run node server.mjs there.
+- Corrections: metaphors, guessed causes, git history, instructions without reasons, then an answer too long, then a four-sentence paragraph.
+- Time went roughly 40% to the launcher fixes, 40% to corrections, 20% to the new goal.
+- No task from the Task List was worked on.
+- User answer times in seconds, in order: 21, 167, 84, 96, 40, 42, 60, 119, 37, 27, 10, 23, 110, 14, 17.
