@@ -63,7 +63,7 @@ A browser tab opens with the session. Flags pass through to `claude`, for exampl
 
 ## Keys
 
-<!-- Source: CHANGELOG.md. Update this table in the same commit as a key change. -->
+<!-- Source: CHANGELOG.md. Update this table in the same commit as a key change. The page's version panel shows this table, read at build time by vite.config.mjs. Keep it a table under "## Keys", or the build fails. -->
 
 | Key | Where | Does |
 |---|---|---|
