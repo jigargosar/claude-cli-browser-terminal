@@ -28,9 +28,24 @@
   --reader-heading-font: var(--display);
 }
 
-/* The page never scrolls; each pane owns its scrolling. */
+/* The page never scrolls; each pane owns its scrolling. The project bar's room is kept above the panes. */
 html, body { margin: 0; height: 100%; overflow: hidden; background: var(--term-bg); }
-body { display: flex; }
+body { display: flex; box-sizing: border-box; padding-top: var(--project-bar-height); }
+
+/* Which project this tab runs (project.js, #032): the name in the project's color, on a dark strip tinted with it.
+   --project-hue comes from the server, the same for the same project path. Until it comes, the strip is plain dark
+   and empty; then the tint and the name fade in. */
+:root { --project-bar-height: 28px; --project: oklch(0.8 0.13 var(--project-hue, 0)); }
+#project-bar {
+  position: fixed; inset: 0 0 auto; z-index: 7; height: var(--project-bar-height); box-sizing: border-box;
+  display: flex; align-items: center; padding: 0 18px; border-bottom: 1px solid #2a2e36;
+  background: var(--term-bg); font: 600 13px/1 var(--sans); letter-spacing: 0.02em; color: var(--project);
+  transition: background-color 0.4s, border-color 0.4s;
+}
+#project-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: 0; transition: opacity 0.4s; }
+#project-bar.known { background: color-mix(in oklch, var(--project) 16%, var(--term-bg));
+  border-bottom-color: color-mix(in oklch, var(--project) 45%, var(--term-bg)); }
+#project-bar.known #project-name { opacity: 1; }
 
 /* --split: terminal pane width, set by dragging the divider (divider.js). */
 #terminal-pane { flex: 0 1 var(--split, 50%); min-width: 480px; padding: 14px 6px 14px 18px; box-sizing: border-box; position: relative; }
