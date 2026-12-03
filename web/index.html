@@ -21,6 +21,9 @@
   <!-- Back and forward through the turns (views/last.js). Mouse only, like the gear; the keys are ← → in the reply. -->
   <nav id="turn-nav" aria-label="Turns">
     <span id="label-mode" title="What F labels. Shift+F changes it."></span>
+    <!-- Jumps to the start of Claude's text in the latest turn (views/last.js). Alt+J does the same, from either pane. -->
+    <button type="button" id="turn-jump" class="bar-button" aria-label="Jump to the latest reply's start"
+            title="Jump to the latest reply's start · Alt+J" tabindex="-1" disabled></button>
     <button type="button" id="turn-prev" class="bar-button" aria-label="Previous turn" tabindex="-1">&lsaquo;</button>
     <span id="turn-label"></span>
     <button type="button" id="turn-next" class="bar-button" aria-label="Next turn" tabindex="-1">&rsaquo;</button>
