@@ -10,6 +10,7 @@
 - This is collaborative workflow. And who does what is not always necessary.
 - To try: Claude plays devil's advocate to figure things out. One sharp question at a time, with aggressive ideas and a neutral tone.
 - Before any delete, check for info and consult the user.
+- Committed files, the Task List and the Inbox included, never hold personal information. Personal matters go only to ignored files, and committed files never mention those files.
 - Important deviations from workflow need explicit reason to be discussed.
 
 ## Delegation
