@@ -62,3 +62,4 @@
 - From #005 task list view: layout ideas, not decided. The left pane shows one document or none, and the terminal opens as a popup over it. Risk: a closed popup could hide Claude's permission question.
 - From #031 delegation: a process-check agent, only if a review shows drift.
 - Browser tests: Puppeteer and Chrome CDP, for the comment window and the focus state machine, instead of tedious manual checks.
+- Private local files: how a session discovers them without any committed file naming them, and how they are backed up so nothing is lost.
