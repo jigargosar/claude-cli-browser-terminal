@@ -76,7 +76,7 @@ Pain: unsent comments are lost when a new turn starts from the terminal, and old
 - [ ] Comment on a page, then answer "No" in a dialog. The comments are still there, the button says "from older turns", and the pill shows.
 - [ ] On an older page, click, F, edit and delete work.
 - [ ] After Send, the comments get the dashed underline, then fade when the prompt appears.
-- [ ] With a dialog open, Send leaves the comments dashed.
+- [x] With a dialog open, Send leaves the comments dashed.
 - [ ] Editing a sent comment makes it unsent.
 
 ## Not verified
