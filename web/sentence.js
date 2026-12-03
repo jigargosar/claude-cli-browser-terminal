@@ -1,7 +1,7 @@
 // Sentences as Ranges. sentenceAt: the one under a point, so a single click selects it and a quote needs no drag or
 // double click. sentencesIn: every one that shows, for the find labels. Intl.Segmenter finds the sentences; in a
-// code block each line counts as one.
-const BLOCKS = "p, li, td, th, h1, h2, h3, h4, h5, h6, blockquote, dt, dd, pre";
+// code block each line counts as one. .prompt: the user's message at the top of the page (views/turn.js).
+const BLOCKS = "p, li, td, th, h1, h2, h3, h4, h5, h6, blockquote, dt, dd, pre, .prompt";
 const segmenter = new Intl.Segmenter(undefined, { granularity: "sentence" });
 
 const lines = (text) => {
