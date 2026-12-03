@@ -4,6 +4,7 @@ import * as terminal from "./terminal.js";
 import { initDivider } from "./divider.js";
 import { connect } from "./socket.js";
 import "./reader.js";
+import "./app-info.js";
 import * as settings from "./settings.js";
 import * as last from "./views/last.js";
 import * as comments from "./views/comments.js";
