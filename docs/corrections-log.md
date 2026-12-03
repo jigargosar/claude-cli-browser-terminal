@@ -36,3 +36,6 @@ Three kinds of lines:
 - 2026-12-03 14:21. Workflow change: for UI work, the agent first presents a mockup, and builds only after the user approves it.
 - 2026-12-03 14:35. Claude started a docs agent without asking, though starting agents needs the user's approval, and a single downloaded doc page would have done. User: "Not a good idea. Agents, every agent's form should get my approval"
 - 2026-12-03 15:05. Workflow change to review: the 20-minute journal job used about 3.6 million tokens in 6 runs, about 3% of the session's roughly 105 million, since each run carries the whole session context. Review whether that cost is worth it.
+- 2026-12-03 16:13. Claude skipped the Journal section at session start: no journal file and no 20-minute job. User: "you didnt start a cron, add it as correction. do you know you are supposed to add to correction"
+- 2026-12-03 15:59. Claude explained a problem by leading with a hypothetical change, a second `bin` entry, instead of first saying the current state is fine. User: "why did you lead with it.? comapre it current as a change then explain the problem, or say that all is perfect in your repo"
+- 2026-12-03 15:39. Mid-explanation, Claude switched from this repo to the `scripts` repo without saying so. User: "stick to one. Don't mix things."
