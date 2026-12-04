@@ -122,6 +122,8 @@ cd C:/Users/jigar/projects/claude-cli-browser-terminal/.claude/worktrees/agent-a
 - #032: two projects can get similar colors, and there is no override.
 - #032: a worktree session shows the worktree folder name, not the project name.
 - #035: the version label may overlap the reply text below 1000 px wide.
+- #035: the user calls the bottom left the worst place for the version label. To figure out later, not urgent. Found on 2026-12-04 during check 18.
+- Bug, found on 2026-12-04 in the integration tab: after a send, the page shows a dotted response for a few ms. Pressing Send twice in that window sends 2 messages. Not yet tried on main's build.
 - #035: installed copies show an empty Unreleased section, so only the version number tells copies apart.
 - #033: "points that start with a link don't select the line" could not be reproduced.
 - Reply pane lag: proposed fixes are a "Claude is writing" status from the request start, and one extra read after each read in `follow-jsonl.mjs`. Not built.
