@@ -17,17 +17,22 @@
 
 - `package.json`: each script is explained in its `<name>:about` entry.
 - `server.mjs`: runs claude in a pseudo-terminal and sends what claude prints to the one browser tab.
-- `web/`: the page.
+- `follow-jsonl.mjs`: follows the transcript file and feeds the reply pane.
+- `web/`: the page source. Vite builds it into `dist/`, which the server serves.
 - `published-versions/`: release tarballs. The install command in `README.md` points here.
-- `docs/reference/`: research kept for reference, not tied to a task.
+- `docs/reference/`: research kept for reference.
 - `docs/mockups/`: HTML mockups, approved before the page implements them.
 - `docs/vendor-library-documentation/`: downloaded Claude Code docs and FVP articles.
 - `CHANGELOG.md`: the only release notes, no GitHub Release.
 
 # Working in this repo
 
+- Run `pnpm watch` first, in its own terminal. It holds port 7689, and `pnpm ccw` refuses to start without it.
+- Tests: `pnpm test:unit`. Never run `pnpm test`, which starts a real claude session.
+- `pnpm release` commits, tags and pushes. Run it only when the user asks.
+- To drive the page in a browser, start the server with `CC_WEB_NO_OPEN=1`. Only one tab can attach.
 - Browser libraries come from `node_modules`, not a CDN.
-- The server does not hot reload. Only the page rebuilds on change. Before testing a change to `server.mjs`, ask the user to restart the server.
+- The server does not hot reload. A change to `server.mjs` or `follow-jsonl.mjs` needs a restart, which also ends the claude session. Ask the user to restart.
 
 # UX principles
 
