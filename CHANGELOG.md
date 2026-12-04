@@ -5,7 +5,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 ### Changed
-- The comment box is wider and taller.
+- Improved comment box sizing.
 
 ## [0.1.20] - 2026-11-30
 ### Added
