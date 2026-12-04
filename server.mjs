@@ -22,7 +22,7 @@ import { followJsonl } from "./follow-jsonl.mjs";
 // The page and its browser libraries, built by Vite from web/ into dist/.
 const DIST_DIR = `${import.meta.dirname}/dist`;
 const HTML_PATH = `${DIST_DIR}/index.html`;
-// Hooks of our claude only, passed with --settings so they run in any directory. See CLAUDE.md.
+// Hooks of our claude only, passed with --settings so they run in any directory.
 // Each POSTs the session ID and transcript path; the server reads the conversation from that file.
 // Three hooks cover every switch of file. See docs/reference/transcript-following.md.
 // - SessionStart: startup, /clear, /resume, fork, compact.

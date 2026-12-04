@@ -39,7 +39,7 @@ body { display: flex; }
 #divider:hover::after, #divider:focus-visible::after, body.dragging #divider::after { background: var(--link); }
 #divider:focus-visible { outline: none; }
 body.dragging { cursor: col-resize; user-select: none; }
-/* Which pane gets the keys (docs/focus-indicator.md, idea 12): a triangle from the divider's center into that pane, in
+/* Which pane gets the keys: a triangle from the divider's center into that pane, in
    the other pane's color, so it reads on both. Nothing focused: a diamond, sepia half over the terminal, dark half over
    the reply. body[data-focus] is set by main.js. */
 #focus-mark { position: absolute; top: 50%; z-index: 6; width: 36px; height: 72px; transform: translateY(-50%); pointer-events: none; }

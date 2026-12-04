@@ -8,7 +8,7 @@ Read this list before removing any of them.
 
 - `comments.html`: comments on a reply. Approved, built in `web/views/comments.js`.
 - `entry-filter.html`: choose which entry types show. Reviewed 2026-11-18, built in `web/views/turn.js` and `web/turn.css`.
-- `focus.html`: the focused pane indicator. Verdicts in `docs/focus-indicator.md`.
+- `focus.html`: the focused pane indicator.
 - `keys.html`: a spike, where the keys go. It switches between today's focus rules and fixed ones, and logs each key as kept or lost.
 - `label-hints.html`: label hints to pick a sentence. Built in `web/views/hints.js`.
 - `phrases.html`: the phrase popup, as a grid and as a ring. Built in `web/phrases.js`.

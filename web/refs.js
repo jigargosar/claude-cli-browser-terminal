@@ -154,8 +154,7 @@ const openPeek = async (ref, owner = null) => {
         oneDark,
         language ?? [],
         line ? markLines(doc, line, end) : [],
-        // Off until the diff is readable: a heavily changed file shows as one wall of green. Task in
-        // docs/tasks/002-file-refs.md.
+        // Off until the diff is readable: a heavily changed file shows as one wall of green.
         // changed ? unifiedMergeView({ original, mergeControls: false }) : [],
       ],
     }),

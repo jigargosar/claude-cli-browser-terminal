@@ -11,7 +11,7 @@
   #terminal-pane { color: #6b7380; font: 13px/1.5 var(--mono); outline: none; }
   #reply { outline: none; }
 
-  /* Idea 12 (docs/focus-indicator.md): a large triangle from the divider's center, pointing into the active pane.
+  /* A large triangle from the divider's center, pointing into the active pane.
      It takes the other pane's color: sepia over the dark terminal, dark over the sepia pane. */
   #focus-mark { position: absolute; top: 50%; z-index: 6; width: 36px; height: 72px; transform: translateY(-50%); pointer-events: none; }
   body[data-active="term"] #focus-mark { right: 50%; clip-path: polygon(100% 0, 0 50%, 100% 100%); background: var(--paper); }
