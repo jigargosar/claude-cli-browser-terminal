@@ -133,6 +133,7 @@ cd C:/Users/jigar/projects/claude-cli-browser-terminal/.claude/worktrees/agent-a
 
 ## Next steps, in order
 
+0. First, before any other step: earlier rewrites of this file lost content, which can be recovered from its git history. Read every version of `docs/handoff.md` in git history, then decide with the user what to keep and what to drop. The user gave permission on 2026-12-04 to read the handoff's git history for this step.
 1. Claude runs its checks in a visible Chrome with `pnpm test:browser:headed`, the user watching, least effort first: 10, 17, 15, 12, 14, 3, 5, 6, 4.
 2. The #028 discussion with the user, which decides checks 7 and 8.
 3. Generate a list of all features on the integration branch, as the user asked.
