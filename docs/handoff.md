@@ -79,6 +79,7 @@ cd C:/Users/jigar/projects/claude-cli-browser-terminal/.claude/worktrees/agent-a
 7. User: After a send, check whether Esc still reaches Claude to interrupt it. The agent expected it doesn't until Alt+` moves focus back.
 8. User: A dictation tool that sends text and Enter in one chunk moves the focus to the reply.
 9. User: The divider's focus look. Passed on 2026-12-04.
+21. User: With the divider focused, ← → resize the panes, and Esc returns the focus to the reply. Added on 2026-12-04, since check 9 covered only the focus.
 
 ### #032 project indicator
 
@@ -107,6 +108,7 @@ cd C:/Users/jigar/projects/claude-cli-browser-terminal/.claude/worktrees/agent-a
 
 1. The manual checks above, in the integration tab.
 2. Fixes from those checks happen on the integration branch, never on `main`.
+    - Once some checks are done, generate a list of all features on the integration branch, as the user asked.
 3. Change #034 to jump to the start of the final answer, the last stretch of text after the last tool call, not the first text of the turn.
 4. Once the user approves, bring the integration branch into `main` by rebase, add the changelog lines below under Unreleased, and propose a release.
 5. Ask the user before deleting the agent worktrees (unverified: 10) and branches under `.claude/worktrees/`.
