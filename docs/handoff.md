@@ -89,7 +89,7 @@ cd C:/Users/jigar/projects/claude-cli-browser-terminal/.claude/worktrees/agent-a
 ### #033 picking gaps
 
 12. Claude: F on a commented sentence opens the existing comment, as a click does.
-13. User: A double click on a link opens the real editor at the line, and no pills show.
+13. User: A double click on a link opens the real editor at the line, and no pills show. Failed on 2026-12-04, in the integration tab, on the pills. A double click on `server.mjs:10` opened the real editor at the line. The user's words on pills: "yes they did, and normal selection works, ie. pills do appear". The integration session read it as pills showing after the double click. The browser test for this check expects no pills, so the test and the real page disagree. Side note: the editor sometimes doesn't get focus, so it's hard to tell what happened.
 14. Claude: Click and F work on the previous message at the top, and on points that start with a link.
 
 ### #034 jump to reply start
