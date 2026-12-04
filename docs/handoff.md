@@ -119,6 +119,7 @@ cd C:/Users/jigar/projects/claude-cli-browser-terminal/.claude/worktrees/agent-a
 - Send with a permission dialog open approves the dialog, seen on main's build. It's in the Inbox. Until it's fixed, the user avoids Send while a dialog is open.
 - Manual control of comments, chosen by the user per comment, is in the Inbox. #004 sends every pending comment.
 - #028, the user's position on 2026-12-04: the only genuine part is that the focus stays in the reply pane after Send from the reply pane. The move from the terminal to the reply after a prompt "should never work". The user saw it fire at an unexpected time while Claude was busy, and may need the focus in the terminal. Checks 7 and 8 test that move, so they wait. The rest of #028 gets discussed at the end of the checks.
+    - Seen during check 1: answering "No" to a permission dialog in the terminal moved the focus away from the terminal, to the reply pane or elsewhere. The user gives this as the reason the move is horrible.
 - #034: the user wants vim-like keys to traverse the parts of a reply. The design is open.
 - #004: the unsent-comments pill pushes the other turn-bar items sideways, against "nothing shifts". The "new" badge already does the same.
 - #032: two projects can get similar colors, and there is no override.
