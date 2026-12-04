@@ -68,7 +68,7 @@ cd C:/Users/jigar/projects/claude-cli-browser-terminal/.claude/worktrees/agent-a
 ### #004 comment send safety, also #011
 
 1. User: Comment on a page, then answer "No" in a dialog: the comments stay, the Send button says "from older turns", and the turn-bar pill shows. Passed on 2026-12-04, in the integration tab. User note: "the interface is bit confusing".
-2. User: With a dialog open, Send leaves the comments dashed.
+2. User: With a dialog open, Send leaves the comments dashed. Skipped by the user on 2026-12-04, not run.
 3. Claude: After Send, the comments get the dashed underline, then fade when the prompt appears.
 4. Claude: On an older page, click, F, edit and delete work.
 5. Claude: Editing a sent comment makes it unsent.
