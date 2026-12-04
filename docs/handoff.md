@@ -100,7 +100,7 @@ cd C:/Users/jigar/projects/claude-cli-browser-terminal/.claude/worktrees/agent-a
 ### #035 app info
 
 17. Claude: The page shows its version, the Unreleased part of the changelog and the shortcut list.
-18. User: The version label in the narrow layout. Failed on 2026-12-04, in the integration tab. At normal width the label stays clear. Below 1000 px the panes stack, and reply text overlaps the label. The user says to note it, nothing urgent to fix.
+18. User: The version label in the narrow layout. Failed on 2026-12-04, in the integration tab. At normal width the label stays clear. Below 1000 px the panes stack, and reply text overlaps the label. The failure is only the overlap, since the label still shows. The user says to note it, nothing urgent to fix.
 19. Blocked: `pnpm watch` rebuilds when `CHANGELOG.md` or `README.md` change. It needs main's watch stopped first.
 20. Blocked: the next `pnpm release` puts the new version in the tarball's page.
 
