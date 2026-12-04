@@ -41,6 +41,11 @@
 - Browser libraries come from `node_modules`, not a CDN.
 - The server does not hot reload. Only the page rebuilds on change. Before testing a change to `server.mjs`, ask the user to restart the server.
 
+# Known bugs
+
+- The focus marker sometimes disappears completely. When is unknown.
+- `docs/manual-checks-backup.md`: backup of the 2026-12-04 manual check results.
+
 # UX principles
 
 - No data loss. Where a loss is possible, there is an easy way to revert.
