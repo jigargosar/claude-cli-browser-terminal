@@ -79,7 +79,7 @@ cd C:/Users/jigar/projects/claude-cli-browser-terminal/.claude/worktrees/agent-a
 7. User: After a send, check whether Esc still reaches Claude to interrupt it. The agent expected it doesn't until Alt+` moves focus back.
 8. User: A dictation tool that sends text and Enter in one chunk moves the focus to the reply.
 9. User: The divider's focus look. Passed on 2026-12-04, confirmed in the integration tab.
-21. User: With the divider focused, ← → resize the panes, and Esc returns the focus to the reply. Added on 2026-12-04, since check 9 covered only the focus.
+21. User: With the divider focused, ← → resize the panes, and Esc returns the focus to the reply. Added on 2026-12-04, since check 9 covered only the focus. Passed on 2026-12-04, in the integration tab.
 
 ### #032 project indicator
 
