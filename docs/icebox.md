@@ -1,3 +1,10 @@
 # Icebox
 
 - Bug: sending comments to xterm misfires when a dialog is open.
+- Bug: the reply pane sometimes lags behind the terminal.
+- Bug: with the peek open, typing reaches Claude unseen, and Esc interrupts Claude instead of closing the peek. Unverified.
+- A pill or key that asks for a re-reply with a named rule applied.
+- Links in replies are hard to read: long paths, and every kind looks the same.
+- Code blocks look poor. In wrapped blocks the buttons cover the text.
+- The top of the reply pane is cluttered.
+- Each reply ends with a list of the files it changed, each one a link.
