@@ -30,6 +30,8 @@
     "test:unit": "vitest run --root . --dir test",
     "test:browser:about": "echo Builds the page into a temp folder and checks it in headless Chrome, with a fixture conversation in place of server.mjs, so claude never starts. Needs Chrome installed.",
     "test:browser": "vitest run --root . --dir test-browser",
+    "test:browser:headed:about": "echo Same as test:browser, in a visible Chrome with each step slowed, to watch. Add a file name and -t with part of a test name to run one test.",
+    "test:browser:headed": "cross-env HEADED=1 vitest run --root . --dir test-browser",
     "test": "vite build && cross-env CC_WEB_PORT=7682 node server.mjs --model haiku",
     "preversion": "kacl prerelease",
     "version": "kacl release && node scripts/readme-version.mjs && vite build && pnpm pack --pack-destination published-versions && git add CHANGELOG.md README.md published-versions"

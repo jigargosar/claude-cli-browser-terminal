@@ -105,7 +105,9 @@ export const useBrowser = () => {
     });
     await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
     url = `http://127.0.0.1:${server.address().port}/`;
-    browser = await puppeteer.launch({ channel: "chrome", headless: true });
+    // HEADED=1 shows the Chrome window and slows each step, so a person can watch the test.
+    const headed = process.env.HEADED === "1";
+    browser = await puppeteer.launch({ channel: "chrome", headless: !headed, slowMo: headed ? 150 : 0 });
   }, 120_000);
 
   afterAll(async () => {
