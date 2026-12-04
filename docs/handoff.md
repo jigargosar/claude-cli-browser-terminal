@@ -100,7 +100,7 @@ cd C:/Users/jigar/projects/claude-cli-browser-terminal/.claude/worktrees/agent-a
 ### #035 app info
 
 17. Claude: The page shows its version, the Unreleased part of the changelog and the shortcut list.
-18. User: The version label in the narrow layout.
+18. User: The version label in the narrow layout. Failed on 2026-12-04, in the integration tab. At normal width the label stays clear. Below 1000 px the panes stack, and reply text overlaps the label. The user says to note it, nothing urgent to fix.
 19. Blocked: `pnpm watch` rebuilds when `CHANGELOG.md` or `README.md` change. It needs main's watch stopped first.
 20. Blocked: the next `pnpm release` puts the new version in the tarball's page.
 
@@ -109,6 +109,7 @@ cd C:/Users/jigar/projects/claude-cli-browser-terminal/.claude/worktrees/agent-a
 1. The manual checks above, in the integration tab.
 2. Fixes from those checks happen on the integration branch, never on `main`.
     - Once some checks are done, generate a list of all features on the integration branch, as the user asked.
+    - The browser tests should cover the narrow layout too, as the user asked on 2026-12-04 after check 18.
 3. Change #034 to jump to the start of the final answer, the last stretch of text after the last tool call, not the first text of the turn.
 4. Once the user approves, bring the integration branch into `main` by rebase, add the changelog lines below under Unreleased, and propose a release.
 5. Ask the user before deleting the agent worktrees (unverified: 10) and branches under `.claude/worktrees/`.
