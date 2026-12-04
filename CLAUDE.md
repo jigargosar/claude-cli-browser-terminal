@@ -13,15 +13,20 @@
     -  QN is such an app, and the work moves there sooner or later.
     - QN is where the user's general knowledge goes: UX principles, references, leisure activities, notes on other products and ideas, extension development, RAG, docs on how AI tools work, and pages from its web clipper extension.
 
+# Auto-Load
+
+- @docs/WORKFLOW.md
+- @docs/handoff.md
+
 # Files
 
 - `package.json`: each script is explained in its `<name>:about` entry.
 - `server.mjs`: runs claude in a pseudo-terminal and sends what claude prints to the one browser tab.
 - `web/`: the page.
 - `published-versions/`: release tarballs. The install command in `README.md` points here.
-- @docs/WORKFLOW.md: workflow, releasing.
-- @docs/corrections-log.md: the user's corrections, workflow changes, and information to gather.
-- @docs/handoff.md: where the last session stopped, and the next steps.
+- `docs/WORKFLOW.md`: workflow, releasing.
+- `docs/corrections-log.md`: the user's corrections, workflow changes, and information to gather.
+- `docs/handoff.md`: where the last session stopped, and the next steps.
 - `docs/fvp-list.md`: tasks.
 - `docs/journals/`: activity journal for reflection, one folder per day, one file per session.
 - `docs/tasks/`: details files, one per item, `<number>-<name>.md`.
