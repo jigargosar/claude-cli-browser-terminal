@@ -13,37 +13,19 @@
     -  QN is such an app, and the work moves there sooner or later.
     - QN is where the user's general knowledge goes: UX principles, references, leisure activities, notes on other products and ideas, extension development, RAG, docs on how AI tools work, and pages from its web clipper extension.
 
-# Auto-Load
-
-- @docs/WORKFLOW.md
-- @docs/handoff.md
-
 # Files
 
 - `package.json`: each script is explained in its `<name>:about` entry.
 - `server.mjs`: runs claude in a pseudo-terminal and sends what claude prints to the one browser tab.
 - `web/`: the page.
 - `published-versions/`: release tarballs. The install command in `README.md` points here.
-- `docs/WORKFLOW.md`: workflow, releasing.
-- `docs/corrections-log.md`: the user's corrections, workflow changes, and information to gather.
-- `docs/handoff.md`: where the last session stopped, and the next steps.
-- `docs/fvp-list.md`: tasks.
-- `docs/journals/`: activity journal for reflection, one folder per day, one file per session.
-- `docs/tasks/`: details files, one per item, `<number>-<name>.md`.
 - `docs/reference/`: research kept for reference, not tied to a task.
 - `docs/mockups/`: HTML mockups, approved before the page implements them.
-- `docs/spikes/`: spikes, inactive, kept for reuse.
-- `docs/mods/`: how to use mods in Claude Code. Research, plan and design notes.
 - `docs/vendor-library-documentation/`: downloaded Claude Code docs and FVP articles.
 - `CHANGELOG.md`: the only release notes, no GitHub Release.
 
-# pnpm scripts
-
-- `process-task-list`: opens a page for dotting the tasks in `docs/fvp-list.md`.
-
 # Working in this repo
 
-- Never ever start implementing before its task in `docs/fvp-list.md` has a `Pain:` line.
 - Browser libraries come from `node_modules`, not a CDN.
 - The server does not hot reload. Only the page rebuilds on change. Before testing a change to `server.mjs`, ask the user to restart the server.
 

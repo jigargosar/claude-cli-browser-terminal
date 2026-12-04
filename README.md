@@ -78,15 +78,11 @@ A browser tab opens with the session. Flags pass through to `claude`, for exampl
 
 ## How it's built
 
-Claude writes almost all the code, but I set the agenda. I write the tasks and the rules in [`docs/fvp-list.md`](docs/fvp-list.md), and only I change them. Before any work, Claude works with me to gain clarity and my approval, in ccw itself and in that list. Every task starts with the pain, not the feature. One task at a time. A task is done when I've tested it and Claude has committed it. Claude asks before every release.
-
 Design choices: carry over only the essential Claude features, and use framework-free JavaScript with direct DOM manipulation, for full control and easy unit testing.
 
 ## Status
 
 Early and moving fast: 17 releases since 13 Oct 2026. See [`CHANGELOG.md`](CHANGELOG.md).
-
-Open tasks and decisions: [`docs/fvp-list.md`](docs/fvp-list.md).
 
 ## License
 

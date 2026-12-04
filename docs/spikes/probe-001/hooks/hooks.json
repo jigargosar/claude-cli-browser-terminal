@@ -1,4 +1,0 @@
-{
-  "description": "probe hooks module",
-  "modules": ["./register.js"]
-}
