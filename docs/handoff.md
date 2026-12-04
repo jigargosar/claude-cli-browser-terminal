@@ -84,7 +84,7 @@ cd C:/Users/jigar/projects/claude-cli-browser-terminal/.claude/worktrees/agent-a
 ### #032 project indicator
 
 10. Claude: Each tab shows its project name and its own color at the top of the page, and in the tab title.
-11. User: Two real projects get different colors, after a server restart.
+11. User: Two real projects get different colors, after a server restart. Not run, on 2026-12-04. Only the integration build has the color code, so a second color needs that build running in a second folder. The user lets #032 be as it is: "it might help sometime, it might not, but I wanted something else."
 
 ### #033 picking gaps
 
