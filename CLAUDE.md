@@ -24,6 +24,8 @@
 - `docs/mockups/`: HTML mockups, approved before the page implements them.
 - `docs/vendor-library-documentation/`: downloaded Claude Code docs and FVP articles.
 - `CHANGELOG.md`: the only release notes, no GitHub Release.
+- @docs/workbox.md: what we work on now, and how items come and go.
+- `docs/icebox.md`: everything parked.
 
 # Working in this repo
 
@@ -37,5 +39,5 @@
 # UX principles
 
 - No data loss. Where a loss is possible, there is an easy way to revert.
-- Nothing shifts under the user's eyes.
+- Nothing shifts under the user's eyes, unless it's predictable.
 - Whatever changes the page's content or layout, or opens or hides something, does it with a transition.
