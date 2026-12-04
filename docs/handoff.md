@@ -94,7 +94,7 @@ cd C:/Users/jigar/projects/claude-cli-browser-terminal/.claude/worktrees/agent-a
 ### #034 jump to reply start
 
 15. Claude: One key, Alt+J, and one button jump to the start of the latest reply.
-16. User: The jump icon's look.
+16. User: The jump icon's look. Passed on 2026-12-04.
 
 ### #035 app info
 
