@@ -4,6 +4,8 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Changed
+- The reply pane has the focus when the page opens or reloads. Before, the terminal had it.
 
 ## [0.1.21] - 2026-12-04
 ### Changed

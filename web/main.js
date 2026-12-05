@@ -75,15 +75,15 @@ comments.init({
 });
 // An older page is read-only. The latest page, and its comments, wait hidden until the reader steps back to it.
 last.init({ readOnly: comments.setReadOnly });
-terminal.focus();
 
-// Focus: Alt+` is the only way between the panes (capture phase, so xterm never sees the key). Into the reply pane,
+// Focus: the reply pane has it from page load, a reload included. Alt+` is the only way between the panes (capture phase, so xterm never sees the key). Into the reply pane,
 // it lands on the pane's first stop, e.g. the Send button; with no stop, on the reply text, so the keys still scroll
 // it.
 // The terminal is xterm's container only. The peek (refs.js) also sits in #terminal-pane, and is not the terminal.
 const terminalPane = document.getElementById("term");
 const replyPane = document.getElementById("reply-pane");
 const reply = document.getElementById("reply");
+reply.focus({ preventScroll: true });
 // The reply's content is read, never focused: its folds, their checkboxes, code buttons and links are many, and focus
 // on them would scroll the reply and take keys such as Space. Tab skips everything inside the reply. A click on any of
 // them still works, but the focus goes to the reply itself, as a click on its text does, so Space still scrolls and F
@@ -140,7 +140,7 @@ for (const type of ["keydown", "keyup"]) {
 // Focus that lands nowhere goes back to the pane that last had it: the terminal, or the reply text. A focused element
 // that hides, e.g. the comment box after a save, drops focus to the body. A window switch, e.g. a link opened in a new
 // tab, also fires focusout, but the element keeps focus, so the page comes back to it.
-let lastPane = "terminal";
+let lastPane = "reply";
 document.addEventListener("focusin", () => {
   if (terminalPane.contains(document.activeElement)) lastPane = "terminal";
   else if (replyPane.contains(document.activeElement)) lastPane = "reply";
