@@ -4,6 +4,8 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.1.22] - 2026-12-05
 ### Changed
 - The reply pane has the focus when the page opens or reloads. Before, the terminal had it.
 - Opening the file view moves the focus from the terminal to the reply pane, since the file view covers the terminal.
@@ -104,7 +106,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - The terminal font is Atkinson Hyperlegible Mono at weight 300, with bold at 500. The font ships inside the package.
 - Links in a reply show as plain text, so a click can no longer leave the page and lose the comments.
 
-[Unreleased]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.21...HEAD
+[Unreleased]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.22...HEAD
+[0.1.22]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.21...v0.1.22
 [0.1.21]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.20...v0.1.21
 [0.1.20]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.19...v0.1.20
 [0.1.19]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.18...v0.1.19
