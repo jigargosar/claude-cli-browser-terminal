@@ -19,6 +19,7 @@
 - `web/`: the page source. Vite builds it into `dist/`, which the server serves.
 - `published-versions/`: release tarballs. The install command in `README.md` points here.
 - `docs/reference/`: research kept for reference.
+- `docs/writing-sources/`: dated captures, kept as written. Look here for direction when writing a README, `CLAUDE.md`, a pitch or a forum post.
 - `docs/mockups/`: HTML mockups, approved before the page implements them.
 - `docs/vendor-library-documentation/`: downloaded Claude Code docs and FVP articles.
 - `CHANGELOG.md`: the only release notes, no GitHub Release.
