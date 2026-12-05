@@ -31,8 +31,12 @@
     - Every change a user can notice gets an entry. Internal changes, comments and docs don't.
     - The entry goes into the same commit as the change.
     - Before a release, check that every commit since the last release tag that a user can notice has an entry.
-- @docs/workbox.md: what we work on now, and how items come and go.
-- `docs/icebox.md`: everything parked.
+- `docs/workbox.md`: what we work on now, and how items come and go.
+- `docs/icebox.md`: everything parked. Every new task goes here.
+
+# Autoloaded files
+
+@docs/workbox.md
 
 # Working in this repo
 

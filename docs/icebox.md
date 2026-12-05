@@ -16,3 +16,7 @@
 - Improve how replies inline links, through the reply prompt that `server.mjs` passes to claude at start.
 - Code review: What is the pragmatic way to do a code review. How to ensure that we can identify riskiest.
 - QNB: keyboard navigation across replies. 
+- Log what we assume never happens, so assumptions get measured.
+    - Unexpected: focus falls to body while the terminal had it.
+    - Expected but missing: an event the code relies on never shows up.
+    - The page can already send log lines to the server, through `server.log` in `web/main.js`.

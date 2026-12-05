@@ -36,7 +36,6 @@ The server serves the page from `dist/`, which Vite builds from `web/`. If nothi
 1. The check runs only at start. If the watch dies later, nothing warns. The watch terminal shows it.
 2. A failed build keeps the watch running and leaves `dist/` old. The error shows only in the watch terminal.
 3. The check only sees that something answers on the port. Another program on it fools the check, and makes the watch crash with EADDRINUSE.
-4. `pnpm test` and `pnpm release` build `dist/` once on their own. That reloads open tabs, with the same source, so it does no harm.
 
 ## When page changes don't show
 
