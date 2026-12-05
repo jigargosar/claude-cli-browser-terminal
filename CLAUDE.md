@@ -28,6 +28,9 @@
 - `docs/mockups/`: HTML mockups, approved before the page implements them.
 - `docs/vendor-library-documentation/`: downloaded Claude Code docs and FVP articles.
 - `CHANGELOG.md`: the only release notes, no GitHub Release.
+    - Every change a user can notice gets an entry. Internal changes, comments and docs don't.
+    - The entry goes into the same commit as the change.
+    - Before a release, check that every commit since the last release tag that a user can notice has an entry.
 - @docs/workbox.md: what we work on now, and how items come and go.
 - `docs/icebox.md`: everything parked.
 

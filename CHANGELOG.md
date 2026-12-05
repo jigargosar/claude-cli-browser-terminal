@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - The reply pane has the focus when the page opens or reloads. Before, the terminal had it.
 - Opening the file view moves the focus from the terminal to the reply pane, since the file view covers the terminal.
 - Moving the focus to the terminal, by Alt+` or a click, closes the file view.
+- Sending the comments keeps the focus in the reply pane.
 
 ## [0.1.21] - 2026-12-04
 ### Changed
@@ -102,19 +103,6 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Changed
 - The terminal font is Atkinson Hyperlegible Mono at weight 300, with bold at 500. The font ships inside the package.
 - Links in a reply show as plain text, so a click can no longer leave the page and lose the comments.
-  
-  [Unreleased]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.19...HEAD
-  [0.1.19]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.18...v0.1.19
-  [0.1.18]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.17...v0.1.18
-  [0.1.17]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.16...v0.1.17
-  [0.1.16]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.15...v0.1.16
-  [0.1.15]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.14...v0.1.15
-  [0.1.14]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.13...v0.1.14
-  [0.1.13]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.12...v0.1.13
-  [0.1.12]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.11...v0.1.12
-  [0.1.11]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.10...v0.1.11
-  [0.1.10]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.9...v0.1.10
-  [0.1.9]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.8...v0.1.9
 
 [Unreleased]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.21...HEAD
 [0.1.21]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.20...v0.1.21
