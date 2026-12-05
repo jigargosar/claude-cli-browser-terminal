@@ -16,6 +16,7 @@ const REF =
   /(?<![\w@/\\.:-])((?:[A-Za-z]:[\\/]|\.{1,2}[\\/]|~[\\/])?(?:[\w@.-]+[\\/])*[\w@-][\w@.-]*\.[A-Za-z]\w{0,7})(?:(?::|#L)(\d+)(?:-L?(\d+))?)?(?![\w/\\])/g;
 
 const reply = document.getElementById("reply");
+const term = document.getElementById("term");
 
 const setRef = (span, [, path, line, end]) => {
   span.dataset.ref = path;
@@ -137,6 +138,8 @@ const openPeek = async (ref, owner = null) => {
   view?.destroy();
   // Shown before the view is made, so the view measures real sizes and its first scroll lands right.
   peek.hidden = false;
+  // Focus is never in the terminal while the peek covers it.
+  if (term.contains(document.activeElement)) reply.focus({ preventScroll: true });
   view = new EditorView({
     parent: peekBody,
     // The whole referenced range sits in the middle. A range taller than the view starts at its top, since the
@@ -197,6 +200,10 @@ reply.addEventListener("dblclick", (event) => {
 document.addEventListener("mousedown", (event) => {
   if (peek.hidden || peek.contains(event.target) || event.target.closest(".file-ref.ok")) return;
   closePeek();
+});
+// A move into the terminal, e.g. Alt+`, closes the peek, since the terminal is under it.
+document.addEventListener("focusin", (event) => {
+  if (!peek.hidden && term.contains(event.target)) closePeek();
 });
 // An Esc that a mode already took, e.g. the labels or the phrase grid, leaves the peek open.
 document.addEventListener("keydown", (event) => {

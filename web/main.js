@@ -65,12 +65,12 @@ const server = connect({
 terminal.onInput(server.input);
 terminal.onResize(server.resize);
 settings.onSave(server.saveSettings);
-// Comments go to claude as one pasted message, then Enter, as if typed in the terminal.
+// Comments go to claude as one pasted message, then Enter, as if typed in the terminal. Focus stays where it is: the
+// reply pane is where reading and commenting go on.
 comments.init({
   send: (text) => {
     terminal.paste(text);
     server.input("\r");
-    terminal.focus();
   },
 });
 // An older page is read-only. The latest page, and its comments, wait hidden until the reader steps back to it.
@@ -80,7 +80,8 @@ terminal.focus();
 // Focus: Alt+` is the only way between the panes (capture phase, so xterm never sees the key). Into the reply pane,
 // it lands on the pane's first stop, e.g. the Send button; with no stop, on the reply text, so the keys still scroll
 // it.
-const terminalPane = document.getElementById("terminal-pane");
+// The terminal is xterm's container only. The peek (refs.js) also sits in #terminal-pane, and is not the terminal.
+const terminalPane = document.getElementById("term");
 const replyPane = document.getElementById("reply-pane");
 const reply = document.getElementById("reply");
 // The reply's content is read, never focused: its folds, their checkboxes, code buttons and links are many, and focus

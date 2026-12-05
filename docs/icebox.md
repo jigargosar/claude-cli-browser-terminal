@@ -2,6 +2,10 @@
 
 - Bug: sending comments to xterm misfires when a dialog is open.
 - Research: how ccw can tell whether a dialog is open in the terminal, or the input box has focus.
+    - Heuristic: scan the server's headless screen mirror for a part of the custom status line. The belief is that it shows only while the input box shows.
+    - Check before and after each send. When a check fails, keep the comments and send only on an explicit second press.
+    - Several heuristics together. A miss can put text into a dialog, which can be dangerous.
+    - Documented signals: the `PermissionRequest` hook, and the mods events `prompt.edit`, `config.set` and `ui.focus`. Whether `ui.focus` covers Claude Code's own dialogs is unknown.
 - Bug: the reply pane sometimes lags behind the terminal.
 - Bug: with the peek open, typing reaches Claude unseen, and Esc interrupts Claude instead of closing the peek. Unverified.
 - A pill or key that asks for a re-reply with a named rule applied.
