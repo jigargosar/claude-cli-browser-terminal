@@ -5,3 +5,4 @@
 - Code blocks look poor. In wrapped blocks the buttons cover the text.
 - Keyboard navigation across replies.
 - A glanceable project, session and worktree in the page. The project name is already glanceable in the CLI status line.
+- QNB smoke: a first try, a plain fade and not yet a puff of smoke, is parked on branch `qnb-smoke`.
