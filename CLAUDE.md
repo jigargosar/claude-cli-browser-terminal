@@ -36,8 +36,9 @@
 - Browser libraries come from `node_modules`, not a CDN.
 - The server does not hot reload. A change to `server.mjs` or `follow-jsonl.mjs` needs a restart, which also ends the claude session. Ask the user to restart.
 
-# UX principles
+# Laws of UX when desiging UI
 
-- No data loss. Where a loss is possible, there is an easy way to revert.
-- Nothing shifts under the user's eyes, unless it's predictable.
-- Whatever changes the page's content or layout, or opens or hides something, does it with a transition.
+- No data loss. Where a loss is possible, there needs to be an easy way to revert. At the very least there should be some kind of warning, double checking or as a last resort adding some other kind of friction.
+- Nothing should shifts under the user's eyes. Unless it is result of concious and predictable user action.
+- Every change in page structure should be easy on the eyes, smooth transition, and tractable by users eye. As opposed to jerky motion.
+- 
