@@ -7,6 +7,7 @@ import "./reader.js";
 import * as settings from "./settings.js";
 import * as last from "./views/last.js";
 import * as comments from "./views/comments.js";
+import * as where from "./where.js";
 import { tabbable } from "tabbable";
 
 const status = document.getElementById("reply-status");
@@ -48,6 +49,7 @@ const server = connect({
     }
   },
   onWaiting: last.setWaiting,
+  onWhere: where.set,
   onReload: () => {
     if (midTurn()) {
       reloadPending = true;

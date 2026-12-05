@@ -4,6 +4,9 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- On every switch into the tab, the reply pane briefly names the project, worktree, branch and session, then fades.
+
 ### Changed
 - The Send button never takes the focus. Tab and Alt+` skip it, and a click on it leaves the focus where it is.
 

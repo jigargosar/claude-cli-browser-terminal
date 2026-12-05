@@ -121,6 +121,27 @@ let waitingFor = null;
 let follower = null;
 let pending = null;
 
+// Where this session works, for the page's smoke on every switch into the tab (web/where.js): the project folder, the
+// worktree when claude works in one, the git branch, and the session's title. A /rename title wins over the AI one.
+const PROJECT_NAME = path.basename(process.cwd());
+const samePath = (a, b) => {
+  const norm = (p) => p.replaceAll("\\", "/").replace(/^\/([a-z])\//i, "$1:/").replace(/\/$/, "").toLowerCase();
+  return norm(a) === norm(b);
+};
+const emptyWhere = () => ({ project: PROJECT_NAME, worktree: null, branch: null, title: null, renamed: false });
+let where = emptyWhere();
+const whereMessage = () => JSON.stringify({ t: "where", where });
+const updateWhere = (o) => {
+  const next = { ...where };
+  if (o.cwd) next.worktree = samePath(o.cwd, process.cwd()) ? null : path.basename(o.cwd);
+  if (o.gitBranch) next.branch = o.gitBranch;
+  if (o.type === "custom-title" && o.customTitle) Object.assign(next, { title: o.customTitle, renamed: true });
+  if (o.type === "ai-title" && o.aiTitle && !next.renamed) next.title = o.aiTitle;
+  if (JSON.stringify(next) === JSON.stringify(where)) return;
+  where = next;
+  broadcast(whereMessage());
+};
+
 const clip = (content) =>
   typeof content === "string"
     ? content.slice(0, TOOL_RESULT_MAX)
@@ -220,11 +241,14 @@ const followTranscript = (sessionId, path) => {
         items = [];
         seen = new Set();
         broadcast(itemsMessage());
+        where = emptyWhere();
+        broadcast(whereMessage());
       }
       followed = { sessionId, path };
       lineCounts = new Map();
     },
     onValue: (o) => {
+      updateWhere(o);
       for (const item of itemsOf(o)) {
         if (seen.has(item.id)) continue;
         seen.add(item.id);
@@ -451,6 +475,7 @@ new WebSocketServer({ server }).on("connection", (ws) => {
   if (pty) ws.send(JSON.stringify({ t: "o", d: serializer.serialize() }));
   ws.send(itemsMessage());
   ws.send(JSON.stringify({ t: "waiting", waiting }));
+  ws.send(whereMessage());
 
   ws.on("message", (raw) => {
     const m = JSON.parse(raw.toString());
