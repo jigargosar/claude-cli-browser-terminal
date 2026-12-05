@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ## [Unreleased]
 ### Changed
 - The reply pane has the focus when the page opens or reloads. Before, the terminal had it.
+- Opening the file view moves the focus from the terminal to the reply pane, since the file view covers the terminal.
+- Moving the focus to the terminal, by Alt+` or a click, closes the file view.
 
 ## [0.1.21] - 2026-12-04
 ### Changed

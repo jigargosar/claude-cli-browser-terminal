@@ -7,5 +7,5 @@
 # The three things
 
 - QNB: Getting completely mixed up when multiple tabs across sessions and across browser tabs. How can we be absolutely sure where we are working. Same problem also existed when running it in terminal
-- QNB: When the peek opens, the focus marker moves to the reply pane. When the marker moves to the terminal, the peek hides.
+- ~~QNB: When the peek opens, the focus marker moves to the reply pane. When the marker moves to the terminal, the peek hides.~~
 - QNB: Bug: Keyboard hint selection shouldn't add another layer of comment. Just like mouse clicks, pre-existing, if any, should open for edit.
