@@ -1,15 +1,20 @@
 # claude-cli-browser-terminal
 
-- Run Claude Code in a browser tab: the terminal on the left, Claude's last reply on the right as readable markdown.
-- ccw was made to make it easy to author other apps, and it is used to develop itself too.
-- Scope: developer experience (DX) when working with AI tools. That covers the tooling around the conversation, how Claude's replies read, and how the user's input reaches Claude. Why: the features built so far are small, and many are details you notice only after trying other tools. Each one serves this scope.
+- Pain: Claude's replies run long, and the terminal is a poor place to read them.
+    - You scroll up to find where a reply starts, and decide where to stop.
+    - To answer one point, you copy it into your message, again and again.
+    - VS Code, and Claude CLI's transcript view (Ctrl+O), only add more scrolling.
+- Motivation: making Claude answer shorter never worked, so reading and replying had to get easier instead.
+    - No tool made Claude's replies as pleasant to read as an ebook, or as easy to answer as a code review.
+- Solution: ccw keeps the Claude Code terminal and gives each reply a page of its own beside it.
+    - Click any sentence to reply to it, then send every comment as one message, with context.
+    - Many small details, each a friction noticed in daily use and removed.
+    - ccw is built with ccw.
 
-# Primary Goals
+# Next: other apps
 
-- [x] When you use this daily instead of the plain terminal.
-- [x] Comment on many selections in a reply, then send them to Claude as one message with context.
-- [ ] Use ccw daily to build other apps.
-    - Current app: quick notes (QN), the `quick-notes-v2` project.
+- Use ccw daily to build other apps.
+- Current app: quick notes (QN), the `quick-notes-v2` project.
 
 # Files
 
