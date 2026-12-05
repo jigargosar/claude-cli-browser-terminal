@@ -28,11 +28,8 @@
 - `docs/mockups/`: HTML mockups, approved before the page implements them.
 - `docs/vendor-library-documentation/`: downloaded Claude Code docs and FVP articles.
 - `CHANGELOG.md`: the only release notes, no GitHub Release.
-    - Every change a user can notice gets an entry. Internal changes, comments and docs don't.
-    - The entry goes into the same commit as the change.
-    - Before a release, check that every commit since the last release tag that a user can notice has an entry.
 - `docs/workbox.md`: what we work on now, and how items come and go.
-- `docs/icebox.md`: everything parked. Every new task goes here.
+- `docs/icebox.md`: tasks set aside for later. An entry Claude adds is 3 lines at most.
 
 # Autoloaded files
 
@@ -43,13 +40,15 @@
 - Run `pnpm watch` first, in its own terminal. It holds port 7689, and `pnpm ccw` refuses to start without it.
 - Tests: `pnpm test:unit`. Never run `pnpm test`, which starts a real claude session.
 - `pnpm release` commits, tags and pushes. Run it only when the user asks.
+    - Every change a user can notice gets an entry in `CHANGELOG.md`. Internal changes, comments and docs don't.
+    - The entry goes into the same commit as the change.
+    - Before a release, check that every commit since the last release tag that a user can notice has an entry.
 - To drive the page in a browser, start the server with `CC_WEB_NO_OPEN=1`. Only one tab can attach.
 - Browser libraries come from `node_modules`, not a CDN.
 - The server does not hot reload. A change to `server.mjs` or `follow-jsonl.mjs` needs a restart, which also ends the claude session. Ask the user to restart.
 
-# Laws of UX when desiging UI
+# Laws of UX when designing UI
 
 - No data loss. Where a loss is possible, there needs to be an easy way to revert. At the very least there should be some kind of warning, double checking or as a last resort adding some other kind of friction.
-- Nothing should shifts under the user's eyes. Unless it is result of concious and predictable user action.
-- Every change in page structure should be easy on the eyes, smooth transition, and tractable by users eye. As opposed to jerky motion.
-- 
+- Nothing should shift under the user's eyes, unless it is the result of a conscious and predictable user action.
+- Every change in page structure should be easy on the eyes, a smooth transition, and trackable by the user's eye, as opposed to jerky motion.
