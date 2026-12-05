@@ -4,11 +4,10 @@
 - ccw was made to make it easy to author other apps, and it is used to develop itself too.
 - Scope: developer experience (DX) when working with AI tools. That covers the tooling around the conversation, how Claude's replies read, and how the user's input reaches Claude. Why: the features built so far are small, and many are details you notice only after trying other tools. Each one serves this scope.
 
-# Primary Goal
+# Primary Goals
 
-- [x] Goal 1: when you use this daily instead of the plain terminal.
-- [x] Goal 2: select text in a reply, comment on it, repeat, then send all to Claude with context included.
-- [x] Goal 3: many comments, sent to Claude as one message.
+- [x] When you use this daily instead of the plain terminal.
+- [x] Comment on many selections in a reply, then send them to Claude as one message with context.
 - [ ] Secondary aim, for your information: quick notes (QN), the `quick-notes-v2` project.
     -  QN is such an app, and the work moves there sooner or later.
     - QN is where the user's general knowledge goes: UX principles, references, leisure activities, notes on other products and ideas, extension development, RAG, docs on how AI tools work, and pages from its web clipper extension.

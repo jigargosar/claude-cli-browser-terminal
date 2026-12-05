@@ -9,3 +9,5 @@
 - Code blocks look poor. In wrapped blocks the buttons cover the text.
 - The top of the reply pane is cluttered.
 - Each reply ends with a list of the files it changed, each one a link.
+- Improve how replies inline links, through the reply prompt that `server.mjs` passes to claude at start.
+- Code review: What is the pragmatic way to do a code review. How to ensure that we can identify riskiest.
