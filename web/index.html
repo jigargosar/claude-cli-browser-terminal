@@ -53,11 +53,11 @@
     </div>
     <button type="button" id="reader-reset" class="bar-button">Reset reading settings</button>
   </div>
-  <!-- No Tab stop. Focused on page load, and by Alt+` when the pane has no button, so the keys can scroll it (main.js). -->
+  <!-- No Tab stop. Focused on page load, and by Alt+` when the pane has no stop, so the keys can scroll it (main.js). -->
   <article id="reply" class="md" tabindex="-1"><p class="empty">Replies from this session show up here.</p></article>
   <!-- Comments on reply text (views/comments.js). Floating UI places the button and the box at the selection.
-       Inside the pane, so they take the reading colors. -->
-  <button type="button" id="comment-submit" class="bar-button" hidden></button>
+       Inside the pane, so they take the reading colors. Send never takes the focus (main.js). -->
+  <button type="button" id="comment-submit" class="bar-button" tabindex="-1" hidden></button>
   <!-- The phrase grid: one icon button per entry in phrases.js, built by views/comments.js. -->
   <div id="comment-pick" class="comment-float" hidden></div>
   <div id="comment-box" class="comment-float" hidden>

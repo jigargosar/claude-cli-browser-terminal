@@ -4,6 +4,8 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Changed
+- The Send button never takes the focus. Tab and Alt+` skip it, and a click on it leaves the focus where it is.
 
 ## [0.1.22] - 2026-12-05
 ### Changed

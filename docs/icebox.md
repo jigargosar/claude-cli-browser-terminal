@@ -20,3 +20,10 @@
     - Unexpected: focus falls to body while the terminal had it.
     - Expected but missing: an event the code relies on never shows up.
     - The page can already send log lines to the server, through `server.log` in `web/main.js`.
+- Resize the panes by mouse and by keyboard. The keyboard way needs no focus on the divider.
+    - Today the arrow keys resize only after a mouse press focuses the divider.
+    - That press, a drag included, takes the focus out of both panes.
+- The Impeccable design hook flags the pulsing dot, `#reply .pulse::before` in `web/turn.css`.
+    - The dot pulses only while a turn or a tool call runs.
+    - The narrowest fix: `impeccable hooks ignore-value pulsing-dot "#reply .pulse::before"`, which creates `.impeccable/config.json`.
+- Update Impeccable from v4.5.0 to v4.13.2 with `npx impeccable update`. It takes effect in the next session.

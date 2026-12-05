@@ -76,9 +76,9 @@ comments.init({
 // An older page is read-only. The latest page, and its comments, wait hidden until the reader steps back to it.
 last.init({ readOnly: comments.setReadOnly });
 
-// Focus: the reply pane has it from page load, a reload included. Alt+` is the only way between the panes (capture phase, so xterm never sees the key). Into the reply pane,
-// it lands on the pane's first stop, e.g. the Send button; with no stop, on the reply text, so the keys still scroll
-// it.
+// Focus: the reply pane has it from page load, a reload included. Alt+` is the only way between the panes (capture
+// phase, so xterm never sees the key). Into the reply pane, it lands on the pane's first stop, e.g. a button of the
+// open settings panel; with no stop, on the reply text, so the keys still scroll it.
 // The terminal is xterm's container only. The peek (refs.js) also sits in #terminal-pane, and is not the terminal.
 const terminalPane = document.getElementById("term");
 const replyPane = document.getElementById("reply-pane");
@@ -94,6 +94,9 @@ reply.addEventListener("mousedown", (e) => {
   e.preventDefault();
   reply.focus({ preventScroll: true });
 });
+// The Send button never takes the focus. tabindex="-1" (index.html) keeps it out of Tab and Alt+`. A click on it
+// leaves the focus where it is.
+document.getElementById("comment-submit").addEventListener("mousedown", (e) => e.preventDefault());
 document.addEventListener(
   "keydown",
   (e) => {
