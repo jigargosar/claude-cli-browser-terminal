@@ -2,6 +2,8 @@
 
 - Everything new goes to `docs/icebox.md`, with no questions.
 - While working on a feature, narrow its scope. Parts cut from it go to `docs/icebox.md`.
+- Refill the three things only when the user asks.
+- Mid-task, anything outside the current task is new. Park it in `docs/icebox.md` at once. Then steer back concretely: what is done, and the next step. When unclear, ask only whether it belongs to the current task.
 
 # The three things
 
