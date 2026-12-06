@@ -193,11 +193,15 @@ document.addEventListener("mousedown", (event) => {
 });
 
 // A label names a sentence: pick it as a click near its start would. A capital last letter skips the grid and opens
-// the comment box.
+// the comment box. A sentence that already has its own comment opens that comment, as a click on it does. Only an
+// exact match counts: labels and clicks make whole-sentence comments, while a drag's comment can overlap the sentence.
 const pickLabeled = async (range, secondary) => {
   getSelection().removeAllRanges();
   const first = range.getClientRects()[0];
-  await pickRange(range, near(range, first.left + 8, first.top + first.height / 2));
+  const anchor = near(range, first.left + 8, first.top + first.height / 2);
+  const index = comments.findIndex((c) => same(c.range, range));
+  if (index !== -1) return openBox(comments[index].range, anchor, index);
+  await pickRange(range, anchor);
   if (secondary) return openBox(current, pickAnchor);
 };
 // A label names a sentence or a link. A link's capital last letter opens the editor instead of the peek.

@@ -16,6 +16,7 @@
     - Task: the worktree adds a port override or picks a new port, and the merge handles it.
 - Loose lists, with blank lines between items, show long gaps in the reply pane. Each item gets a paragraph margin.
     - The terminal render and a terminal selection hide those blank lines, so the cause is invisible there.
+- Labels on a sentence that overlaps comments made by mouse drags, one or several. Cut from the keyboard-hint bug.
 - Get the user's rules for agents and for jq, which so far exist only in the user's head, and file them somewhere.
 - Rule conflict: Claude didn't park a new item at once.
     - Trigger: the user asked for four UX directions and ended with "Does it make any sense?"

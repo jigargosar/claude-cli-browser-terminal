@@ -6,6 +6,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ## [Unreleased]
 ### Changed
 - The Send button never takes the focus. Tab and Alt+` skip it, and a click on it leaves the focus where it is.
+- A sentence label on a sentence you already commented on opens that comment for editing, as a click does. Before, it started a second comment on the same sentence.
 
 ## [0.1.22] - 2026-12-05
 ### Changed
