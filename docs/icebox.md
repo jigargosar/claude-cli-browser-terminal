@@ -63,7 +63,6 @@
     - Claude sends no bold. Its link text mixes plain words and inline code, such as a link whose text is "its fixed `ROOT`".
     - The `.file-ref.outside` rule in `web/reader.css` bolds the whole link.
     - The `.md code` rule in `web/reader.css` sets `font: 1em var(--sans)`. The `font` shorthand resets the weight to normal, so the code parts lose the bold.
-    - The split follows exactly where the backticks are.
     - With ccw started in another project, every link to a ccw file counts as outside, so the bug shows on most links.
 - The tickler skill's guidance leaks into every reply. Claude puts blank lines between bullets, so lists render loose with too much vertical space.
     - Source: `GUIDANCE` in `~/projects/tickler-skill/tickler/hooks/register.js`, installed at `~/.claude/skills/tickler/hooks/register.js`. Its line reads "Outside code blocks, separate lines with a blank line, since markdown joins single lines."
