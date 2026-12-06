@@ -19,7 +19,6 @@
     - The terminal render and a terminal selection hide those blank lines, so the cause is invisible there.
 - Labels on a sentence that overlaps comments made by mouse drags, one or several. Cut from the keyboard-hint bug.
 - Get the user's rules for agents and for jq, which so far exist only in the user's head, and file them somewhere.
-- A rule in `docs/workbox.md` for when a done item leaves it. The released keyboard-hint bug stayed listed.
 - Releases get their own section in the project `CLAUDE.md`. Today the release rules sit under "Working in this repo".
 - Check the READMEs under `docs/` and `scripts/`: clean, delete or replace with a table of contents.
     - Found so far: `docs/mockups/README.md` doesn't list `fvp-dotting.html`.
