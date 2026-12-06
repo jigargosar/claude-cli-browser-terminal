@@ -26,7 +26,7 @@
 - `docs/reference/`: research kept for reference.
 - `docs/writing-sources/`: dated captures, kept as written. Look here for direction when writing a README, `CLAUDE.md`, a pitch or a forum post.
 - `docs/mockups/`: HTML mockups, approved before the page implements them.
-- `docs/vendor-library-documentation/`: downloaded Claude Code docs and FVP articles.
+- `docs/vendor-library-documentation/`: downloaded Claude Code docs.
 - `CHANGELOG.md`: the only release notes, no GitHub Release.
 - `docs/workbox.md`: what we work on now, and how items come and go.
 - `docs/icebox.md`: tasks set aside for later. An entry Claude adds is 3 lines at most.

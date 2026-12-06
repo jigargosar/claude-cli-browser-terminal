@@ -23,7 +23,6 @@
     - Recommended CSS: `.md li > p { margin: 0 }` and `.md li > p + p { margin-top: 0.3em }`.
 - Labels on a sentence that overlaps comments made by mouse drags, one or several. Cut from the keyboard-hint bug.
 - Get the user's rules for agents and for jq, which so far exist only in the user's head, and file them somewhere.
-- Remove all FVP material, as the user decided: the FVP docs folder, `fvp-dotting.html`, the vendor README row, the `CLAUDE.md` mention and the `markforster.net` permission.
 - On a rewind in Claude Code, does the transcript get a message? If so, jump the reply pane to that point.
 - A rule: never hand the user a decision without a recommendation. The user: "never throw tasks at me."
 - Carry-forward instructions that work. Three earlier sets were either ignored or overplayed.
