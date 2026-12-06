@@ -18,6 +18,8 @@
     - The terminal render and a terminal selection hide those blank lines, so the cause is invisible there.
 - Labels on a sentence that overlaps comments made by mouse drags, one or several. Cut from the keyboard-hint bug.
 - Get the user's rules for agents and for jq, which so far exist only in the user's head, and file them somewhere.
+- Rule conflict: the release check in the project `CLAUDE.md` reads the commits since the last release tag.
+    - The global `CLAUDE.md` says "Never look at git history" and asks for permission. So every release needs the user's permission first.
 - Rule conflict: Claude didn't park a new item at once.
     - Trigger: the user asked for four UX directions and ended with "Does it make any sense?"
     - `docs/workbox.md` says "Everything new goes to `docs/icebox.md`, with no questions."
