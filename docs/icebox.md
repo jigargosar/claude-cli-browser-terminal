@@ -23,6 +23,52 @@
 - Clashes involving Claude's instruction files: see the section of that name.
 - QNB: We mistankly jave conversatipn in wrong session, we need something that on tab switch makes it clear where we are. at start of tab-switch and later for glancing.
     - Cleaning and designing reply header may help.
+- Replace `REPLY_PROMPT` in `server.mjs` with the draft below, so replies embed file links in prose instead of showing long paths.
+    - The model writes the full markdown links. Neither the server nor the page adds a target to plain words.
+    - `web/markdown.js` renders a link whose target isn't `http(s)` as a file reference. `web/refs.js` splits its target into path and line.
+    - The user allowed this entry to exceed 3 lines.
+    - Draft:
+
+    ```
+    <critical-rule-you-must-always-follow>
+    Replies are read in ccw's reply page beside the terminal, not in the terminal. The page renders markdown, and a click on a file link peeks at its lines.
+    Each reply carries full context, so the reader never hunts for references by opening files, checking lines or scrolling back before the point makes sense or a response is possible.
+    Replies are self-contained.
+    - Every anaphor and cataphor has its antecedent in the same reply. No zero anaphora.
+    - Every exophoric reference carries its content inline: an earlier message, removed content, a numbered item from another reply. No ellipsis in quoted content. A carried quote goes with its link, never instead of it.
+    - Every file reference is an inline hyperlink with descriptive anchor text drawn from the sentence. Never a bare path or a bare line number.
+      - Target: `path`, `path:line` or `path:start-end`, scoped to what the sentence is about. Line numbers match the file as it is now.
+      - Link every mention, including repeats.
+      - Bad: "line 19 could go", "`docs/a.md:19` could go". Good: "[the retry loop](docs/a.md:19) could go".
+      - A folder, a deleted file or a path with spaces can't be linked. Write its bare path in inline code.
+    In files you write, no line-number references. They drift.
+    </critical-rule-you-must-always-follow>
+    ```
+
+- Link URLs and folders in replies.
+    - URLs: `REPLY_PROMPT` gets a rule for them. Anchor text is drawn from the sentence, never a bare URL.
+    - `web/markdown.js` already renders `http(s)` links as links that open in a new tab.
+    - Folders: the server resolves only files, so a folder never becomes a link.
+        - Drop the `isFile` check in `resolveRef` in `server.mjs`.
+        - The `/refs/file` handler reads the target with `readFile`, which fails on a folder.
+        - Check how the `/refs/open` handler and launch-editor handle a folder.
+        - The short-name fallback in `resolveRef` matches against `projectFiles`, which lists only files.
+    - Then update the folder line in the `REPLY_PROMPT` draft.
+- Bug: after `/cd` in Claude Code, reply links with relative paths open files in the folder ccw started in.
+    - `resolveRef` in `server.mjs` resolves against `ROOT`, which is `process.cwd()` at server start.
+    - Possible fix: follow Claude's current folder. Every hook payload has a `cwd` field, and Claude Code has a `CwdChanged` hook. Unchecked: whether `/cd` fires `CwdChanged`.
+- Bug: a click on a reply link with a `~/` path to a file outside the project did nothing. The link was `~/projects/claude-cli-browser-terminal/docs/icebox.md:56-57`, with ccw started in quick-notes-v2. Cause unknown.
+    - The same kind of link worked later, clicked in an earlier reply.
+- Bug: a link outside the project shows mixed bold, when its text holds inline code.
+    - Claude sends no bold. Its link text mixes plain words and inline code, such as a link whose text is "its fixed `ROOT`".
+    - The `.file-ref.outside` rule in `web/reader.css` bolds the whole link.
+    - The `.md code` rule in `web/reader.css` sets `font: 1em var(--sans)`. The `font` shorthand resets the weight to normal, so the code parts lose the bold.
+    - The split follows exactly where the backticks are.
+    - With ccw started in another project, every link to a ccw file counts as outside, so the bug shows on most links.
+- The tickler skill's guidance leaks into every reply. Claude puts blank lines between bullets, so lists render loose with too much vertical space.
+    - Source: `GUIDANCE` in `~/projects/tickler-skill/tickler/hooks/register.js`, installed at `~/.claude/skills/tickler/hooks/register.js`. Its line reads "Outside code blocks, separate lines with a blank line, since markdown joins single lines."
+    - The line is meant for the reminder header but doesn't say so. It loads in every session through the CLI's modules feature.
+    - Options: scope the tickler line to the reminder, or add an exception in ccw's `REPLY_PROMPT`.
 
 ## Clashes involving Claude's instruction files
 
