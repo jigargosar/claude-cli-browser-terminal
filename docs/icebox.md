@@ -38,8 +38,6 @@
 - Weed the icebox. Delete items that are implemented or duplicated, and don't merge similar ones.
     - Do any item that takes under 2 minutes right away. If it turns into back and forth, revert it. Then move on to the next quick item, or return this task to the icebox.
     - This task is never deleted. It always returns to the icebox.
-- Before starting a task, Claude confirms the task's wording and its own reading of it with the user.
-- Move the task-flow rules from `docs/workbox.md` into a Workflow section, in the order things happen.
 - Clashes involving Claude's instruction files: see the section of that name.
 
 ## Clashes involving Claude's instruction files

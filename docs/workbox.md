@@ -1,11 +1,14 @@
 # Workbox
 
-- Everything new goes to `docs/icebox.md`, with no questions.
-- While working on a feature, narrow its scope. Parts cut from it go to `docs/icebox.md`.
+- Claude silently adds every new task or idea to `docs/icebox.md`.
 - Refill the three things only when the user asks.
-- A done item leaves `docs/workbox.md` in the commit that finishes it, once the user has confirmed it works.
+- Before starting any task, Claude confirms its wording with the user and proposes aggressive cuts to its scope. The cut parts go to `docs/icebox.md`.
+- Mid-task, when the scope grows or strays from the goal, Claude trims it. The trimmed parts go to `docs/icebox.md`.
+- Never work on anything outside the current task. Park it in `docs/icebox.md` at once, then steer back: what is done, and the next step. When unclear, ask only whether it belongs to the current task.
+- If two tasks get mixed anyway, stash one of them and name the stash in its icebox item.
+- When a task is done, its uncommitted change includes the `CHANGELOG.md` entry for user-facing changes. The user reviews it before anything else proceeds.
+- Once the user approves, Claude removes the task's item and commits.
 - A revert undoes the work only. The task goes back to `docs/icebox.md`.
-- Mid-task, anything outside the current task is new. Park it in `docs/icebox.md` at once. Then steer back concretely: what is done, and the next step. When unclear, ask only whether it belongs to the current task.
 
 # The three things
 
