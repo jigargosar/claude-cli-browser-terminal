@@ -18,9 +18,9 @@
   ],
   "scripts": {
     "ABOUT": "ALL ABOUT SECTIONS ARE WORK AROUND BECAUSE JSON DOESNT ALLOW COMMENTS",
-    "watch:about": "echo Rebuilds dist/ on every change in web/. Run it first, in its own terminal. Why: scripts/build-watch/README.md",
+    "watch:about": "echo Rebuilds dist/ on every change in web/. Run it first, in its own terminal.",
     "watch": "node scripts/build-watch/start-build-watch-holding-port.mjs",
-    "ccw:about": "echo Starts a session. Refuses to start without pnpm watch, so the page is never stale. Why: scripts/build-watch/README.md",
+    "ccw:about": "echo Starts a session. Refuses to start without pnpm watch, so the page is never stale.",
     "ccw": "node scripts/build-watch/refuse-start-without-build-watch.mjs && node server.mjs",
     "dev-session:about": "echo Opens one Windows Terminal window with a pnpm watch tab and a pnpm ccw tab, then WebStorm. ccw starts after the first build.",
     "dev-session": "pwsh -NoLogo -File scripts/dev-session/dev-session.ps1",

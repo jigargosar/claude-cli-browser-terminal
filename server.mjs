@@ -71,7 +71,7 @@ const claudeArgs = ["--settings", HOOK_SETTINGS, "--append-system-prompt", REPLY
 const fixedPort = process.env.CC_WEB_PORT ? Number(process.env.CC_WEB_PORT) : null;
 
 if (!existsSync(HTML_PATH)) throw new Error(`${HTML_PATH} is missing: run pnpm watch`);
-// Dev loop: read files on each request, so a rebuild shows on reload. See scripts/build-watch/README.md.
+// Dev loop: read files on each request, so a rebuild shows on reload.
 const serveDist = sirv(DIST_DIR, { dev: true });
 
 // Page settings, per project: the folder where claude runs. Not localStorage, which is per origin, and the port changes.
@@ -256,7 +256,7 @@ const onHook = ({ sessionId, transcriptPath: path, event, source }) => {
   followTranscript(sessionId, path);
 };
 
-// Dev loop: a rebuild rewrites index.html, so open tabs reload. See scripts/build-watch/README.md.
+// Dev loop: a rebuild rewrites index.html, so open tabs reload.
 chokidar
   .watch(HTML_PATH, { ignoreInitial: true, awaitWriteFinish: { stabilityThreshold: 100 } })
   .on("change", () => {
