@@ -13,5 +13,4 @@
 - QNB: We read and act in the wrong project, session or worktree without noticing. ccw must make it unmistakable which one we are in.
     - First hit while switching between a worktree tab and the main session's tab during manual testing.
     - Names and colors failed in the terminal. Every switch needs a big interruption, a deliberate break from the Laws of UX. One option: smoke in the reply pane naming them, fading fast.
-- Declutter the top bar of the reply pane.
-- Weed the icebox: do the parts that take under 2 minutes, and throw out what is covered elsewhere or no longer wanted.
+    - Cleaning and designing reply header may help.

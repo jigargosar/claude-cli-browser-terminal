@@ -34,6 +34,8 @@
     - Draft test: could the reader act on each point if it were the only one on screen?
 - Reply format the user tried for decisions: one item at a time, in plain prose. Quote the item before and after, then give a one-line reason.
     - The user prefers full quotes over context that Claude judges to be enough.
+- Declutter the top bar of the reply pane.
+- Weed the icebox: do the parts that take under 2 minutes, and throw out what is covered elsewhere or no longer wanted. On done, return it back here. Recurring loop, cheap reminder for now.
 - Clashes involving Claude's instruction files: see the section of that name.
 
 ## Clashes involving Claude's instruction files
