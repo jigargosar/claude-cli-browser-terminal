@@ -23,7 +23,6 @@
     - Recommended CSS: `.md li > p { margin: 0 }` and `.md li > p + p { margin-top: 0.3em }`.
 - Labels on a sentence that overlaps comments made by mouse drags, one or several. Cut from the keyboard-hint bug.
 - Get the user's rules for agents and for jq, which so far exist only in the user's head, and file them somewhere.
-- Releases get their own section in the project `CLAUDE.md`. Today the release rules sit under "Working in this repo".
 - Check the READMEs under `docs/` and `scripts/`: clean, delete or replace with a table of contents.
     - `scripts/build-watch/README.md` can go. Only its rejected options (pm2, a handshake, a Vite plugin) aren't already in the code.
 - Remove all FVP material, as the user decided: the FVP docs folder, `fvp-dotting.html`, the vendor README row, the `CLAUDE.md` mention and the `markforster.net` permission.

@@ -39,13 +39,16 @@
 
 - Run `pnpm watch` first, in its own terminal. It holds port 7689, and `pnpm ccw` refuses to start without it.
 - Tests: `pnpm test:unit`. Never run `pnpm test`, which starts a real claude session.
-- `pnpm release` commits, tags and pushes. Run it only when the user asks.
-    - Every change a user can notice gets an entry in `CHANGELOG.md`. Internal changes, comments and docs don't.
-    - The entry goes into the same commit as the change.
-    - Before a release, check that every commit since the last release tag that a user can notice has an entry.
 - To drive the page in a browser, start the server with `CC_WEB_NO_OPEN=1`. Only one tab can attach.
 - Browser libraries come from `node_modules`, not a CDN.
 - The server does not hot reload. A change to `server.mjs` or `follow-jsonl.mjs` needs a restart, which also ends the claude session. Ask the user to restart.
+
+# Releases
+
+- `pnpm release` commits, tags and pushes. Run it only when the user asks.
+- Every change a user can notice gets an entry in `CHANGELOG.md`. Internal changes, comments and docs don't.
+- The entry goes into the same commit as the change.
+- Before a release, check that every commit since the last release tag that a user can notice has an entry.
 
 # Laws of UX when designing UI
 
