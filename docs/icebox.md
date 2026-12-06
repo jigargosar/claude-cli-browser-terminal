@@ -18,20 +18,27 @@
     - The terminal render and a terminal selection hide those blank lines, so the cause is invisible there.
 - Labels on a sentence that overlaps comments made by mouse drags, one or several. Cut from the keyboard-hint bug.
 - Get the user's rules for agents and for jq, which so far exist only in the user's head, and file them somewhere.
-- Rule conflict: the release check in the project `CLAUDE.md` reads the commits since the last release tag.
-    - The global `CLAUDE.md` says "Never look at git history" and asks for permission. So every release needs the user's permission first.
-- Rule conflict: Claude didn't park a new item at once.
+- Where Claude's instructions clash: see the last section.
+
+## Where Claude's instructions clash: rule against rule, or trained habit against rule
+
+- Release check against the no-git-history rule.
+    - Project `CLAUDE.md`: before a release, check every commit since the last release tag.
+    - Global `CLAUDE.md`: "Never look at git history." It asks for permission.
+    - Result: every release needs the user's permission first.
+- Parking a new item against answering first.
     - Trigger: the user asked for four UX directions and ended with "Does it make any sense?"
-    - `docs/workbox.md` says "Everything new goes to `docs/icebox.md`, with no questions."
-    - Global `CLAUDE.md` says "When the user asks, answer first, and don't act on your reading of the question."
-    - Global `CLAUDE.md` also says "Point out inconsistencies and rule violations in a few words, with no fixes."
+    - `docs/workbox.md`: "Everything new goes to `docs/icebox.md`, with no questions."
+    - Global `CLAUDE.md`: "When the user asks, answer first, and don't act on your reading of the question."
+    - Global `CLAUDE.md`: "Point out inconsistencies and rule violations in a few words, with no fixes."
     - Claude answered the question and only flagged the workbox rule. It treated parking as a fix.
     - Claude was also unsure whether a request to see directions counts as a new item.
     - The user: each instruction is there for a different reason.
-    - The same reply ended with a question on how to proceed. No rule asked for it.
-        - It goes against "Suggest nothing unless the user asks." in global `CLAUDE.md`.
-        - It also goes against "When the user asks, answer first, and don't act on your reading of the question."
-        - Claude's inference of the source: a trained habit of ending a reply with a next step.
-        - The user: this end-of-reply conditioning is strong and often beats explicit instructions.
-        - The user: a closing question, if any, should have pointed to the workbox items to pick.
     - Possible fix: one line in global `CLAUDE.md` saying a later `CLAUDE.md` can strictly override earlier rules inside an `<override-instructions>` XML block.
+- An unasked closing question against two global rules.
+    - The same reply ended with a question on how to proceed. No rule asked for it.
+    - Global `CLAUDE.md`: "Suggest nothing unless the user asks."
+    - Global `CLAUDE.md`: "When the user asks, answer first, and don't act on your reading of the question."
+    - Claude's inference of the source: a trained habit of ending a reply with a next step.
+    - The user: this end-of-reply conditioning is strong and often beats explicit instructions.
+    - The user: a closing question, if any, should have pointed to the workbox items to pick.
