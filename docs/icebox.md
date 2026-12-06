@@ -23,6 +23,10 @@
 - Check the READMEs under `docs/` and `scripts/`: clean, delete or replace with a table of contents.
     - Found so far: `docs/mockups/README.md` doesn't list `fvp-dotting.html`.
 - On a rewind in Claude Code, does the transcript get a message? If so, jump the reply pane to that point.
+- A rule: never hand the user a decision without a recommendation. The user: "never throw tasks at me."
+- Carry-forward instructions that work. Three earlier sets were either ignored or overplayed.
+    - Draft: carry just enough to decide without scrolling. Name what the reader can't see, never "both". Quote with `>`, only the words that matter.
+    - Draft test: could the reader act on each point if it were the only one on screen?
 - Clashes involving Claude's instruction files: see the section of that name.
 
 ## Clashes involving Claude's instruction files

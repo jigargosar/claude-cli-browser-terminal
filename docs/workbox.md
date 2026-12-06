@@ -8,7 +8,10 @@
 
 # The three things
 
+- Data loss: sending a message from the terminal while comments are pending in the reply pane loses them all.
+    - The new turn clears the comments, in `onItem` in `web/main.js`. They live only in memory, so they can't be recovered.
 - QNB: We read and act in the wrong project, session or worktree without noticing. ccw must make it unmistakable which one we are in.
     - First hit while switching between a worktree tab and the main session's tab during manual testing.
     - Names and colors failed in the terminal. Every switch needs a big interruption, a deliberate break from the Laws of UX. One option: smoke in the reply pane naming them, fading fast.
 - Declutter the top bar of the reply pane.
+- Weed the icebox: do the parts that take under 2 minutes, and throw out what is covered elsewhere or no longer wanted.
