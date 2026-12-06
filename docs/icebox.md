@@ -34,6 +34,7 @@
 - Weed the icebox. Delete items that are implemented or duplicated, and don't merge similar ones.
     - Do any item that takes under 2 minutes right away. If it turns into back and forth, revert it. Then move on to the next quick item, or return this task to the icebox.
     - This task is never deleted. It always returns to the icebox.
+- Review all rules, so each states its purpose. Then Claude can judge the cases its steps don't cover, instead of hitting clashes. That covers the project `CLAUDE.md`, `docs/workbox.md` and `docs/icebox.md`, this item included.
 - Clashes involving Claude's instruction files: see the section of that name.
 
 ## Clashes involving Claude's instruction files
