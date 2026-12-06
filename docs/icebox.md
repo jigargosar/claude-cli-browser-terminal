@@ -35,7 +35,6 @@
 - Reply format the user tried for decisions: one item at a time, in plain prose. Quote the item before and after, then give a one-line reason.
     - The user prefers full quotes over context that Claude judges to be enough.
 - Declutter the top bar of the reply pane.
-- Weed the icebox: delete if implemented or duplicate. No merging of similar. And if a task can be done under 2m do it now.
 - Clashes involving Claude's instruction files: see the section of that name.
 
 ## Clashes involving Claude's instruction files
