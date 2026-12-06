@@ -1,9 +1,12 @@
 # Icebox
 
-- Bug: sending comments to xterm misfires when a dialog is open. Research, add logs. We show waiting for but only for input dialog, not for other dialogs. Term parsing perhaps is the only sure way.
-- Claude doesn't follow rules, a nudge might help. Explicitly in interface. Output style. Improving starting prompt.
-- Code blocks look poor. In wrapped blocks the buttons cover the text.
-- Keyboard navigation across replies.
+- Bug: comments sent to the terminal misfire while a Claude Code dialog is open.
+    - Potential fix: parse the terminal output, and warn when our assumptions are wrong.
+- Claude often ignores the rules in its instruction files. A nudge might help, in the ccw interface, in an output style or in the starting prompt.
+- Code blocks in the reply pane are hard to read, because of poor CSS.
+    - The copy and wrap buttons sit in an annoying place. Use icons, and start in wrap mode.
+    - Better syntax highlighting than today's, an expanded view to see a block in full, and rendered markdown for markdown blocks.
+- Navigate the reply page's sections easily by keyboard. First identify which sections to cover.
 - A glanceable project, session and worktree in the page. The project name is already glanceable in the CLI status line.
 - QNB smoke: a first try, a plain fade and not yet a puff of smoke, is parked on branch `qnb-smoke`.
 - Four different directions for the whole ccw UX, not only the reply pane. The current UI is good enough but less than ideal.
@@ -14,19 +17,23 @@
     - The user: improve the peek's rendering in general. It is absolutely unreadable.
 - Manual testing in two worktrees at once. The build-watch port 7689 is fixed, so only one `pnpm watch` runs.
     - A worktree's `pnpm ccw` passes the start check on another folder's watch, then serves its own unbuilt `dist/`.
-    - Task: the worktree adds a port override or picks a new port, and the merge handles it.
+    - Task: the worktree adds a port override or picks a new port, and the merge handles it. Recommended name: `CC_WEB_BUILD_WATCH_PORT`.
 - Loose lists, with blank lines between items, show long gaps in the reply pane. Each item gets a paragraph margin.
     - The terminal render and a terminal selection hide those blank lines, so the cause is invisible there.
+    - Recommended CSS: `.md li > p { margin: 0 }` and `.md li > p + p { margin-top: 0.3em }`.
 - Labels on a sentence that overlaps comments made by mouse drags, one or several. Cut from the keyboard-hint bug.
 - Get the user's rules for agents and for jq, which so far exist only in the user's head, and file them somewhere.
 - Releases get their own section in the project `CLAUDE.md`. Today the release rules sit under "Working in this repo".
 - Check the READMEs under `docs/` and `scripts/`: clean, delete or replace with a table of contents.
-    - Found so far: `docs/mockups/README.md` doesn't list `fvp-dotting.html`.
+    - `scripts/build-watch/README.md` can go. Only its rejected options (pm2, a handshake, a Vite plugin) aren't already in the code.
+- Remove all FVP material, as the user decided: the FVP docs folder, `fvp-dotting.html`, the vendor README row, the `CLAUDE.md` mention and the `markforster.net` permission.
 - On a rewind in Claude Code, does the transcript get a message? If so, jump the reply pane to that point.
 - A rule: never hand the user a decision without a recommendation. The user: "never throw tasks at me."
 - Carry-forward instructions that work. Three earlier sets were either ignored or overplayed.
     - Draft: carry just enough to decide without scrolling. Name what the reader can't see, never "both". Quote with `>`, only the words that matter.
     - Draft test: could the reader act on each point if it were the only one on screen?
+- Reply format the user tried for decisions: one item at a time, in plain prose. Quote the item before and after, then give a one-line reason.
+    - The user prefers full quotes over context that Claude judges to be enough.
 - Clashes involving Claude's instruction files: see the section of that name.
 
 ## Clashes involving Claude's instruction files
