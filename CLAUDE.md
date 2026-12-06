@@ -41,7 +41,7 @@
 - Tests: `pnpm test:unit`. Never run `pnpm test`, which starts a real claude session.
 - To drive the page in a browser, start the server with `CC_WEB_NO_OPEN=1`. Only one tab can attach.
 - Browser libraries come from `node_modules`, not a CDN.
-- Before a change git can't restore, ask the user in ALL CAPS and wait. Examples: a git-ignored file, a file outside the repo.
+- Before deleting anything, or any change that can't be undone, ask the user in ALL CAPS and wait. Git can't undo changes to a git-ignored file or a file outside the repo.
 - The server does not hot reload. A change to `server.mjs` or `follow-jsonl.mjs` needs a restart, which also ends the claude session. Ask the user to restart.
 
 # Releases
