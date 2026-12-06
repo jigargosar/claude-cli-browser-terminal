@@ -10,6 +10,13 @@
     - Claude anchors on what it has seen or read. Write the four from the pain in `CLAUDE.md` before opening code or mockups.
 - Figure out what defines a turn, and reconsider the reply pane's output boundaries.
     - The user presumes a reply currently breaks when the user's message arrives in the transcript log.
+- The file peek (`web/refs.js`) is very hard to read for markdown documents. Figure out what might help.
+- Manual testing in two worktrees at once. The build-watch port 7689 is fixed, so only one `pnpm watch` runs.
+    - A worktree's `pnpm ccw` passes the start check on another folder's watch, then serves its own unbuilt `dist/`.
+    - Task: the worktree adds a port override or picks a new port, and the merge handles it.
+- Loose lists, with blank lines between items, show long gaps in the reply pane. Each item gets a paragraph margin.
+    - The terminal render and a terminal selection hide those blank lines, so the cause is invisible there.
+- Get the user's rules for agents and for jq, which so far exist only in the user's head, and file them somewhere.
 - Rule conflict: Claude didn't park a new item at once.
     - Trigger: the user asked for four UX directions and ended with "Does it make any sense?"
     - `docs/workbox.md` says "Everything new goes to `docs/icebox.md`, with no questions."
