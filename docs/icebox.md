@@ -2,40 +2,27 @@
 
 - Bug: comments sent to the terminal misfire while a Claude Code dialog is open.
     - Potential fix: parse the terminal output, and warn when our assumptions are wrong.
+- Review: current ccw sys inst.
 - Claude often ignores the rules in its instruction files. A nudge might help, in the ccw interface, in an output style or in the starting prompt.
 - Code blocks in the reply pane are hard to read, because of poor CSS.
-    - The copy and wrap buttons sit in an annoying place. Use icons, and start in wrap mode.
-    - Better syntax highlighting than today's, an expanded view to see a block in full, and rendered markdown for markdown blocks.
+    - Fix: placement and icons of code block
+    - Fix: Poor syntax hilighting.
 - Navigate the reply page's sections easily by keyboard. First identify which sections to cover.
-- Show the project, session and worktree in the page, always visible and readable at a glance. The CLI status line already does this for the project name.
-- QNB smoke: a first try, a plain fade and not yet a puff of smoke, is parked on branch `qnb-smoke`.
-- Four different directions for the whole ccw UX, not only the reply pane. The current UI is good enough but less than ideal.
-    - Claude anchors on what it has seen or read. Write the four from the pain in `CLAUDE.md` before opening code or mockups.
-- Figure out what defines a turn, and reconsider the reply pane's output boundaries.
-    - The user presumes a reply currently breaks when the user's message arrives in the transcript log.
 - The file peek (`web/refs.js`) is very hard to read for markdown documents. Figure out what might help.
     - The user: improve the peek's rendering in general. It is absolutely unreadable.
 - Manual testing in two worktrees at once. The build-watch port 7689 is fixed, so only one `pnpm watch` runs.
     - A worktree's `pnpm ccw` passes the start check on another folder's watch, then serves its own unbuilt `dist/`.
     - Task: the worktree adds a port override or picks a new port, and the merge handles it. Recommended name: `CC_WEB_BUILD_WATCH_PORT`.
-- Loose lists, with blank lines between items, show long gaps in the reply pane. Each item gets a paragraph margin.
-    - The terminal render and a terminal selection hide those blank lines, so the cause is invisible there.
-    - Recommended CSS: `.md li > p { margin: 0 }` and `.md li > p + p { margin-top: 0.3em }`.
-- Labels on a sentence that overlaps comments made by mouse drags, one or several. Cut from the keyboard-hint bug.
 - Get the user's rules for agents and for jq, which so far exist only in the user's head, and file them somewhere.
 - On a rewind in Claude Code, does the transcript get a message? If so, jump the reply pane to that point.
-- A rule: never hand the user a decision without a recommendation. The user: "never throw tasks at me."
-- Carry-forward instructions that work. Three earlier sets were either ignored or overplayed.
-    - Draft: carry just enough to decide without scrolling. Name what the reader can't see, never "both". Quote with `>`, only the words that matter.
-    - Draft test: could the reader act on each point if it were the only one on screen?
-- Reply format the user tried for decisions: one item at a time, in plain prose. Quote the item before and after, then give a one-line reason.
-    - The user prefers full quotes over context that Claude judges to be enough.
 - Declutter the top bar of the reply pane.
 - Weed the icebox. Delete items that are implemented or duplicated, and don't merge similar ones.
     - Do any item that takes under 2 minutes right away. If it turns into back and forth, revert it. Then move on to the next quick item, or return this task to the icebox.
     - This task is never deleted. It always returns to the icebox.
-- Review all rules, so each states its purpose. Then Claude can judge the cases its steps don't cover, instead of hitting clashes. That covers the project `CLAUDE.md`, `docs/workbox.md` and `docs/icebox.md`, this item included.
+- Review all rules, so each states its purpose. Then Claude can judge the cases its steps don't cover, instead of hitting clashes.
 - Clashes involving Claude's instruction files: see the section of that name.
+- QNB: We mistankly jave conversatipn in wrong session, we need something that on tab switch makes it clear where we are. at start of tab-switch and later for glancing.
+    - Cleaning and designing reply header may help.
 
 ## Clashes involving Claude's instruction files
 
