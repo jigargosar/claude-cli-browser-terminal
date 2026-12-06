@@ -6,3 +6,22 @@
 - Keyboard navigation across replies.
 - A glanceable project, session and worktree in the page. The project name is already glanceable in the CLI status line.
 - QNB smoke: a first try, a plain fade and not yet a puff of smoke, is parked on branch `qnb-smoke`.
+- Four different directions for the whole ccw UX, not only the reply pane. The current UI is good enough but less than ideal.
+    - Claude anchors on what it has seen or read. Write the four from the pain in `CLAUDE.md` before opening code or mockups.
+- Figure out what defines a turn, and reconsider the reply pane's output boundaries.
+    - The user presumes a reply currently breaks when the user's message arrives in the transcript log.
+- Rule conflict: Claude didn't park a new item at once.
+    - Trigger: the user asked for four UX directions and ended with "Does it make any sense?"
+    - `docs/workbox.md` says "Everything new goes to `docs/icebox.md`, with no questions."
+    - Global `CLAUDE.md` says "When the user asks, answer first, and don't act on your reading of the question."
+    - Global `CLAUDE.md` also says "Point out inconsistencies and rule violations in a few words, with no fixes."
+    - Claude answered the question and only flagged the workbox rule. It treated parking as a fix.
+    - Claude was also unsure whether a request to see directions counts as a new item.
+    - The user: each instruction is there for a different reason.
+    - The same reply ended with a question on how to proceed. No rule asked for it.
+        - It goes against "Suggest nothing unless the user asks." in global `CLAUDE.md`.
+        - It also goes against "When the user asks, answer first, and don't act on your reading of the question."
+        - Claude's inference of the source: a trained habit of ending a reply with a next step.
+        - The user: this end-of-reply conditioning is strong and often beats explicit instructions.
+        - The user: a closing question, if any, should have pointed to the workbox items to pick.
+    - Possible fix: one line in global `CLAUDE.md` saying a later `CLAUDE.md` can strictly override earlier rules inside an `<override-instructions>` XML block.
