@@ -4,6 +4,7 @@
 - While working on a feature, narrow its scope. Parts cut from it go to `docs/icebox.md`.
 - Refill the three things only when the user asks.
 - A done item leaves `docs/workbox.md` in the commit that finishes it, once the user has confirmed it works.
+- A revert undoes the work only. The task goes back to `docs/icebox.md`.
 - Mid-task, anything outside the current task is new. Park it in `docs/icebox.md` at once. Then steer back concretely: what is done, and the next step. When unclear, ask only whether it belongs to the current task.
 
 # The three things
