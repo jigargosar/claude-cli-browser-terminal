@@ -14,4 +14,3 @@
     - First hit while switching between a worktree tab and the main session's tab during manual testing.
     - Names and colors failed in the terminal. Every switch needs a big interruption, a deliberate break from the Laws of UX. One option: smoke in the reply pane naming them, fading fast.
     - Cleaning and designing reply header may help.
-- Weed the icebox: delete if implemented or duplicate. No merging of similar. And if a task can be done under 2m do it now. once done return to icebox.
