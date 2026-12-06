@@ -7,7 +7,7 @@
     - The copy and wrap buttons sit in an annoying place. Use icons, and start in wrap mode.
     - Better syntax highlighting than today's, an expanded view to see a block in full, and rendered markdown for markdown blocks.
 - Navigate the reply page's sections easily by keyboard. First identify which sections to cover.
-- A glanceable project, session and worktree in the page. The project name is already glanceable in the CLI status line.
+- Show the project, session and worktree in the page, always visible and readable at a glance. The CLI status line already does this for the project name.
 - QNB smoke: a first try, a plain fade and not yet a puff of smoke, is parked on branch `qnb-smoke`.
 - Four different directions for the whole ccw UX, not only the reply pane. The current UI is good enough but less than ideal.
     - Claude anchors on what it has seen or read. Write the four from the pain in `CLAUDE.md` before opening code or mockups.
