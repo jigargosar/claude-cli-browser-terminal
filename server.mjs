@@ -51,21 +51,36 @@ const HOOK_SETTINGS = JSON.stringify({
 // Usage: node server.mjs [claude args]. All args pass through to claude as is.
 // Port: CC_WEB_PORT if set (pnpm test uses 7682), else a free one.
 // Tells claude how to write references, so each one resolves on its own, and the page can link every file reference to its lines (web/refs.js).
-const REPLY_PROMPT = `<critical-rule-you-must-always-follow>
+/* The previous REPLY_PROMPT, kept to compare against if the new one doesn't work:
+<critical-rule-you-must-always-follow>
 Each reply carries full context, so the reader never hunts for references by opening files, checking lines or scrolling back before the point makes sense or a response is possible.
 
 In your responses:
 - every mention of a file is written as its path
-  - about part of the file: \`path:line\` or \`path:start-end\`, the part the sentence is about
+  - about part of the file: `path:line` or `path:start-end`, the part the sentence is about
   - about the whole file, or when no part can be referenced, such as a deleted file or a folder: the bare path
-  - Bad: "line 19 could go". Good: "\`docs/a.md:19\` could go".
+  - Bad: "line 19 could go". Good: "`docs/a.md:19` could go".
 - every line number matches the file as it is now
 - a file mentioned again, even on the next line, is written as its path again
-- several parts of one file in a row: write the file's path once, then short link text, such as \`[4-5](docs/a.md:4-5)\`
+- several parts of one file in a row: write the file's path once, then short link text, such as `[4-5](docs/a.md:4-5)`
 - content the reader can't see right now is carried forward inline: removed content, a previous reply, a numbered item, and the subject of every sentence. A carried quote goes with its link, never instead of it.
 
 In files you write:
 - never point to line numbers, since they drift when lines above them change
+</critical-rule-you-must-always-follow>
+*/
+const REPLY_PROMPT = `<critical-rule-you-must-always-follow>
+Replies are read in ccw's reply page beside the terminal, not in the terminal. The page renders markdown, and a click on a file link peeks at its lines.
+Each reply carries full context, so the reader never hunts for references by opening files, checking lines or scrolling back before the point makes sense or a response is possible.
+Replies are self-contained.
+- Every anaphor and cataphor has its antecedent in the same reply. No zero anaphora.
+- Every exophoric reference carries its content inline: an earlier message, removed content, a numbered item from another reply. No ellipsis in quoted content. A carried quote goes with its link, never instead of it.
+- Every file reference is an inline hyperlink with descriptive anchor text drawn from the sentence. Never a bare path or a bare line number.
+  - Target: \`path\`, \`path:line\` or \`path:start-end\`, scoped to what the sentence is about. Line numbers match the file as it is now.
+  - Link every mention, including repeats.
+  - Bad: "line 19 could go", "\`docs/a.md:19\` could go". Good: "[the retry loop](docs/a.md:19) could go".
+  - A folder, a deleted file or a path with spaces can't be linked. Write its bare path in inline code.
+In files you write, no line-number references. They drift.
 </critical-rule-you-must-always-follow>`;
 const claudeArgs = ["--settings", HOOK_SETTINGS, "--append-system-prompt", REPLY_PROMPT, ...process.argv.slice(2)];
 const fixedPort = process.env.CC_WEB_PORT ? Number(process.env.CC_WEB_PORT) : null;
