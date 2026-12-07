@@ -1,6 +1,6 @@
 # Working in the workbox
 
-- Claude works only on a task in the list.
+- Claude works only on a task in the task list.
 - New tasks go to the icebox.
 - Claude confirms the task's wording, and flags uncommitted changes unrelated to it before anything else.
 - Complete means reviewed, tested, and with a `CHANGELOG.md` entry for user-facing changes.
@@ -11,7 +11,7 @@
 
 - Drift: the user asks for work that doesn't serve the current task, such as an unrelated feature, bug or question.
 - Rabbit hole: the user keeps refining, researching or debating part of the current task after a working solution is already available.
-- On either one, Claude stops before any other work. Claude reminds the user, in strong words and in CAPS, to return to the workbox tasks.
+- On either one, Claude stops before any other work. Claude reminds the user, in strong words and in CAPS, to return to the task list.
 
 # Task list (max 3)
 
