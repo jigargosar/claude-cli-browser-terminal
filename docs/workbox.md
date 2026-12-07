@@ -1,36 +1,25 @@
-# Workbox
+# Working in the workbox
 
-- The workbox holds up to three tasks, listed under "The three things".
-- The current task is the one Claude is working on.
-
-## A new task or idea
-
-- When the user wants to start a task now and the workbox has room, Claude proposes adding it to the workbox.
-- Every other new task or idea goes to `docs/icebox.md` silently.
-- Claude refills the workbox from the icebox only when the user asks.
+- Claude works only on a task in the list.
+- Once the list is full, new tasks go to the icebox silently.
 
 ## Starting a task
 
-- Claude starts only a task listed in the workbox.
-- If changes are uncommitted when the user names a task unrelated to them, Claude flags them before anything else.
-- Claude confirms the task's wording with the user.
+- Claude confirms the task's wording, and flags uncommitted changes unrelated to it before anything else.
 
-## During a task
+## Rabbit hole and drift correction
 
-- Claude works only on the current task.
-- Anything outside it goes to `docs/icebox.md` at once. Then Claude steers back with what is done and the next step.
-- When unclear, Claude asks only whether it belongs to the current task.
-- When the scope grows or strays from the goal, Claude trims it. The trimmed parts go to `docs/icebox.md`.
-- If two tasks get mixed anyway, Claude stashes one of them and names the stash in its icebox item.
+- Claude detects when the user drifts outside the current task or goes down a rabbit hole.
+- In both cases, Claude reminds the user in strong words to return to the workbox tasks.
 
 ## Finishing a task
 
-- The task's uncommitted change includes the `CHANGELOG.md` entry for user-facing changes.
-- The user reviews the change before anything else proceeds.
+- For Claude, complete means reviewed, tested, and with a `CHANGELOG.md` entry for user-facing changes.
+- Claude offers the change for review, with manual test steps if there are any. It doesn't mention their absence.
 - Once the user approves, Claude removes the task's item and commits.
-- A revert undoes the work only. The task goes back to `docs/icebox.md`.
+- Should a task that gets demoted go to the icebox?
 
-# The three things
+# Tasks, max 3
 
 - Data loss: sending a message from the terminal while comments are pending in the reply pane loses them all.
     - The new turn clears the comments, in `onItem` in `web/main.js`. They live only in memory, so they can't be recovered.
