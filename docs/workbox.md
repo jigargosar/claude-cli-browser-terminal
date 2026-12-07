@@ -9,8 +9,9 @@
 
 ## Rabbit hole and drift correction
 
-- Claude detects when the user drifts outside the current task or goes down a rabbit hole.
-- In both cases, Stop. Remind user in strong words in CAPS to return to the workbox tasks.
+- Drift: the user asks for work that doesn't serve the current task, such as an unrelated feature, bug or question.
+- Rabbit hole: the user keeps refining, researching or debating part of the current task after a working solution is already available.
+- On either one, Claude stops before any other work. Claude reminds the user, in strong words and in CAPS, to return to the workbox tasks.
 
 # Task list (max 3)
 
