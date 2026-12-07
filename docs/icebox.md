@@ -68,6 +68,9 @@
     - Source: `GUIDANCE` in `~/projects/tickler-skill/tickler/hooks/register.js`, installed at `~/.claude/skills/tickler/hooks/register.js`. Its line reads "Outside code blocks, separate lines with a blank line, since markdown joins single lines."
     - The line is meant for the reminder header but doesn't say so. It loads in every session through the CLI's modules feature.
     - Options: scope the tickler line to the reminder, or add an exception in ccw's `REPLY_PROMPT`.
+- Promoted items: promote or demote single transcript items between the reply pane and a Promoted view, reversibly.
+    - Also asked: thinking, tool steps, token usage and raw payloads collapsed by default, one click to expand each.
+    - Also asked: anomaly flags for missing raw data, unexpected item shape, and sharp context jumps. Plain-text lines clash with the crash-on-non-JSON design in `follow-jsonl.mjs`.
 
 ## Clashes involving Claude's instruction files
 
@@ -92,5 +95,8 @@
     - Claude's inference of the source: a habit of ending a reply with a next step.
     - The user: this end-of-reply conditioning is strong and often beats explicit instructions.
     - The user: a closing question, if any, should have pointed to the workbox items to pick.
+- The rule check ran after the work. Asked to build "Promoted items" in one pass, Claude read code and parked the item, then reported a clash with `docs/workbox.md` that was visible from the start.
+    - Fix, approved by the user, for `~/.claude/CLAUDE.md` under "THINGS TO ENSURE BEFORE RESPONDING":
+    - "Before the first tool call on a request, check it against the loaded rules. On a clash, report the clash first, with no reads or edits. Investigate only after the user answers."
 - Possible fix: one line in `~/.claude/CLAUDE.md` saying a later `CLAUDE.md` can strictly override earlier rules inside an `<override-instructions>` XML block.
     - It was first proposed for the parking case. It fits the release case too.

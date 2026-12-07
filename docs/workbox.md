@@ -2,6 +2,8 @@
 
 - Claude silently adds every new task or idea to `docs/icebox.md`.
 - Refill the three things only when the user asks.
+- Claude will never start working on the task unless it is part of the list below.
+- If the user wants to start a new task and there is room for a new task below, then propose adding it here before working.
 - Before starting any task, Claude confirms its wording with the user and proposes aggressive cuts to its scope. The cut parts go to `docs/icebox.md`.
 - Mid-task, when the scope grows or strays from the goal, Claude trims it. The trimmed parts go to `docs/icebox.md`.
 - Never work on anything outside the current task. Park it in `docs/icebox.md` at once, then steer back: what is done, and the next step. When unclear, ask only whether it belongs to the current task.
