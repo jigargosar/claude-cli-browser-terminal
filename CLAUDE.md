@@ -28,7 +28,7 @@
 - `docs/mockups/`: HTML mockups, approved before the page implements them.
 - `docs/vendor-library-documentation/`: downloaded Claude Code docs.
 - `CHANGELOG.md`: the only release notes, no GitHub Release.
-- `docs/workbox.md`: what we work on now, and how items come and go.
+- `docs/workbox.md`: what we work on now.
 - `docs/icebox.md`: tasks set aside for later. An entry Claude adds is 3 lines at most.
 
 # Autoloaded files
