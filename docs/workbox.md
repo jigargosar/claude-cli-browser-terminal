@@ -34,3 +34,7 @@
 
 - Data loss: sending a message from the terminal while comments are pending in the reply pane loses them all.
     - The new turn clears the comments, in `onItem` in `web/main.js`. They live only in memory, so they can't be recovered.
+- Workbox rules: order them to follow a task's life, group them by structure, and resolve their internal conflicts.
+    - Known conflict: every new task goes silently to `docs/icebox.md`, yet a new task with room here is proposed for
+      this list.
+    - Also covers rules in files other than `docs/workbox.md`, such as `CLAUDE.md`.
