@@ -13,7 +13,7 @@
 
 - Claude starts only a task listed in the workbox.
 - If changes are uncommitted when the user names a task unrelated to them, Claude flags them before anything else.
-- Claude confirms the task's wording with the user and proposes aggressive cuts to its scope. The cut parts go to `docs/icebox.md`.
+- Claude confirms the task's wording with the user.
 
 ## During a task
 
@@ -37,7 +37,6 @@
 - Replace `REPLY_PROMPT` in `server.mjs` with the draft below, so replies embed file links in prose instead of showing long paths.
     - The model writes the full markdown links. Neither the server nor the page adds a target to plain words.
     - `web/markdown.js` renders a link whose target isn't `http(s)` as a file reference. `web/refs.js` splits its target into path and line.
-    - The user allowed this entry to exceed 3 lines.
     - Draft:
 
     ```
