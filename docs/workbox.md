@@ -33,6 +33,30 @@
   - Already covered: line numbers checked against the file as it is now, and unlinkable content carried forward.
   - Related: the previous `REPLY_PROMPT`, kept as a comment above the current one. Its "several parts of one file in a row" rule is close to the range draft.
   - Related icebox item: "Link URLs and folders in replies."
+- Delete rules: on a clash, delete rules instead of fixing them. Real work stays in focus, not rules.
+  - The rules and documentation items, moved here from the icebox, word for word. The icebox keeps only real work.
+    - Weed the icebox. Delete items that are implemented or duplicated, and don't merge similar ones.
+        - Do any item that takes under 2 minutes right away. If it turns into back and forth, revert it. Then move on to the
+          next quick item, or return this task to the icebox.
+        - This task is never deleted. It always returns to the icebox.
+    - Compress each icebox item to what can't be derived, and phrase it for clarity.
+    - Make the rabbit-hole rule fire: a hook counts turns and minutes since the last commit, and escalates.
+        - Design: `docs/icebox-task-references/rabbit-hole-hook.md`.
+    - Add a pragmatism rule to `~/.claude/CLAUDE.md`. Draft: "Weigh every request and concern from all sides, including the
+      opposite view. Choose the pragmatic option, which may be doing nothing."
+    - Agent rules, the user's fundamental principles. Move them to a rules file later.
+        - Give the agent enough context. Give it an identifiable end condition.
+        - The agent reports back regularly. If it keeps retrying or looking for workarounds, it checks back. Claude checks on it regularly.
+        - More of the user's agent rules exist only in the user's head. Add them here, and file them somewhere.
+    - Get the user's jq rules, which so far exist only in the user's head, and file them somewhere.
+    - Claude often ignores the rules in its instruction files. A nudge might help: ccw's reply prompt (`REPLY_PROMPT` in
+      `server.mjs`), the ccw interface, or an output style. Review the reply prompt as part of it.
+    - Review all rules, including those in `CLAUDE.md` files, so each states its purpose. Then Claude can judge the cases its
+      steps don't cover, instead of hitting clashes.
+    - Fix the clashes recorded in `docs/icebox-task-references/instruction-clashes.md`.
+    - See if marking the current task in the task list makes any difference.
+        - Context: the rabbit-hole rule didn't fire. See `docs/icebox-task-references/rabbit-hole-hook.md`.
+  - Then judge the rules of this project. Keep the important reply rules, in `REPLY_PROMPT` or here. Delete the rest.
 
 # Done, recent (an experiment: recent work stays in view)
 

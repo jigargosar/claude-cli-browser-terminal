@@ -15,10 +15,6 @@
       `CC_WEB_BUILD_WATCH_PORT`.
 - On a rewind in Claude Code, does the transcript get a message? If so, jump the reply pane to that point.
 - Declutter the top bar of the reply pane.
-- Weed the icebox. Delete items that are implemented or duplicated, and don't merge similar ones.
-    - Do any item that takes under 2 minutes right away. If it turns into back and forth, revert it. Then move on to the
-      next quick item, or return this task to the icebox.
-    - This task is never deleted. It always returns to the icebox.
 - QNB: We mistakenly have conversation in wrong session, we need something that on tab switch makes it clear where we
   are. at start of tab-switch and later for glancing.
     - Cleaning and designing reply header may help.
@@ -48,32 +44,14 @@
     - With ccw started in another project, every link to a ccw file counts as outside, so the bug shows on most links.
 - Bug: the Clawd mascot does not render in the browser terminal.
     - Try different font families.
-- Compress each icebox item to what can't be derived, and phrase it for clarity.
-- Make the rabbit-hole rule fire: a hook counts turns and minutes since the last commit, and escalates.
-    - Design: `docs/icebox-task-references/rabbit-hole-hook.md`.
 - Color comments in the reply pane to show their state.
 - The comment box size fix was lost in a revert. Redo it.
-- Add a pragmatism rule to `~/.claude/CLAUDE.md`. Draft: "Weigh every request and concern from all sides, including the
-  opposite view. Choose the pragmatic option, which may be doing nothing."
 - Comments survive a refresh and a misfired send: send log, ID marker, UserPromptSubmit hook.
     - Design and findings: `docs/icebox-task-references/comment-delivery.md`.
 - Kitchen-sink event logger: a mod plus every hook, logging every event to a file, in an isolated session, not ccw.
     - Learn what mods can see and control: dialog open, UI state, full prompts. Feeds the misfire and comment delivery
       work. Mods docs: `docs/reference/mods-*.md`.
-- Define `[offer]` properly. Claude repeats it in replies as a tag, which reads as noise.
-- Agent rules, the user's fundamental principles. Move them to a rules file later.
-    - Give the agent enough context. Give it an identifiable end condition.
-    - The agent reports back regularly. If it keeps retrying or looking for workarounds, it checks back. Claude checks on it regularly.
-    - More of the user's agent rules exist only in the user's head. Add them here, and file them somewhere.
-- Get the user's jq rules, which so far exist only in the user's head, and file them somewhere.
-- Claude often ignores the rules in its instruction files. A nudge might help: ccw's reply prompt (`REPLY_PROMPT` in
-  `server.mjs`), the ccw interface, or an output style. Review the reply prompt as part of it.
-- Review all rules, including those in `CLAUDE.md` files, so each states its purpose. Then Claude can judge the cases its
-  steps don't cover, instead of hitting clashes.
-- Fix the clashes recorded in `docs/icebox-task-references/instruction-clashes.md`.
 - Privacy: transcript excerpts and results kept in the project are committed and pushed with it.
     - Example: the transcript evidence in `docs/icebox-task-references/comment-delivery.md`.
-- See if marking the current task in the task list makes any difference.
-    - Context: the rabbit-hole rule didn't fire. See `docs/icebox-task-references/rabbit-hole-hook.md`.
 - Show Claude's CAPS warnings, such as an ask before an irreversible change, in red in the reply pane.
     - Today red marks only links to files outside the project, in the `.file-ref.outside` rule in `web/reader.css`.
