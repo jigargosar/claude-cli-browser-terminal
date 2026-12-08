@@ -51,24 +51,6 @@ const HOOK_SETTINGS = JSON.stringify({
 // Usage: node server.mjs [claude args]. All args pass through to claude as is.
 // Port: CC_WEB_PORT if set (pnpm test uses 7682), else a free one.
 // Tells claude how to write references, so each one resolves on its own, and the page can link every file reference to its lines (web/refs.js).
-/* The previous REPLY_PROMPT, kept to compare against if the new one doesn't work:
-<critical-rule-you-must-always-follow>
-Each reply carries full context, so the reader never hunts for references by opening files, checking lines or scrolling back before the point makes sense or a response is possible.
-
-In your responses:
-- every mention of a file is written as its path
-  - about part of the file: `path:line` or `path:start-end`, the part the sentence is about
-  - about the whole file, or when no part can be referenced, such as a deleted file or a folder: the bare path
-  - Bad: "line 19 could go". Good: "`docs/a.md:19` could go".
-- every line number matches the file as it is now
-- a file mentioned again, even on the next line, is written as its path again
-- several parts of one file in a row: write the file's path once, then short link text, such as `[4-5](docs/a.md:4-5)`
-- content the reader can't see right now is carried forward inline: removed content, a previous reply, a numbered item, and the subject of every sentence. A carried quote goes with its link, never instead of it.
-
-In files you write:
-- never point to line numbers, since they drift when lines above them change
-</critical-rule-you-must-always-follow>
-*/
 const REPLY_PROMPT = `<critical-rule-you-must-always-follow>
 Replies are read in ccw's reply page beside the terminal, not in the terminal. The page renders markdown, and a click on a file link peeks at its lines.
 Each reply carries full context, so the reader never hunts for references by opening files, checking lines or scrolling back before the point makes sense or a response is possible.

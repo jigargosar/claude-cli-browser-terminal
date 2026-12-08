@@ -1,7 +1,5 @@
 # Comment delivery: no data loss
 
-- How this file is kept: short, to save tokens. New entries go in dated sections, so a blind split by date stays possible. Raw data and results go in separate files, never mixed with conclusions or instructions.
-
 - Task: "Data loss" in `docs/workbox.md`.
 - Problem: a new turn clears the comments, in `onItem` in `web/main.js`. They live only in memory, so they can't be recovered.
 - No data loss means: preserve all data whose loss is a real loss.
