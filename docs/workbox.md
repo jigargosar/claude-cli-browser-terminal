@@ -42,13 +42,6 @@
       - The agent that builds it also tries to break it:
         - Replay the 2026-12-08 transcript. The hook must fire during the reply-rewrite loop.
         - Replay a long code task without commits. Count the false alarms.
-  - The user's own rules:
-    - Agent rules, the user's fundamental principles. Move them to a rules file later.
-      - Give the agent enough context. Give it an identifiable end condition.
-      - The agent reports back regularly. If it keeps retrying or looking for workarounds, it checks back. Claude checks on it regularly.
-      - More of the user's agent rules exist only in the user's head. Add them here, and file them somewhere.
-    - Get the user's jq rules, which so far exist only in the user's head, and file them somewhere.
-  - Then judge the rules of this project. Keep the important reply rules, in `REPLY_PROMPT` or here. Delete the rest.
 
 # Done, recent (an experiment: recent work stays in view)
 
