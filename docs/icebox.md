@@ -48,3 +48,5 @@
 - Bug: the Clawd mascot does not render in the browser terminal.
     - Try different font families.
 - Compress each icebox item to what can't be derived, and phrase it for clarity.
+- Show Claude's CAPS warnings, such as an ask before an irreversible change, in red in the reply pane.
+    - Today red marks only links to files outside the project, in the `.file-ref.outside` rule in `web/reader.css`.
