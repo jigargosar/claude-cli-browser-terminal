@@ -60,3 +60,5 @@
 - Delegate: make the rabbit-hole rule fire: a hook counts turns and minutes since the last commit, and escalates.
     - Design: `docs/icebox-task-references/rabbit-hole-hook.md`.
     - The agent that builds it also tries to break it. Replay the 2026-12-08 transcript, where the hook must fire during the reply-rewrite loop. Replay a long code task without commits, and count the false alarms.
+- Rules in effect: when this task starts, copy every rule in effect into one list here, word for word. Then decide each rule's fate.
+    - Places to copy from, and look for more: `~/.claude/CLAUDE.md`, the project `CLAUDE.md`, this file's rules, `REPLY_PROMPT` in `server.mjs`, the Concise output style, the tickler's guidance in its `register.js`, the `:about` entries in `package.json`, rule-like code comments, skills, hooks and settings files.

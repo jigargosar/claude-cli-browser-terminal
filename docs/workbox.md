@@ -23,9 +23,6 @@
 
 # Task list (max 3)
 
-- Rules in effect: when this task starts, copy every rule in effect into one list here, word for word. Then decide each rule's fate.
-  - Places to copy from, and look for more: `~/.claude/CLAUDE.md`, the project `CLAUDE.md`, this file's rules, `REPLY_PROMPT` in `server.mjs`, the Concise output style, the tickler's guidance in its `register.js`, the `:about` entries in `package.json`, rule-like code comments, skills, hooks and settings files.
-
 # Done, recent (an experiment: recent work stays in view)
 
 - 2026-12-08 Data loss: pending comments are no longer lost when a message is sent from the terminal. The new turn joins the page below them.
