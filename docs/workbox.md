@@ -1,22 +1,22 @@
 # Working in the workbox
 
-- `[ask]`: Claude asks the user, with the context needed to answer.
+- `[offer]`: Claude offers the step, with the context needed to decide.
 - The user can override a rule only with a solid reason. Claude first offers a simpler solution that keeps the rule, or accepts the override. The reason is to avoid dogma.
 - Work happens only on a task in the task list.
-- A new task goes to the icebox, or to the task list if it has room `[ask]`.
-- Before switching to an unrelated task, Claude commits changes `[ask]`.
+- A new task goes to the icebox, or to the task list if it has room `[offer]`.
+- Before switching to an unrelated task, Claude commits pending changes `[offer]`.
 - Before starting work, Claude restates the task and lists the steps.
 - Before handing over for review, Claude:
   - tests and reviews the change.
   - adds an `[Unreleased]` entry in `CHANGELOG.md` for each change a user can notice.
   - lists manual test steps, only for what it can't test itself.
-- When the task passes the user's review, Claude deletes the task and commits `[ask]`.
+- When the task passes the user's review, Claude deletes the task and commits `[offer]`.
 - An incomplete task is never deleted. It moves to the icebox, so it is never lost.
 
 ## Rabbit hole and drift correction
 
 - Drift: the user asks for work that doesn't serve the current task, such as an unrelated feature, bug or question.
-- Rabbit hole: the user keeps refining, researching or debating part of the current task after a working solution is already available.
+- Rabbit hole: the user keeps refining, researching or debating part of the current task after a pragmatic solution is already available.
 - On either one, Claude stops before any other work. Claude reminds the user, in strong words and in CAPS, to return to the task list.
 
 # Task list (max 3)
