@@ -23,6 +23,9 @@
 
 # Task list (max 3)
 
+- Socket drops sends silently: `send` in `web/socket.js` skips a message while the socket isn't open. A comment send during a disconnect is lost, and the comments are cleared anyway.
+  - Also: an unknown message type is ignored silently, against fail-loudly.
+
 # Done, recent (an experiment: recent work stays in view)
 
 - 2026-12-08 Data loss: pending comments are no longer lost when a message is sent from the terminal. The new turn joins the page below them.
