@@ -50,5 +50,8 @@
 - Compress each icebox item to what can't be derived, and phrase it for clarity.
 - Make the rabbit-hole rule fire: a hook counts turns and minutes since the last commit, and escalates.
     - Design: `docs/icebox-task-references/rabbit-hole-hook.md`.
+- Color comments in the reply pane to show their state.
+- See if marking the current task in the task list makes any difference.
+    - Context: the rabbit-hole rule didn't fire. See `docs/icebox-task-references/rabbit-hole-hook.md`.
 - Show Claude's CAPS warnings, such as an ask before an irreversible change, in red in the reply pane.
     - Today red marks only links to files outside the project, in the `.file-ref.outside` rule in `web/reader.css`.
