@@ -28,7 +28,7 @@
     "add-dev-session-link": "pwsh -NoLogo -NoProfile -File scripts/dev-session/add-start-menu-link.ps1",
     "release:about": "echo Needs entries under Unreleased in CHANGELOG.md. Builds, bumps the patch version, stamps the changelog, puts the version into the README install command, packs one tarball into published-versions/, commits it all with a tag, pushes.",
     "release": "vite build && pnpm version patch && git push --follow-tags",
-    "test:about": "echo deep investigation before we even think about running this test, so dont",
+    "test:about": "echo starts a real claude session. Never run it without approval from the user. Offer it when a plan would gain from it.",
     "test:unit": "vitest run --root . --dir test",
     "test": "vite build && cross-env CC_WEB_PORT=7682 node server.mjs --model haiku",
     "preversion": "kacl prerelease",

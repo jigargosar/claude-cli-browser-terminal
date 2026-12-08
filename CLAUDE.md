@@ -38,7 +38,7 @@
 # Working in this repo
 
 - Run `pnpm watch` first, in its own terminal. It holds port 7689, and `pnpm ccw` refuses to start without it.
-- Tests: `pnpm test:unit`. Never run `pnpm test`, which starts a real claude session.
+- Tests: `pnpm test:unit`. Never run `pnpm test` without the user's approval, since it starts a real claude session. Offer it when a plan would gain from it.
 - To drive the page in a browser, start the server with `CC_WEB_NO_OPEN=1`. Only one tab can attach.
 - Browser libraries come from `node_modules`, not a CDN.
 - Before deleting anything, or any change that can't be undone, ask the user in ALL CAPS and wait. Git can't undo changes to a git-ignored file or a file outside the repo.
