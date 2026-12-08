@@ -26,15 +26,10 @@
 - Rules in effect: when this task starts, copy every rule in effect into one list here, word for word. Then decide each rule's fate.
   - Places to copy from, and look for more: `~/.claude/CLAUDE.md`, the project `CLAUDE.md`, this file's rules, `REPLY_PROMPT` in `server.mjs`, the Concise output style, the tickler's guidance in its `register.js`, the `:about` entries in `package.json`, rule-like code comments, skills, hooks and settings files.
 
-- Link rules in the reply prompt: add the user's link rules to `REPLY_PROMPT` in `server.mjs`. A change there needs a ccw restart.
-  - Done: the anchor rule gained "The anchor is a few words inside the sentence, never the whole sentence or quote."
-  - Done: the five drafts are in `REPLY_PROMPT`. They take effect at the next ccw restart.
-  - Already covered: line numbers checked against the file as it is now, and unlinkable content carried forward.
-  - Related icebox item: "Link URLs and folders in replies."
-
 # Done, recent (an experiment: recent work stays in view)
 
 - 2026-12-08 Data loss: pending comments are no longer lost when a message is sent from the terminal. The new turn joins the page below them.
   - Design and findings: `docs/icebox-task-references/comment-delivery.md`. The rest of that work is in the icebox.
 - 2026-12-08 Workbox rules: the rules now follow a task's life, with confirmation steps marked `[offer]`. The remaining parts went to the icebox, and the clashes to the Rules not in effect task.
 - 2026-12-08 Rules not in effect: every rule not in effect was implemented, put into effect, sent to the icebox as a task, or deleted.
+- 2026-12-08 Link rules: the reply prompt asks for short link anchors, links for every file and task, one range for back-to-back lines, no link text repeating its quote, and numbered lists.
