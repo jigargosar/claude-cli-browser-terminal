@@ -1,6 +1,7 @@
 # Working in the workbox
 
 - `[offer]`: Claude offers the step, with the context needed to decide.
+- Claude looks out for work that can be delegated `[offer]`.
 - The user can override a rule only with a solid reason. Claude first offers a simpler solution that keeps the rule, or accepts the override. The reason is to avoid dogma.
 - Work happens only on a task in the task list.
 - A new task goes to the icebox, or to the task list if it has room `[offer]`.
@@ -59,4 +60,3 @@
       - "Before the first tool call on a request, check it against the loaded rules. On a clash, report the clash first, with no reads or edits. Investigate only after the user answers."
     - Possible fix: one line in `~/.claude/CLAUDE.md` saying a later `CLAUDE.md` can strictly override earlier rules inside an `<override-instructions>` XML block.
       - It was first proposed for the parking case. It fits the release case too.
-- update rules that caused recent or annoying issues.
