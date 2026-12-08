@@ -31,20 +31,10 @@
   - Done: the five drafts are in `REPLY_PROMPT`. They take effect at the next ccw restart.
   - Already covered: line numbers checked against the file as it is now, and unlinkable content carried forward.
   - Related icebox item: "Link URLs and folders in replies."
-- Rules not in effect: every rule not in effect is moved into this one list, with no exceptions.
-  - Moved here word for word, from the icebox and from other files. The icebox keeps only real work.
-  - Reply and link rules:
-    - An output style that makes Claude's replies understood the first time.
-      - Why: unclear replies make the user repeat the same correction again and again. That delays everything, and it is the most severe problem.
-  - Rabbit hole:
-    - Delegate: make the rabbit-hole rule fire: a hook counts turns and minutes since the last commit, and escalates.
-      - Design: `docs/icebox-task-references/rabbit-hole-hook.md`.
-      - The agent that builds it also tries to break it:
-        - Replay the 2026-12-08 transcript. The hook must fire during the reply-rewrite loop.
-        - Replay a long code task without commits. Count the false alarms.
 
 # Done, recent (an experiment: recent work stays in view)
 
 - 2026-12-08 Data loss: pending comments are no longer lost when a message is sent from the terminal. The new turn joins the page below them.
   - Design and findings: `docs/icebox-task-references/comment-delivery.md`. The rest of that work is in the icebox.
 - 2026-12-08 Workbox rules: the rules now follow a task's life, with confirmation steps marked `[offer]`. The remaining parts went to the icebox, and the clashes to the Rules not in effect task.
+- 2026-12-08 Rules not in effect: every rule not in effect was implemented, put into effect, sent to the icebox as a task, or deleted.

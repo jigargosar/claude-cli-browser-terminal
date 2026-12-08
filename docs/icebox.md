@@ -55,3 +55,8 @@
     - Example: the transcript evidence in `docs/icebox-task-references/comment-delivery.md`.
 - Show Claude's CAPS warnings, such as an ask before an irreversible change, in red in the reply pane.
     - Today red marks only links to files outside the project, in the `.file-ref.outside` rule in `web/reader.css`.
+- An output style that makes Claude's replies understood the first time.
+    - Why: unclear replies make the user repeat the same correction again and again. That delays everything, and it is the most severe problem.
+- Delegate: make the rabbit-hole rule fire: a hook counts turns and minutes since the last commit, and escalates.
+    - Design: `docs/icebox-task-references/rabbit-hole-hook.md`.
+    - The agent that builds it also tries to break it. Replay the 2026-12-08 transcript, where the hook must fire during the reply-rewrite loop. Replay a long code task without commits, and count the false alarms.
