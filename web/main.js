@@ -30,15 +30,17 @@ const server = connect({
   onOutput: terminal.write,
   onError: showError,
   // The whole list: on connect, and when the session changes (e.g. /clear). The old comments point at gone text.
+  // Cleared first, so the new list replaces the page instead of joining it.
   onItems: (list) => {
     items = list;
+    comments.clear();
     last.reset();
     last.show(items);
-    comments.clear();
   },
   onItem: (item) => {
     items.push(item);
-    // Comments live on the latest page. A growing turn only appends, so they clear only when a new turn starts.
+    // Comments live on the latest page. A growing turn only appends. A new turn joins the page while comments are
+    // pending, so they clear only when a new turn replaces the page, with none pending.
     if (last.show(items)) {
       comments.clear();
     }
@@ -74,7 +76,7 @@ comments.init({
   },
 });
 // An older page is read-only. The latest page, and its comments, wait hidden until the reader steps back to it.
-last.init({ readOnly: comments.setReadOnly });
+last.init({ readOnly: comments.setReadOnly, keep: comments.pending });
 
 // Focus: the reply pane has it from page load, a reload included. Alt+` is the only way between the panes (capture
 // phase, so xterm never sees the key). Into the reply pane, it lands on the pane's first stop, e.g. a button of the

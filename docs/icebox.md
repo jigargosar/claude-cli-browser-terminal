@@ -55,6 +55,9 @@
 - The comment box size fix was lost in a revert. Redo it.
 - Add a pragmatism rule to `~/.claude/CLAUDE.md`. Draft: "Weigh every request and concern from all sides, including the
   opposite view. Choose the pragmatic option, which may be doing nothing."
+- Kitchen-sink event logger: a mod plus every hook, logging every event to a file, in an isolated session, not ccw.
+    - Learn what mods can see and control: dialog open, UI state, full prompts. Feeds the misfire and comment delivery
+      work. Mods docs: `docs/reference/mods-*.md`.
 - Define `[offer]` properly. Claude repeats it in replies as a tag, which reads as noise.
 - Agent rules, the user's fundamental principles. Move them to a rules file later.
     - Give the agent enough context. Give it an identifiable end condition.

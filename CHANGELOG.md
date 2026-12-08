@@ -4,6 +4,9 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Fixed
+- Comments no longer vanish when a message is sent from the terminal before them. While comments are pending, the
+  new turn joins the page below the commented one, and the label shows the range, such as "Turns 5–6 of 12".
 
 ## [0.1.23] - 2026-12-06
 ### Changed

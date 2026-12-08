@@ -77,6 +77,13 @@ const replyNode = (item) => {
 
 // A page grows only by appending. No text node already on the page is replaced or moved, so its comments survive.
 const newPage = (root) => newTurnPage(root, { replyNode });
+// live holds one section per turn. Usually one. While comments are pending, a new turn appends a section below the
+// last one instead of replacing the page, so the commented text, and the comments, stay (keep, set by init).
+const newSection = () => {
+  const section = document.createElement("div");
+  section.className = "turn-section";
+  return section;
+};
 // True while claude waits on a dialog (server.mjs). Only the latest turn can wait.
 let waiting = false;
 const fill = (page, turn, latest) => {
@@ -99,16 +106,25 @@ let leftAt = null;
 let liveScroll = 0;
 // Tells the comments whether the open page is read-only (main.js).
 let setReadOnly = () => {};
+// True while comments are pending: a new turn then joins live instead of replacing it (main.js).
+let keep = () => false;
+// The index of live's first turn. Below the last turn's index while live holds merged turns.
+let liveFrom = null;
+const liveStart = () => liveFrom ?? turns.length - 1;
 // The turn's first item names it on the page, so new output can tell growth from a new turn.
 let shownTurn = null;
 
 const latestId = () => turns.at(-1)?.findLast((i) => i.at).id ?? null;
-// The open page's turn, e.g. "Turn 5 of 12".
-const turnLabel = () => (turns.length ? `Turn ${(viewing ?? turns.length - 1) + 1} of ${turns.length}` : "");
+// The open page's turn, e.g. "Turn 5 of 12", or "Turns 5–7 of 12" while live holds merged turns.
+const turnLabel = () => {
+  if (!turns.length) return "";
+  if (viewing === null && liveStart() < turns.length - 1) return `Turns ${liveStart() + 1}–${turns.length} of ${turns.length}`;
+  return `Turn ${(viewing ?? turns.length - 1) + 1} of ${turns.length}`;
+};
 const updateNav = () => {
   const at = viewing ?? turns.length - 1;
   label.textContent = turnLabel();
-  prevButton.disabled = at <= 0;
+  prevButton.disabled = (viewing ?? liveStart()) <= 0;
   nextButton.disabled = at >= turns.length - 1;
   newBadge.hidden = viewing === null || latestId() === leftAt;
 };
@@ -128,10 +144,28 @@ const drawLive = (turn) => {
     return false;
   }
   shownTurn = turn[0].id;
+  // Comments pending: the new turn appends below, so nothing on the page moves and the comments stay. The previous
+  // turn stops running.
+  if (livePage && keep()) {
+    const prev = turns.at(-2);
+    if (prev) livePage.update({ latest: false, mode: prev.mode, cost: prev.cost, waiting: false });
+    const section = newSection();
+    live.append(section);
+    livePage = newPage(section);
+    fill(livePage, turn, true);
+    return false;
+  }
+  liveFrom = turns.length - 1;
   livePage = null;
+  // A fresh live page: one section, replacing everything live held.
+  const freshPage = () => {
+    const section = newSection();
+    live.replaceChildren(section);
+    return newPage(section);
+  };
   // Hidden behind an older page: no crossfade, and the older page keeps its scroll. live starts at its top on return.
   if (viewing !== null) {
-    livePage = newPage(live);
+    livePage = freshPage();
     fill(livePage, turn, true);
     liveScroll = 0;
     return true;
@@ -139,7 +173,7 @@ const drawLive = (turn) => {
   // A new turn starts at its top. The swap runs in a view transition, so the old page crossfades into the new one
   // (base.css) and the text never slides past the eye. It draws the latest turn, which may have grown meanwhile.
   const swap = () => {
-    livePage = newPage(live);
+    livePage = freshPage();
     fill(livePage, turns.at(-1), true);
     reply.scrollTop = 0;
   };
@@ -170,6 +204,7 @@ export const show = (items) => {
   if (!turns.length) {
     shownTurn = null;
     livePage = null;
+    liveFrom = null;
     live.innerHTML = '<p class="empty">Replies from this session show up here.</p>';
     status.textContent = "Waiting for the first reply";
     changed = true;
@@ -185,10 +220,11 @@ export const reset = () => {
   if (viewing !== null) followLatest();
 };
 
+// A turn that live holds opens live itself. Back from live goes to the turn before its first one.
 const go = (to) => {
   const at = viewing ?? turns.length - 1;
   if (to < 0 || to >= turns.length || to === at) return;
-  if (to === turns.length - 1) {
+  if (to >= liveStart()) {
     followLatest();
   } else {
     if (viewing === null) {
@@ -217,11 +253,12 @@ export const setWaiting = (next) => {
   tick();
 };
 
-export const init = ({ readOnly }) => {
+export const init = ({ readOnly, keep: pending }) => {
   setReadOnly = readOnly;
+  keep = pending;
 };
 
-prevButton.addEventListener("click", () => go((viewing ?? turns.length - 1) - 1));
+prevButton.addEventListener("click", () => go((viewing ?? liveStart()) - 1));
 nextButton.addEventListener("click", () => go((viewing ?? turns.length - 1) + 1));
 newBadge.addEventListener("click", () => go(turns.length - 1));
 reply.addEventListener("keydown", (e) => {
@@ -229,5 +266,5 @@ reply.addEventListener("keydown", (e) => {
   const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
   if (!step) return;
   e.preventDefault();
-  go((viewing ?? turns.length - 1) + step);
+  go((viewing ?? (step < 0 ? liveStart() : turns.length - 1)) + step);
 });

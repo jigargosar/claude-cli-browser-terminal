@@ -58,3 +58,32 @@
 - Comment navigation, for jumping between pending comments.
 - Linkage view: going back, see which comments went into which message. Design only for now.
 - Safe to send: a separate task. See the misfire item in `docs/icebox.md`.
+
+## 2026-12-08, later
+
+- Decision: an in-memory merged page ships first, before the foundation. It fixes the stated bug alone, and its rendering stays when the foundation arrives. Only the source of "pending" changes.
+- Built: while comments are pending, a new turn appends a section below the page instead of replacing it. The label shows the range, such as "Turns 5–6 of 12". Sending the comments, or deleting them all, lets the next turn replace the page as before.
+- Still open: refresh loses pending comments, and a misfired send loses them. Both wait for the foundation.
+
+## 2026-12-08, agent findings
+
+- Raw findings and live test procedures: `docs/icebox-task-references/comment-delivery-data.md`.
+- A received send takes one of three shapes, and matching must read all of them.
+    - A `user` entry, typed or pasted.
+    - A `user` entry with `promptSource` "queued", when a queued send runs as its own turn.
+    - An `attachment` entry of type "queued_command", when a queued send is absorbed into the running turn. ccw shows it as a raw item today.
+- A send while Claude is busy is logged at once as a `queue-operation` "enqueue" entry, with no `uuid`. It is an early sign that Claude Code took the send.
+- Content matching is unreliable: one session stored a paste only as "[Pasted text #6 +40 lines]". So the ID marker is the plan, and it stands or falls with the marker live test.
+- Reply anchors can use the entry `uuid`, which is stable. Text offsets must skip the code bars, whose labels "Wrap" and "Copy" sit in the reply's text.
+- There is no clean "not received" signal yet. An Esc usually ends a turn with no turn end, and the waiting flag covers dialogs only.
+- A new loss path: `Up` takes queued sends back into the input, and clearing the input drops them. Same class as the misfire.
+- Next: the live tests, marker first, since the design leans on it most.
+
+## 2026-12-08, hooks instead of transcript matching
+
+- ccw already runs a UserPromptSubmit hook that POSTs to the server (`HOOK_SETTINGS` in `server.mjs`). Today it sends only the session id, transcript path and event.
+- Hooks docs: the hook's `prompt` field holds the submitted text, with collapsed `[Pasted text #N]` content expanded in place. So the placeholder problem doesn't reach the hook.
+- Plan: the server appends `<!-- ccw:ID -->` to each comment send and logs the send. The hook forwards only the ID it finds in `prompt`. The server marks that send received. No transcript parsing, no content matching.
+- Why the marker should survive: it's plain text inside the paste, and pastes reach the hook expanded. Inference from the docs, not yet seen live.
+- Open: does UserPromptSubmit fire for a send queued while Claude is busy and absorbed mid-turn? The docs don't say. If not, a mod's `prompt.submit` hook or the transcript's "queued_command" entry is the fallback.
+- A mod's `prompt.submit` hook could also strip the marker, so Claude and the transcript never see it. Not needed for a first version.

@@ -7,6 +7,10 @@
   background: var(--paper); border-bottom: 1px solid var(--rule);
   display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; font: 13px/1.4 var(--sans); color: var(--ink-muted);
 }
+/* live holds one section per turn (views/last.js). Its first child keeps the margin it had as live's first child
+   (reader.css). A turn that joined the page while comments were pending starts below a rule. */
+#reply .turn-section > :first-child { margin-top: 0; }
+#reply .turn-section + .turn-section { margin-top: 40px; padding-top: 12px; border-top: 2px solid var(--rule); }
 #reply .turn-status span { font-variant-numeric: tabular-nums; }
 #reply .turn-status .state { font-weight: 600; color: var(--ink); }
 #reply .pulse::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%;

@@ -285,6 +285,9 @@ export const setReadOnly = (flag) => {
   render();
 };
 
+// True while comments wait to be sent. A new turn then joins the page instead of replacing it (views/last.js).
+export const pending = () => comments.length > 0;
+
 export const clear = () => {
   comments.length = 0;
   editing = null;
