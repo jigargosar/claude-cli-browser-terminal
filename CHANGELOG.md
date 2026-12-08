@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
   new turn joins the page below the commented one, and the label shows the range, such as "Turns 5–6 of 12".
 ### Changed
 - File links in Claude's replies are a few words inside the sentence, never a whole sentence or quote.
+- Claude's replies link every file and task they mention, give back-to-back lines one range, and number their lists.
 
 ## [0.1.23] - 2026-12-06
 ### Changed

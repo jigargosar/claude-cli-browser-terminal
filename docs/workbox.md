@@ -28,42 +28,20 @@
 
 - Link rules in the reply prompt: add the user's link rules to `REPLY_PROMPT` in `server.mjs`. A change there needs a ccw restart.
   - Done: the anchor rule gained "The anchor is a few words inside the sentence, never the whole sentence or quote."
-  - Its five draft rules are in the Rules not in effect task.
+  - Done: the five drafts are in `REPLY_PROMPT`. They take effect at the next ccw restart.
   - Already covered: line numbers checked against the file as it is now, and unlinkable content carried forward.
-  - Related: the previous `REPLY_PROMPT`, kept as a comment above the current one. Its "several parts of one file in a row" rule is close to the range draft.
   - Related icebox item: "Link URLs and folders in replies."
 - Rules not in effect: every rule not in effect is moved into this one list, with no exceptions.
   - Moved here word for word, from the icebox and from other files. The icebox keeps only real work.
   - Reply and link rules:
-    - Drafts for `REPLY_PROMPT`, from the Link rules task:
-      - "Every sentence that refers to something linkable carries a link: a file, a part of a file, or a task."
-      - "Name a task by its short name, linked to its line in the task file."
-      - "Back-to-back lines get one range, such as `path:4-9`, not one link per line."
-      - "Link text never repeats the quote it carries. The quote holds the content, and the link names it in a few words."
-      - "Lists are numbered, so the reader can answer an item by its number."
-    - Claude often ignores the rules in its instruction files. A nudge might help: ccw's reply prompt (`REPLY_PROMPT` in `server.mjs`), the ccw interface, or an output style. Review the reply prompt as part of it.
-  - Icebox and task-list rules:
-    - Compress each icebox item to what can't be derived, and phrase it for clarity.
-    - See if marking the current task in the task list makes any difference.
-      - Context: the rabbit-hole rule didn't fire. See `docs/icebox-task-references/rabbit-hole-hook.md`.
+    - An output style that makes Claude's replies understood the first time.
+      - Why: unclear replies make the user repeat the same correction again and again. That delays everything, and it is the most severe problem.
   - Rabbit hole:
-    - Make the rabbit-hole rule fire: a hook counts turns and minutes since the last commit, and escalates.
+    - Delegate: make the rabbit-hole rule fire: a hook counts turns and minutes since the last commit, and escalates.
       - Design: `docs/icebox-task-references/rabbit-hole-hook.md`.
-  - Rules about rules:
-    - Add a pragmatism rule to `~/.claude/CLAUDE.md`. Draft: "Weigh every request and concern from all sides, including the opposite view. Choose the pragmatic option, which may be doing nothing."
-    - Review all rules, including those in `CLAUDE.md` files, so each states its purpose. Then Claude can judge the cases its steps don't cover, instead of hitting clashes.
-    - Fix the clashes recorded below.
-      - Clashes involving Claude's instruction files, kept with enough context to fix the files later. Each case is a rule against a rule, or Claude's behavior against a rule.
-        - Release check against the no-git-history rule.
-          - Project `CLAUDE.md`: "Before a release, check that every commit since the last release tag that a user can notice has an entry."
-          - `~/.claude/CLAUDE.md`: "Never look at git history. It causes uncoverable bias. Ask for permission."
-          - So Claude has to ask the user before every release check.
-        - The rule check ran after the work. Asked to build "Promoted items" in one pass, Claude read code and parked the item, then reported a clash with `docs/workbox.md` that was visible from the start.
-          - Fix, approved by the user, for `~/.claude/CLAUDE.md` under "THINGS TO ENSURE BEFORE RESPONDING". Not applied yet.
-          - "Before the first tool call on a request, check it against the loaded rules. On a clash, report the clash first, with no reads or edits. Investigate only after the user answers."
-          - Claude's revision, 2026-12-08: "On a clash visible from the request and the loaded rules, report it first, with no reads or edits." Reason: some clashes only show after reading a file. Open.
-        - Possible fix: one line in `~/.claude/CLAUDE.md` saying a later `CLAUDE.md` can strictly override earlier rules inside an `<override-instructions>` XML block.
-          - It was first proposed for a parking case, since closed. It fits the release case.
+      - The agent that builds it also tries to break it:
+        - Replay the 2026-12-08 transcript. The hook must fire during the reply-rewrite loop.
+        - Replay a long code task without commits. Count the false alarms.
   - The user's own rules:
     - Agent rules, the user's fundamental principles. Move them to a rules file later.
       - Give the agent enough context. Give it an identifiable end condition.
