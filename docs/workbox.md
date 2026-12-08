@@ -1,11 +1,16 @@
 # Working in the workbox
 
 - Claude works only on a task in the task list.
-- New tasks go to the icebox.
-- Claude confirms the task's wording, and flags uncommitted changes unrelated to it before anything else.
-- Complete means reviewed, tested, and with a `CHANGELOG.md` entry for user-facing changes.
-- Claude offers the change for review, listing manual test steps only when there are some.
-- Once the user approves, Claude removes the task's item and commits.
+- `[ask]` marks a step where Claude asks the user and waits.
+- A new task goes to the icebox. If the task list has room, it can go there instead `[ask]`.
+- Before switching to an unrelated task, Claude commits uncommitted changes `[ask]`.
+- Before starting, Claude restates the task and lists the steps `[ask]`.
+- Before handing over for review, Claude:
+    - tests and reviews the change.
+    - adds an `[Unreleased]` entry in `CHANGELOG.md` for each change a user can notice.
+    - lists manual test steps, only for what it can't test itself.
+- When the task passes the user's review, Claude deletes its item and commits `[ask]`.
+- An incomplete task is never deleted. It moves to the icebox, so it is never lost.
 
 ## Rabbit hole and drift correction
 
@@ -55,3 +60,4 @@
             - "Before the first tool call on a request, check it against the loaded rules. On a clash, report the clash first, with no reads or edits. Investigate only after the user answers."
         - Possible fix: one line in `~/.claude/CLAUDE.md` saying a later `CLAUDE.md` can strictly override earlier rules inside an `<override-instructions>` XML block.
             - It was first proposed for the parking case. It fits the release case too.
+- update rules that caused recent or annoying issues. 

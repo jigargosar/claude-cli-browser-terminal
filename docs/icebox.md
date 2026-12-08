@@ -45,4 +45,6 @@
     - The `.md code` rule in `web/reader.css` sets `font: 1em var(--sans)`. The `font` shorthand resets the weight to
       normal, so the code parts lose the bold.
     - With ccw started in another project, every link to a ccw file counts as outside, so the bug shows on most links.
-
+- Bug: the Clawd mascot does not render in the browser terminal.
+    - Try different font families.
+- Compress each icebox item to what can't be derived, and phrase it for clarity.
