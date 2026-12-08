@@ -25,6 +25,8 @@
 
 - Socket drops sends silently: `send` in `web/socket.js` skips a message while the socket isn't open. A comment send during a disconnect is lost, and the comments are cleared anyway.
   - Also: an unknown message type is ignored silently, against fail-loudly.
+- Instruction review: review the global `CLAUDE.md`, the project `CLAUDE.md`, `docs/workbox.md` and `REPLY_PROMPT` in `server.mjs` for effect. Find which rules to drop, and how to change the rest so they take effect.
+  - Findings: `docs/icebox-task-references/instruction-review.md`.
 
 # Done, recent (an experiment: recent work stays in view)
 
