@@ -22,9 +22,6 @@
 
 # Task list (max 3)
 
-- Data loss: sending a message from the terminal while comments are pending in the reply pane loses them all.
-  - Design and findings: `docs/icebox-task-references/comment-delivery.md`.
-  - The new turn clears the comments, in `onItem` in `web/main.js`. They live only in memory, so they can't be recovered.
 - Workbox rules: order them to follow a task's life, group them by structure, and resolve their internal conflicts.
   - ~~Known conflict: every new task goes silently to `docs/icebox.md`, yet a new task with room here is proposed for this list.~~
   - Also covers rules in files other than `docs/workbox.md`, such as `CLAUDE.md`.
@@ -61,3 +58,8 @@
       - "Before the first tool call on a request, check it against the loaded rules. On a clash, report the clash first, with no reads or edits. Investigate only after the user answers."
     - Possible fix: one line in `~/.claude/CLAUDE.md` saying a later `CLAUDE.md` can strictly override earlier rules inside an `<override-instructions>` XML block.
       - It was first proposed for the parking case. It fits the release case too.
+
+# Done, recent (an experiment: recent work stays in view)
+
+- 2026-12-08 Data loss: pending comments are no longer lost when a message is sent from the terminal. The new turn joins the page below them.
+  - Design and findings: `docs/icebox-task-references/comment-delivery.md`. The rest of that work is in the icebox.
