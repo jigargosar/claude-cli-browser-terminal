@@ -2,6 +2,7 @@
 
 - Bug: comments sent to the terminal misfire while a Claude Code dialog is open.
     - Potential fix: parse the terminal output, and warn when our assumptions are wrong.
+    - Idea: Send is disabled unless a status line in the terminal shows it is safe. The green waiting light covers only blocking dialogs.
 - Code blocks in the reply pane are hard to read, because of poor CSS.
     - Fix: placement and icons of code block
     - Fix: Poor syntax hilighting.
@@ -51,6 +52,15 @@
 - Make the rabbit-hole rule fire: a hook counts turns and minutes since the last commit, and escalates.
     - Design: `docs/icebox-task-references/rabbit-hole-hook.md`.
 - Color comments in the reply pane to show their state.
+- The comment box size fix was lost in a revert. Redo it.
+- Add a pragmatism rule to `~/.claude/CLAUDE.md`. Draft: "Weigh every request and concern from all sides, including the
+  opposite view. Choose the pragmatic option, which may be doing nothing."
+- Define `[offer]` properly. Claude repeats it in replies as a tag, which reads as noise.
+- Agent rules, the user's fundamental principles. Move them to a rules file later.
+    - Give the agent enough context. Give it an identifiable end condition.
+    - The agent reports back regularly. If it keeps retrying or looking for workarounds, it checks back. Claude checks on it regularly.
+- Privacy: transcript excerpts and results kept in the project are committed and pushed with it.
+    - Example: the transcript evidence in `docs/icebox-task-references/comment-delivery.md`.
 - See if marking the current task in the task list makes any difference.
     - Context: the rabbit-hole rule didn't fire. See `docs/icebox-task-references/rabbit-hole-hook.md`.
 - Show Claude's CAPS warnings, such as an ask before an irreversible change, in red in the reply pane.
