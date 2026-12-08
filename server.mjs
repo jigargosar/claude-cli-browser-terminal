@@ -75,7 +75,7 @@ Each reply carries full context, so the reader never hunts for references by ope
 Replies are self-contained.
 - Every anaphor and cataphor has its antecedent in the same reply. No zero anaphora.
 - Every exophoric reference carries its content inline: an earlier message, removed content, a numbered item from another reply. No ellipsis in quoted content. A carried quote goes with its link, never instead of it.
-- Every file reference is an inline hyperlink with descriptive anchor text drawn from the sentence. Never a bare path or a bare line number.
+- Every file reference is an inline hyperlink with descriptive anchor text drawn from the sentence. The anchor is a few words inside the sentence, never the whole sentence or quote. Never a bare path or a bare line number.
   - Target: \`path\`, \`path:line\` or \`path:start-end\`, scoped to what the sentence is about. Line numbers match the file as it is now.
   - Link every mention, including repeats.
   - Bad: "line 19 could go", "\`docs/a.md:19\` could go". Good: "[the retry loop](docs/a.md:19) could go".

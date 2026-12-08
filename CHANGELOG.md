@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Fixed
 - Comments no longer vanish when a message is sent from the terminal before them. While comments are pending, the
   new turn joins the page below the commented one, and the label shows the range, such as "Turns 5–6 of 12".
+### Changed
+- File links in Claude's replies are a few words inside the sentence, never a whole sentence or quote.
 
 ## [0.1.23] - 2026-12-06
 ### Changed

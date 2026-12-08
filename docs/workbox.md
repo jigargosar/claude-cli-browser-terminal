@@ -22,6 +22,18 @@
 
 # Task list (max 3)
 
+- Link rules in the reply prompt: add the user's link rules to `REPLY_PROMPT` in `server.mjs`. A change there needs a ccw restart.
+  - Done: the anchor rule gained "The anchor is a few words inside the sentence, never the whole sentence or quote."
+  - Draft, to discuss before editing:
+    - "Every sentence that refers to something linkable carries a link: a file, a part of a file, or a task."
+    - "Name a task by its short name, linked to its line in the task file."
+    - "Back-to-back lines get one range, such as `path:4-9`, not one link per line."
+    - "Link text never repeats the quote it carries. The quote holds the content, and the link names it in a few words."
+    - "Lists are numbered, so the reader can answer an item by its number."
+  - Already covered: line numbers checked against the file as it is now, and unlinkable content carried forward.
+  - Related: the previous `REPLY_PROMPT`, kept as a comment above the current one. Its "several parts of one file in a row" rule is close to the range draft.
+  - Related icebox item: "Link URLs and folders in replies."
+
 # Done, recent (an experiment: recent work stays in view)
 
 - 2026-12-08 Data loss: pending comments are no longer lost when a message is sent from the terminal. The new turn joins the page below them.
