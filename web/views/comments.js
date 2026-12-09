@@ -45,6 +45,8 @@ const same = (a, b) =>
 let current = null;
 // True while an older page is open (setReadOnly).
 let readOnly = false;
+// True once the socket to the server has closed (setDisconnected). It never reopens; only a reload reconnects.
+let disconnected = false;
 
 // Floating UI places the element at the anchor once. It stays there while #reply scrolls. Resolves once it is placed.
 // Only then can it take focus.
@@ -80,7 +82,8 @@ const render = () => {
   highlight.clear();
   for (const c of comments) highlight.add(c.range);
   submit.hidden = readOnly || comments.length === 0;
-  submit.textContent = `Send ${comments.length} comment${comments.length === 1 ? "" : "s"} · Alt+Enter`;
+  const count = `${comments.length} comment${comments.length === 1 ? "" : "s"}`;
+  submit.textContent = disconnected ? `Copy ${count} · Alt+Enter` : `Send ${count} · Alt+Enter`;
 };
 
 // An empty comment deletes it. That is the only way to delete one.
@@ -295,10 +298,22 @@ export const clear = () => {
   render();
 };
 
+// The socket has closed, so a send would be dropped. The comments stay, and Send becomes Copy: the reload that
+// reconnects loses them, so the message goes to the clipboard, to paste into the terminal afterwards.
+export const setDisconnected = () => {
+  disconnected = true;
+  render();
+};
+
 // Sends every comment to claude as one message. Set by init.
 let send = null;
-const sendAll = () => {
+const sendAll = async () => {
   if (readOnly || comments.length === 0) return;
+  if (disconnected) {
+    await navigator.clipboard.writeText(message());
+    submit.textContent = "Copied · reload, then paste";
+    return;
+  }
   send(message());
   comments.length = 0;
   render();

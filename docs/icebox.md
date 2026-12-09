@@ -57,8 +57,10 @@
     - Today red marks only links to files outside the project, in the `.file-ref.outside` rule in `web/reader.css`.
 - An output style that makes Claude's replies understood the first time.
     - Why: unclear replies make the user repeat the same correction again and again. That delays everything, and it is the most severe problem.
-- Delegate: make the rabbit-hole rule fire: a hook counts turns and minutes since the last commit, and escalates.
-    - Design: `docs/icebox-task-references/rabbit-hole-hook.md`.
-    - The agent that builds it also tries to break it. Replay the 2026-12-08 transcript, where the hook must fire during the reply-rewrite loop. Replay a long code task without commits, and count the false alarms.
 - Rules in effect: when this task starts, copy every rule in effect into one list here, word for word. Then decide each rule's fate.
     - Places to copy from, and look for more: `~/.claude/CLAUDE.md`, the project `CLAUDE.md`, this file's rules, `REPLY_PROMPT` in `server.mjs`, the Concise output style, the tickler's guidance in its `register.js`, the `:about` entries in `package.json`, rule-like code comments, skills, hooks and settings files.
+- Server restart that keeps the work: today a `server.mjs` change needs a manual restart, which ends the claude session.
+    - Wanted: tell the user, restart, and open a tab again for the sessions that were alive. No reconnect code.
+    - Unchecked idea: `node --watch server.mjs` restarts the server on a change, and claude starts with `--continue`.
+- Instruction review: review the global `CLAUDE.md`, the project `CLAUDE.md`, `docs/workbox.md` and `REPLY_PROMPT` in `server.mjs` for effect. Find which rules to drop, and how to change the rest so they take effect.
+    - Findings: `docs/icebox-task-references/instruction-review.md`.

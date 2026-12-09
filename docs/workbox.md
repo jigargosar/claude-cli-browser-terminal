@@ -9,7 +9,7 @@
 - Before starting work, Claude restates the task and lists the steps.
 - Before handing over for review, Claude:
   - tests and reviews the change.
-  - adds an `[Unreleased]` entry in `CHANGELOG.md` for each change a user can notice.
+  - adds an `[Unreleased]` entry in `CHANGELOG.md` for each change to the code or to user-facing docs.
   - lists manual test steps, only for what it can't test itself.
 - When the task passes the user's review, Claude deletes the task and commits `[offer]`.
 - An incomplete task is never deleted. It moves to the icebox, so it is never lost.
@@ -23,10 +23,13 @@
 
 # Task list (max 3)
 
-- Socket drops sends silently: `send` in `web/socket.js` skips a message while the socket isn't open. A comment send during a disconnect is lost, and the comments are cleared anyway.
-  - Also: an unknown message type is ignored silently, against fail-loudly.
-- Instruction review: review the global `CLAUDE.md`, the project `CLAUDE.md`, `docs/workbox.md` and `REPLY_PROMPT` in `server.mjs` for effect. Find which rules to drop, and how to change the rest so they take effect.
-  - Findings: `docs/icebox-task-references/instruction-review.md`.
+- Socket drops sends silently: `send` in `web/socket.js` skips a message while the socket isn't open.
+  - Done, not reviewed: after a disconnect the comments stay, and Send becomes Copy.
+  - Done, not reviewed: an unknown message type shows in the red error banner, from the page and from the server.
+  - Pending: a plan for automated page tests with `puppeteer-core` and a stand-in for claude. The first test covers the Copy button.
+- High priority. Delegate: make the rabbit-hole rule fire: a hook counts turns and minutes since the last commit, and escalates.
+  - Design: `docs/icebox-task-references/rabbit-hole-hook.md`.
+  - The agent that builds it also tries to break it. Replay the 2026-12-08 transcript, where the hook must fire during the reply-rewrite loop. Replay a long code task without commits, and count the false alarms.
 
 # Done, recent (an experiment: recent work stays in view)
 

@@ -62,6 +62,7 @@ const server = connect({
   onClosed: ({ line, status: text }) => {
     terminal.write(`\r\n[${line}]\r\n`);
     status.textContent = text;
+    comments.setDisconnected();
   },
 });
 terminal.onInput(server.input);

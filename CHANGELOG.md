@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Fixed
 - Comments no longer vanish when a message is sent from the terminal before them. While comments are pending, the
   new turn joins the page below the commented one, and the label shows the range, such as "Turns 5–6 of 12".
+- Comments no longer vanish when sent after the page has disconnected from the server. They stay on the page, and
+  the Send button becomes Copy, which puts the message on the clipboard to paste after a reload.
+- A message of an unknown type between the page and the server now shows in the red error banner. Before, it was
+  ignored silently.
 ### Changed
 - File links in Claude's replies are a few words inside the sentence, never a whole sentence or quote.
 - Claude's replies link every file and task they mention, give back-to-back lines one range, and number their lists.

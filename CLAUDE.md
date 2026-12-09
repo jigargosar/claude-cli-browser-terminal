@@ -47,9 +47,9 @@
 # Releases
 
 - `pnpm release` commits, tags and pushes. Run it only when the user asks.
-- Every change a user can notice gets an entry in `CHANGELOG.md`. Internal changes, comments and docs don't.
+- Every change to the code or to user-facing docs gets an entry in `CHANGELOG.md`, whether or not a user can notice it.
 - The entry goes into the same commit as the change.
-- Before a release, check that every commit since the last release tag that a user can notice has an entry.
+- Before a release, check that every commit since the last release tag that changes code or user-facing docs has an entry.
 
 # Laws of UX when designing UI
 

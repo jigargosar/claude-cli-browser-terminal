@@ -461,6 +461,11 @@ new WebSocketServer({ server }).on("connection", (ws) => {
     else if (m.t === "r") {
       pty.resize(m.cols, m.rows);
       mirror.resize(m.cols, m.rows);
+    } else {
+      // Recoverable: the message is dropped whole, so the session goes on. The tab shows the error in its banner.
+      const text = `Unknown message type from the page: ${m.t}`;
+      console.error(text);
+      ws.send(JSON.stringify({ t: "error", stack: text }));
     }
   });
   ws.on("close", (code) => {
