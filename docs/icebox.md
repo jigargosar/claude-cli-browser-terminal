@@ -64,3 +64,7 @@
     - Unchecked idea: `node --watch server.mjs` restarts the server on a change, and claude starts with `--continue`.
 - Instruction review: review the global `CLAUDE.md`, the project `CLAUDE.md`, `docs/workbox.md` and `REPLY_PROMPT` in `server.mjs` for effect. Find which rules to drop, and how to change the rest so they take effect.
     - Findings: `docs/icebox-task-references/instruction-review.md`.
+- Rule clash: the drift rule in `docs/workbox.md` stops all work on drift, with no exception for parallel work that fits a free task slot.
+- Delegate test work to an agent in a worktree: figure out how.
+    - The agent's brief carries the Agents rules and the jq rule from the global `CLAUDE.md`.
+    - Related: the icebox entry on manual testing in two worktrees, where the fixed build-watch port allows one `pnpm watch`.

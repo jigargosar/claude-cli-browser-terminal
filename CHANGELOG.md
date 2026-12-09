@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - A message of an unknown type between the page and the server now shows in the red error banner. Before, it was
   ignored silently.
 ### Changed
+- The disconnect message no longer says to restart the server when a reload alone is enough.
 - File links in Claude's replies are a few words inside the sentence, never a whole sentence or quote.
 - Claude's replies link every file and task they mention, give back-to-back lines one range, and number their lists.
 

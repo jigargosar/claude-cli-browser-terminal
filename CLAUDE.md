@@ -48,6 +48,8 @@
 
 - `pnpm release` commits, tags and pushes. Run it only when the user asks.
 - Every change to the code or to user-facing docs gets an entry in `CHANGELOG.md`, whether or not a user can notice it.
+    - A comment-only change: ask the user whether it gets an entry.
+    - The rule starts on 2026-12-09. Earlier changes followed the older rule, and get no entries now.
 - The entry goes into the same commit as the change.
 - Before a release, check that every commit since the last release tag that changes code or user-facing docs has an entry.
 

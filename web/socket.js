@@ -28,7 +28,7 @@ export const connect = ({ size, onSettings, onOutput, onItems, onItem, onWaiting
     } else if (e.code === 4001 || e.code === 4002) {
       onClosed({ line: `${e.reason}. The server stopped. Close this tab.`, status: `${e.reason}. Close this tab.` });
     } else {
-      onClosed({ line: "disconnected", status: "Disconnected from the server. Restart it and reload this page." });
+      onClosed({ line: "disconnected", status: "Disconnected from the server. Reload this page, and restart the server first if it has stopped." });
     }
   };
   return {

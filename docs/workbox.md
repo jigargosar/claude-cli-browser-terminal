@@ -24,12 +24,15 @@
 # Task list (max 3)
 
 - Socket drops sends silently: `send` in `web/socket.js` skips a message while the socket isn't open.
-  - Done, not reviewed: after a disconnect the comments stay, and Send becomes Copy.
-  - Done, not reviewed: an unknown message type shows in the red error banner, from the page and from the server.
-  - Pending: a plan for automated page tests with `puppeteer-core` and a stand-in for claude. The first test covers the Copy button.
+  - Done, not tested in a browser: after a disconnect the comments stay, and Send becomes Copy.
+  - Done, not tested in a browser: an unknown message type shows in the red error banner, from the page and from the server.
+  - Pending: the manual test. Add a comment, stop the server, click "Copy 1 comment", restart, reload and paste.
+  - Pending: automated page tests. The plan, not yet reviewed by the user: `docs/icebox-task-references/automated-page-tests.md`.
 - High priority. Delegate: make the rabbit-hole rule fire: a hook counts turns and minutes since the last commit, and escalates.
   - Design: `docs/icebox-task-references/rabbit-hole-hook.md`.
   - The agent that builds it also tries to break it. Replay the 2026-12-08 transcript, where the hook must fire during the reply-rewrite loop. Replay a long code task without commits, and count the false alarms.
+- Review `pnpm watch`: does it rebuild on changes outside `web/`, such as docs, so the page reloads for no reason?
+  - Known: the server tells the tab to reload only when `dist/index.html` changes. Not read: what triggers a rebuild.
 
 # Done, recent (an experiment: recent work stays in view)
 
