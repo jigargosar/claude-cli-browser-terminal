@@ -66,5 +66,6 @@
     - Findings: `docs/icebox-task-references/instruction-review.md`.
 - Rule clash: the drift rule in `docs/workbox.md` stops all work on drift, with no exception for parallel work that fits a free task slot.
 - Delegate test work to an agent in a worktree: figure out how.
-    - The agent's brief carries the Agents rules and the jq rule from the global `CLAUDE.md`.
     - Related: the icebox entry on manual testing in two worktrees, where the fixed build-watch port allows one `pnpm watch`.
+- Review `pnpm watch`: does it rebuild on changes outside `web/`, such as docs, so the page reloads for no reason?
+    - Known: the server tells the tab to reload only when `dist/index.html` changes. Not read: what triggers a rebuild.
