@@ -46,12 +46,19 @@
 
 # Release steps
 
-- Release only when the user asks for a release.
-- A release request permits reading git history since the last release tag.
-- `[Unreleased]` in `CHANGELOG.md` must cover each commit since the last release tag that changes code or user-facing docs from 2026-12-09 on, except dev tooling and tests.
-- Draft missing entries, and commit them on the user's approval.
-- Then run `pnpm release`. It builds, versions, packs, commits, tags and pushes.
-- On failure, stop and report.
+Release only on user request.
+
+Run the following steps in order. If a step fails or can't run in order, stop and report.
+
+1. Read commits since the last release tag.
+   - This step may read git history.
+2. Among them, find those that change app code or user-facing docs.
+3. Of those, find the ones without a `CHANGELOG.md` `[Unreleased]` entry.
+4. Draft their entries.
+5. Commit the entries after user approval.
+   - `pnpm release` needs a clean working tree.
+6. Run `pnpm release`.
+   - It commits, tags and pushes by itself.
 
 # Laws of UX when designing UI
 
