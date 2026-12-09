@@ -27,7 +27,7 @@
 - `docs/writing-sources/`: dated captures, kept as written. Look here for direction when writing a README, `CLAUDE.md`, a pitch or a forum post.
 - `docs/mockups/`: HTML mockups, approved before the page implements them.
 - `docs/vendor-library-documentation/`: downloaded Claude Code docs.
-- `CHANGELOG.md`: the only release notes, no GitHub Release. A released section is never modified, not even for a typo.
+- `CHANGELOG.md`: the only release notes.
 - `docs/workbox.md`: what we work on now.
 - `docs/icebox.md`: tasks set aside for later. An entry Claude adds is 3 lines at most.
 
@@ -44,6 +44,15 @@
 - Before deleting anything, or any change that can't be undone, ask the user in ALL CAPS and wait. Git can't undo changes to a git-ignored file or a file outside the repo.
 - The server does not hot reload. A change to `server.mjs` or `follow-jsonl.mjs` needs a restart, which also ends the claude session. Ask the user to restart.
 
+# Changelog
+
+- An entry is needed for each change to app code or user-facing docs, whether or not a user can notice it.
+  - A comment-only change: Claude asks the user whether it gets an entry.
+  - Dev tooling, tests and their scripts get no entry.
+- Entries go under `[Unreleased]`, in a Keep a Changelog group such as Added, Changed or Fixed.
+- Claude may write an entry any time, but never commits one without the user's acknowledgment.
+- A released section is never modified, not even for a typo.
+
 # Release steps
 
 Release only on user request.
@@ -52,10 +61,10 @@ Run the following steps in order. If a step fails or can't run in order, stop an
 
 1. Read commits since the last release tag.
    - Git history permission override: only back to the last release tag.
-2. Among them, find those that change app code or user-facing docs.
-3. Of those, find the ones without a `CHANGELOG.md` `[Unreleased]` entry.
-4. Draft their entries.
-5. Commit the entries after user approval.
+2. Among them, find those that need a changelog entry.
+3. Of those, find the ones without an entry.
+4. Write their entries.
+5. Commit the entries after the user acknowledges them.
 6. Check that the working tree is clean.
 7. Run `pnpm release`.
 
