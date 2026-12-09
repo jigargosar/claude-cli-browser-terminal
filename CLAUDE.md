@@ -47,9 +47,11 @@
 # Release steps
 
 - Release only when the user asks for a release.
-- That request also permits reading the git history since the last release tag.
-- First, check that each commit since the last release tag has the changelog entry it needs. If one is missing, list the commit, draft the entry, and wait for the user's approval.
-- Then run `pnpm release`. It commits, tags and pushes.
+- A release request permits reading git history since the last release tag.
+- `[Unreleased]` in `CHANGELOG.md` must cover each commit since the last release tag that changes code or user-facing docs from 2026-12-09 on, except dev tooling and tests.
+- Draft missing entries, and commit them on the user's approval.
+- Then run `pnpm release`. It builds, versions, packs, commits, tags and pushes.
+- On failure, stop and report.
 
 # Laws of UX when designing UI
 
