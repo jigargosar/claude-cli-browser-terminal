@@ -1,5 +1,5 @@
 // Plumbing for the page tests: the real server, a real claude on haiku, and Chrome through puppeteer-core.
-// A test starts only what it needs. cleanup() runs after every test and stops all of it.
+// One run starts the server once, claude once and Chrome once. Nothing is restarted between tests.
 // Every start of claude is a real session, so these tests run only with the user's approval.
 import { spawn } from "node:child_process";
 import { once } from "node:events";
@@ -85,11 +85,20 @@ export const openSocket = async () => {
     changed();
   });
   await once(ws, "open");
-  return { ws, messages, until };
+  // The server takes one tab at a time, so the client leaves before the page attaches. The close handshake has
+  // finished on both sides when this resolves.
+  const close = async () => {
+    ws.close();
+    await once(ws, "close");
+    sockets.delete(ws);
+  };
+  return { ws, messages, until, close };
 };
 
-// Opens the page in a visible Chrome. The tab attaches, and the server starts claude.
+// The page, in a visible Chrome. The first call opens it: the tab attaches, and the server starts claude. Later calls
+// return the same page, so every test works in the one tab and the one claude session.
 export const openPage = async () => {
+  if (page) return page;
   browser = await puppeteer.launch({ channel: "chrome", headless: false, slowMo: 100, defaultViewport: null });
   // The copy test reads the real clipboard. Chrome asks for a permission, and for a focused page. The focus is emulated
   // through the DevTools protocol, so the test never takes the focus from the user's own window.
@@ -100,7 +109,7 @@ export const openPage = async () => {
   page = (await browser.pages())[0];
   await (await page.createCDPSession()).send("Emulation.setFocusEmulationEnabled", { enabled: true });
   await page.goto(ORIGIN);
-  return { page };
+  return page;
 };
 
 // Resolves when the page shows a reply, and the latest turn's state reads Done.
@@ -159,9 +168,10 @@ const exitsWithin = (ms) =>
     ? true
     : Promise.race([once(server, "exit").then(() => true), new Promise((resolve) => setTimeout(() => resolve(false), ms))]);
 
-// Runs after every test. With a page open, claude is asked to leave as a user would, with /exit, which also stops the
-// server and saves the session. A server that is still up after that is killed.
-export const cleanup = async () => {
+// Runs once, after the last test. When the server is still up and a page is open, claude is asked to leave as a user
+// would, with /exit, which also stops the server and saves the session. Only a server that is still up after that is
+// killed.
+export const stopAll = async () => {
   for (const ws of sockets) ws.close();
   sockets.clear();
   if (page && server?.exitCode === null) {

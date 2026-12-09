@@ -1,9 +1,10 @@
 // Page tests: the real server, a real claude and the page, for the socket's messages and for comments.
+// One run starts the server, claude and Chrome once, and the tests run in order in that one session.
+// The copy test comes last, since it ends with claude gone and the server stopped.
 // Run one test by name: pnpm test:page -t "unknown message type"
-import { afterEach, expect, test } from "vitest";
+import { afterAll, beforeAll, expect, test } from "vitest";
 import {
   SESSION_ID,
-  cleanup,
   endSession,
   lastPrompt,
   openPage,
@@ -12,26 +13,28 @@ import {
   sendButton,
   startServer,
   status,
+  stopAll,
   turnDone,
 } from "./harness.mjs";
 
-afterEach(cleanup, 40000);
+beforeAll(startServer, 30000);
+afterAll(stopAll, 40000);
 
-// No claude and no Chrome: claude starts only when a tab sends its size, and this client never does.
+// First, before the page attaches: the server takes one tab at a time, and this client counts as one.
+// Claude has not started yet, since only a tab's size starts it, and this client never sends one.
 test("the server reports an unknown message type and keeps the socket open", { timeout: 30000 }, async () => {
-  await startServer();
-  const { ws, messages, until } = await openSocket();
+  const { ws, messages, until, close } = await openSocket();
 
   ws.send(JSON.stringify({ t: "zz" }));
   await until(() => messages.some((m) => m.t === "error"), "an error message from the server", 10000);
 
   expect(messages.find((m) => m.t === "error").stack).toBe("Unknown message type from the page: zz");
   expect(ws.readyState).toBe(ws.OPEN);
+  await close();
 });
 
 test("claude's reply reaches the reply pane", { timeout: 150000 }, async () => {
-  await startServer();
-  const { page } = await openPage();
+  const page = await openPage();
 
   // The session grows with every run, so the latest reply's wording is not fixed. Any finished reply counts.
   await turnDone(page);
@@ -41,8 +44,7 @@ test("claude's reply reaches the reply pane", { timeout: 150000 }, async () => {
 });
 
 test("a comment sent from the page reaches claude as a prompt", { timeout: 200000 }, async () => {
-  await startServer();
-  const { page } = await openPage();
+  const page = await openPage();
   await turnDone(page);
   const before = await lastPrompt(page);
 
@@ -66,14 +68,14 @@ test("a comment sent from the page reaches claude as a prompt", { timeout: 20000
 });
 
 test("after a disconnect, the Send button becomes Copy and the comment stays", { timeout: 200000 }, async () => {
-  await startServer();
-  const { page } = await openPage();
+  const page = await openPage();
   await turnDone(page);
 
   const sentence = await pickSentence(page);
   await page.click('#comment-pick button[aria-label="Explain"]');
   expect((await sendButton(page)).text).toBe("Send 1 comment · Alt+Enter");
 
+  // The disconnect: claude leaves with /exit, and the server stops with it.
   expect(await endSession(page)).toBe(true);
   await page.waitForFunction(() => document.getElementById("comment-submit").textContent === "Copy 1 comment · Alt+Enter", {
     timeout: 20000,

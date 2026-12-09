@@ -7,7 +7,8 @@
 ## State on 2026-12-09: four tests run and pass
 
 - `pnpm test:page` runs `test-page/page.test.mjs`, with vitest, in a visible Chrome. `test-page/harness.mjs` holds the plumbing.
-- A full run takes about a minute, and starts claude three times on haiku at low effort, always resuming the one session.
+- A full run takes about 30 seconds. It starts the server once, claude once on haiku at low effort, and Chrome once. Nothing restarts between tests.
+- The tests run in order in that one session. The copy test is last, since its disconnect is claude leaving with `/exit`, which stops the server.
 - Test "the server reports an unknown message type and keeps the socket open": no claude, no Chrome.
 - Test "claude's reply reaches the reply pane": the reply pane shows a finished reply, and the server follows the test's session id.
 - Test "a comment sent from the page reaches claude as a prompt": a click on a sentence, the "Explain" phrase, then Send. The new prompt on the page quotes the sentence and holds "explain".
