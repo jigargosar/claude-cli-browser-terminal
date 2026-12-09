@@ -72,3 +72,5 @@
 - Page tests: the run of 2026-12-09 at 10:44 passed 2 of 4, since the test page went away mid-run. No run has confirmed 4 of 4 since.
     - Everything about the page tests, this run included: `docs/icebox-task-references/automated-page-tests.md`.
 - Conflict: instructions pull apart, and Claude picks a side unseen. Idea: a skill that shows what drove a reply. Context: `docs/icebox-task-references/conflict.md`.
+- Indented wrap when viewing code: a wrapped line continues at its own indent.
+    - Applies to both the file peek (`web/refs.js`) and code blocks in the reply pane's markdown.
