@@ -56,9 +56,8 @@ Run the following steps in order. If a step fails or can't run in order, stop an
 3. Of those, find the ones without a `CHANGELOG.md` `[Unreleased]` entry.
 4. Draft their entries.
 5. Commit the entries after user approval.
-   - `pnpm release` needs a clean working tree.
-6. Run `pnpm release`.
-   - It commits, tags and pushes by itself.
+6. Ensure the working tree is clean.
+7. Run `pnpm release`.
 
 # Laws of UX when designing UI
 
