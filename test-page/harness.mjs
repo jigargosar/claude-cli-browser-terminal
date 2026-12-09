@@ -6,7 +6,6 @@ import { once } from "node:events";
 import { existsSync } from "node:fs";
 import { homedir } from "node:os";
 import path from "node:path";
-import { stripVTControlCharacters } from "node:util";
 import puppeteer from "puppeteer-core";
 import WebSocket from "ws";
 
@@ -16,8 +15,6 @@ const ROOT = path.resolve(import.meta.dirname, "..");
 
 // The session the tests share. Claude Code saves its conversation, so a later start resumes it.
 export const SESSION_ID = "c1a5e0d2-7f3b-4a6e-8d19-2b4f6a8c0e13";
-// The session of the one test that keeps the CLAUDE variables. Nothing of it is expected to be saved.
-export const UNSAVED_SESSION_ID = "d9b7f1e3-5a2c-4c8f-9e60-3f1a7b5d2c84";
 
 // Claude's first prompt in a new session. One line, and it starts with a plain word, since the server hides a prompt
 // that starts with "<". The answer holds "moonlight", a word the prompt itself never spells out.
@@ -61,13 +58,11 @@ const watcher = () => {
 };
 
 // Starts the real server. It starts claude only when a tab attaches and sends its size.
-// keepClaudeVars: a claude started from inside Claude Code inherits variables such as CLAUDE_CODE_CHILD_SESSION, which
-// turn transcript saving off (docs/reference/transcript-following.md). They are stripped unless a test keeps them.
-export const startServer = async ({ sessionId = SESSION_ID, keepClaudeVars = false } = {}) => {
-  const env = Object.fromEntries(
-    Object.entries(process.env).filter(([name]) => keepClaudeVars || !name.toUpperCase().startsWith("CLAUDE")),
-  );
-  const session = saved(sessionId) ? ["--resume", sessionId] : ["--session-id", sessionId, PROMPT];
+// Run from inside Claude Code, the tests inherit that session's CLAUDE variables. They are stripped, so the test claude
+// starts as it does from a plain terminal.
+export const startServer = async () => {
+  const env = Object.fromEntries(Object.entries(process.env).filter(([name]) => !name.toUpperCase().startsWith("CLAUDE")));
+  const session = saved(SESSION_ID) ? ["--resume", SESSION_ID] : ["--session-id", SESSION_ID, PROMPT];
   server = spawn(process.execPath, ["server.mjs", "--model", "haiku", "--effort", "low", ...session], {
     cwd: ROOT,
     env: { ...env, CC_WEB_PORT: String(PORT), CC_WEB_NO_OPEN: "1" },
@@ -95,25 +90,11 @@ export const openSocket = async () => {
 };
 
 // Opens the page in a visible Chrome. The tab attaches, and the server starts claude.
-// terminalShows(text) waits for text in claude's terminal output. The terminal draws on a WebGL canvas, so its text is
-// not in the page's DOM. The output is read from the socket's "o" messages instead, through the DevTools protocol.
 export const openPage = async () => {
   browser = await puppeteer.launch({ channel: "chrome", headless: false, slowMo: 100, defaultViewport: null });
   page = (await browser.pages())[0];
-  let terminal = "";
-  const { until, changed } = watcher();
-  const cdp = await page.createCDPSession();
-  await cdp.send("Network.enable");
-  cdp.on("Network.webSocketFrameReceived", ({ response }) => {
-    const message = JSON.parse(response.payloadData);
-    if (message.t !== "o") return;
-    terminal += message.d;
-    changed();
-  });
   await page.goto(ORIGIN);
-  const terminalShows = (text, ms = 90000) =>
-    until(() => stripVTControlCharacters(terminal).includes(text), `"${text}" in the terminal`, ms);
-  return { page, terminalShows };
+  return { page };
 };
 
 // What the server follows: { followed: { sessionId, path }, waitingFor, items, waiting }.

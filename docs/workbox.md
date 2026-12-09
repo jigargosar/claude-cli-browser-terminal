@@ -27,7 +27,8 @@
   - Done, not tested in a browser: after a disconnect the comments stay, and Send becomes Copy.
   - Done, not tested in a browser: an unknown message type shows in the red error banner, from the page and from the server.
   - Done by the user on 2026-12-09: the manual test of the Copy button.
-  - Pending: automated page tests. The plan, not yet reviewed by the user: `docs/icebox-task-references/automated-page-tests.md`.
+  - Done: `pnpm test:page` runs, with a test for the unknown message type and a test that claude's reply reaches the page.
+  - Pending: page tests for send while connected and for copy after a disconnect. Plan and state: `docs/icebox-task-references/automated-page-tests.md`.
 - High priority. Delegate: make the rabbit-hole rule fire: a hook counts turns and minutes since the last commit, and escalates.
   - Design: `docs/icebox-task-references/rabbit-hole-hook.md`.
   - The agent that builds it also tries to break it. Replay the 2026-12-08 transcript, where the hook must fire during the reply-rewrite loop. Replay a long code task without commits, and count the false alarms.

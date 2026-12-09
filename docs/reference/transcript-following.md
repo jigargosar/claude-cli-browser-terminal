@@ -32,5 +32,6 @@ On a switch, the server reads the new file from the start.
 - Never register a `WorktreeCreate` hook. It replaces git's own worktree creation.
 - Don't rely on `agent_id` to filter out subagent events. Issues #91910 and #102428 report subagent compaction events without it.
 - A `claude` started from inside Claude Code inherits `CLAUDE_CODE_CHILD_SESSION`, which turns transcript saving off. Strip the `CLAUDE*` variables when probing.
+    - 2026-12-09: this did not reproduce. An interactive claude started by a page test, with every `CLAUDE*` variable kept, saved its transcript.
 - Not tested: fork, a session launched with `--worktree` (issue #44450 reports a wrong `transcript_path` there), and a `SessionStart` for a phantom session that never gets a file (issue #78455, open).
 - Rewind fires no hook (issue #95722 requests one). It keeps the ID and the file, so following the file is unaffected. Showing which turns are dead is separate work.

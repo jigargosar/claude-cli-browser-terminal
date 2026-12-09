@@ -4,6 +4,26 @@
 - Solution: `pnpm test:page` drives the real page, the real server and a real claude through `puppeteer-core`.
 - One phase at a time. Every decision in a phase needs the user's approval.
 
+## State on 2026-12-09: two tests run and pass
+
+- `pnpm test:page` runs the tests in `test-page/`, with vitest, in a visible Chrome. `test-page/harness.mjs` holds the plumbing.
+- Test "the server reports an unknown message type and keeps the socket open": no claude, no Chrome. Passed.
+- Test "claude's reply reaches the reply pane": the real server, claude on haiku at low effort, and the page. Passed on a new session, and again on the resumed session.
+- What the runs showed:
+    - A claude started by a test from inside Claude Code does save its transcript, and its reply reaches the page.
+    - One session id serves every run. The first start uses `--session-id` with a first prompt, and later starts use `--resume`.
+    - Cleanup after each test types `/exit` into the test terminal. The server stops by itself, and no process is left over.
+    - A full run takes about 15 seconds.
+- A control ran once, with the `CLAUDE` variables kept: claude still saved its transcript, and the reply still reached the page.
+    - This differs from the note in `docs/reference/transcript-following.md`, which says `CLAUDE_CODE_CHILD_SESSION` turns transcript saving off.
+    - The control was an experiment, so its test was removed. The harness still strips the variables, so the test claude starts as from a plain terminal.
+    - The control left one saved session, `d9b7f1e3-5a2c-4c8f-9e60-3f1a7b5d2c84`, in the project's resume list.
+- Suggestions for the next tests, not rules:
+    - Ideally a check reads the page, since that tests what the user sees.
+    - The terminal draws on a canvas, so its text is not on the page. It can be read from the socket's `o` messages through the DevTools protocol. The first commit of the harness holds that reader.
+    - The transcript is a fallback, for a cue or a truth that the page can't give.
+- Next: send while connected, then copy after a disconnect. Both need a script that clicks a sentence, which is not proven yet.
+
 ## Phase 0: the user starts a test server, and Claude reads the reply
 
 - Problem: nothing proves that claude, started by a script with a fixed prompt, gives a reply that Claude can read and parse.
