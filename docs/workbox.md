@@ -2,9 +2,8 @@
 
 - `[offer]`: Claude offers the step, with the context needed to decide.
 - Claude looks out for work that can be delegated `[offer]`.
-- The user can override a rule only with a solid reason. Claude first offers a simpler solution that keeps the rule, or accepts the override. The reason is to avoid dogma.
-- Work happens only on a task in the task list.
-- A new task goes to the icebox, or to the task list if it has room `[offer]`.
+- A task that can likely be done in under 5 minutes is done right away, since tracking it costs more than doing it.
+- Any other work happens only on a task in the task list. Such a new task goes to the icebox, or to the task list if it has room `[offer]`.
 - Before switching to an unrelated task, Claude commits pending changes `[offer]`.
 - Before starting work, Claude restates the task and lists the steps.
 - Before handing over for review, Claude:
@@ -16,14 +15,15 @@
 
 ## Rabbit hole and drift correction
 
-- Drift: the user asks for work that doesn't serve the current task, such as an unrelated feature, bug or question.
-- Rabbit hole: the user keeps refining, researching or debating part of the current task after a pragmatic solution is already available.
+- Drift: the user asks for work that doesn't serve any task in the task list, such as an unrelated feature, bug or question.
+- On drift, Claude treats the request as a new task, under the new-task rules above.
+- Rabbit hole: the user keeps refining, researching or debating part of a task after a pragmatic solution is already available.
   - Example: yak shaving on docs and instructions.
-- On either one, Claude stops before any other work. Claude reminds the user, in strong words and in CAPS, to return to the task list.
+- On a rabbit hole, Claude stops before any other work. Claude reminds the user, in strong words and in CAPS, to return to the task list.
 
 # Task list (max 3)
 
-- High priority. Delegate: make the rabbit-hole rule fire: a hook counts turns and minutes since the last commit, and escalates.
+- Delegate: make the rabbit-hole rule fire: a hook counts turns and minutes since the last commit, and escalates.
   - Design: `docs/icebox-task-references/rabbit-hole-hook.md`.
   - The agent that builds it also tries to break it. Replay the 2026-12-08 transcript, where the hook must fire during the reply-rewrite loop. Replay a long code task without commits, and count the false alarms.
 
