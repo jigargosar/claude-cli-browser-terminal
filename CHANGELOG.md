@@ -4,6 +4,15 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.1.24] - 2026-12-09
+### Changed
+- The disconnect message no longer says to restart the server when a reload alone is enough.
+- File links in Claude's replies are a few words inside the sentence, never a whole sentence or quote.
+- Claude's replies link every file and task they mention, give back-to-back lines one range, and number their lists.
+- Claude's replies are self-contained. Each one carries quoted content inline instead of pointing to an earlier
+  message.
+
 ### Fixed
 - Comments no longer vanish when a message is sent from the terminal before them. While comments are pending, the
   new turn joins the page below the commented one, and the label shows the range, such as "Turns 5–6 of 12".
@@ -11,12 +20,6 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
   the Send button becomes Copy, which puts the message on the clipboard to paste once reconnected.
 - A message of an unknown type between the page and the server now shows in the red error banner. Before, it was
   ignored silently.
-### Changed
-- The disconnect message no longer says to restart the server when a reload alone is enough.
-- File links in Claude's replies are a few words inside the sentence, never a whole sentence or quote.
-- Claude's replies link every file and task they mention, give back-to-back lines one range, and number their lists.
-- Claude's replies are self-contained. Each one carries quoted content inline instead of pointing to an earlier
-  message.
 
 ## [0.1.23] - 2026-12-06
 ### Changed
@@ -124,7 +127,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - The terminal font is Atkinson Hyperlegible Mono at weight 300, with bold at 500. The font ships inside the package.
 - Links in a reply show as plain text, so a click can no longer leave the page and lose the comments.
 
-[Unreleased]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.23...HEAD
+[Unreleased]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.24...HEAD
+[0.1.24]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.23...v0.1.24
 [0.1.23]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.22...v0.1.23
 [0.1.22]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.21...v0.1.22
 [0.1.21]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.20...v0.1.21
