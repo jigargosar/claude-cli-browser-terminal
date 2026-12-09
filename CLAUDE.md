@@ -61,7 +61,7 @@ Run the following steps in order. If a step fails or can't run in order, stop an
 
 1. Read commits since the last release tag.
    - Git history permission override: only back to the last release tag.
-2. Among them, find those that need a changelog entry.
+2. Among them, find those that need an entry, per [Changelog](#changelog).
 3. Of those, find the ones without an entry.
 4. Write their entries.
 5. Commit the entries after the user acknowledges them.

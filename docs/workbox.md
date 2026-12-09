@@ -8,9 +8,9 @@
 - Before starting work, Claude restates the task and lists the steps.
 - Before handing over for review, Claude:
   - tests and reviews the change.
-  - writes the changelog entries the change needs.
+  - writes the changelog entries the change needs, per [Changelog](../CLAUDE.md#changelog).
   - lists manual test steps, only for what it can't test itself.
-- When the task passes the user's review, Claude deletes the task and commits the change with its changelog entry `[offer]`.
+- When the task passes the user's review, Claude deletes the task and commits the change with its changelog entries `[offer]`.
 - An incomplete task is never deleted. It moves to the icebox, so it is never lost.
 
 ## Rabbit hole and drift correction
