@@ -1,48 +1,30 @@
 # Automated page tests
 
-- Status: a plan, written on 2026-12-09, not yet reviewed by the user.
-- Goal: `pnpm test:page` drives the real page against the real server, with a stand-in for claude.
-    - It costs nothing and needs no approval, unlike `pnpm test`, which starts a real claude session.
-- `puppeteer-core` is already a dependency. It drives Chrome over CDP.
+- Problem: a page fix is checked only by hand.
+- Solution: `pnpm test:page` drives the real page, the real server and a real claude through `puppeteer-core`.
+- One phase at a time. Every decision in a phase needs the user's approval.
 
-## Steps
+## Phase 1: one reply reaches the page
 
-1. Server: one environment variable, `CC_WEB_CLAUDE_STAND_IN`, holds a script path.
-    - When it is set, `startClaude` in `server.mjs` spawns node with that script in place of `claude.exe`.
-    - This is the only change to the server.
-2. Stand-in script.
-    - It writes a transcript to a temp folder.
-    - It posts `SessionStart` with that path to `CC_WEB_SESSION_URL`, with the same body as `hookScript` in `server.mjs`.
-    - It logs every byte it receives to a file, so a test can read what the page sent.
-3. Fixture transcript: three hand-written lines, a prompt, a reply and a turn end.
-    - The shapes are the ones `knownItemsOf` in `server.mjs` reads.
-    - Hand-written, so no real transcript enters the repo.
-4. Harness.
-    - It starts the server with `CC_WEB_NO_OPEN=1` in a temp folder, so the project's `.ccw-cache` stays untouched.
-    - It launches Chrome through `puppeteer-core` with `channel: "chrome"`.
-    - It grants the clipboard permissions to the page's origin.
-5. Test, send while connected: comment a sentence and click Send.
-    - The stand-in's log holds the message and the Enter. The Send button is hidden.
-6. Test, copy after a disconnect: comment a sentence and kill the server.
-    - The button reads "Copy 1 comment · Alt+Enter".
-    - A click fills the clipboard with the message, and the comment stays on the page.
-7. Test, unknown message type: a plain `ws` client sends `{"t":"zz"}`.
-    - It gets an `error` message back, and the socket stays open.
-    - No browser is needed. Claude never starts, since only an `r` message starts it.
-8. Scripts: `test:page` with its `test:page:about` entry in `package.json`.
-    - The tests live in a folder of their own, since `test:unit` runs everything under `test/`.
-    - `test:page` runs `vite build` first, as `pnpm test` does.
-
-## Not verified
-
-- node-pty running node as the stand-in on Windows.
-- Chrome sits where `channel: "chrome"` looks. `executablePath` is the fallback.
-
-## From the puppeteer 25.14.0 docs
-
-- With `puppeteer-core`, `launch` needs `executablePath` or `channel`.
-- The clipboard needs a permission grant. `overridePermissions` is marked obsolete in favor of `setPermission`.
-
-## Delegation
-
-- Steps 2 to 7 can go to an agent, with Claude reviewing the result.
+- Problem: nothing proves that a test can start ccw, prompt claude, and see the reply in the reply pane.
+- Solution: one test, in a visible Chrome, slowed down so the user can watch.
+    1. Start `node server.mjs --model haiku --effort low --session-id <uuid>` with `CC_WEB_NO_OPEN=1` and a fixed port(whic how, dont write crap plan)
+    2. Launch Chrome with `headless: false` and `slowMo: 250`, and open the page.
+    3. Click the terminal, type the prompt, press Enter.
+    4. Wait for the reply pane to show the expected text.
+- Waiting: only `puppeteer-core`'s own waiting, such as `waitForSelector`, on elements marked with `data-testid`. No sleeps.
+- Prompt, one line: `Test. <instruction>Output exactly the content of the output tag. No other text. No tools.</instruction> <output>Alpha one is here. Beta two is here.</output>` (what bs, hear? explain)
+    - The test compares the reply pane's text with the content of `<output>`.
+    - The prompt starts with a plain word, since the server hides a prompt that starts with `<`.
+- Session id: (save file??) claude saves every session as a file, and `/resume` lists them all. An explicit id tells the test's session apart from the user's.
+- Done when: one run passes while the user watches. No further runs before that.
+- Open problems:
+    - The global rules say a session started from inside another claude session writes no transcript file. The reply pane reads only that file.
+    - No element on the page tells when claude is ready for typing.
+    - Not verified: what claude does when the session id already exists.
+- Choices by Claude, not yet approved by the user:
+    - `data-testid` on the terminal and the reply, a small change to `web/index.html`.
+    - The prompt's structure.
+    - Port 7683 for the test server, since the `test` script uses 7682.
+    - `slowMo: 250`, the value from puppeteer's own example.
+    - One fixed UUID kept in the test file, against a new UUID on every run.
