@@ -298,8 +298,9 @@ export const clear = () => {
   render();
 };
 
-// The socket has closed, so a send would be dropped. The comments stay, and Send becomes Copy: the reload that
-// reconnects loses them, so the message goes to the clipboard, to paste into the terminal afterwards.
+// The socket has closed, so a send would be dropped. The comments stay, and Send becomes Copy. Only a reload
+// reconnects, or a new tab when the server restarts on a new port, and both lose the comments. So the message goes to
+// the clipboard, to paste into the terminal afterwards.
 export const setDisconnected = () => {
   disconnected = true;
   render();
@@ -311,7 +312,7 @@ const sendAll = async () => {
   if (readOnly || comments.length === 0) return;
   if (disconnected) {
     await navigator.clipboard.writeText(message());
-    submit.textContent = "Copied · reload, then paste";
+    submit.textContent = "Copied · paste once reconnected";
     return;
   }
   send(message());

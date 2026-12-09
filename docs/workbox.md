@@ -26,7 +26,7 @@
 - Socket drops sends silently: `send` in `web/socket.js` skips a message while the socket isn't open.
   - Done, not tested in a browser: after a disconnect the comments stay, and Send becomes Copy.
   - Done, not tested in a browser: an unknown message type shows in the red error banner, from the page and from the server.
-  - Pending: the manual test. Add a comment, stop the server, click "Copy 1 comment", restart, reload and paste.
+  - Pending: the manual test. Add a comment, stop the server, click "Copy 1 comment", start the server again, and paste in the new tab.
   - Pending: automated page tests. The plan, not yet reviewed by the user: `docs/icebox-task-references/automated-page-tests.md`.
 - High priority. Delegate: make the rabbit-hole rule fire: a hook counts turns and minutes since the last commit, and escalates.
   - Design: `docs/icebox-task-references/rabbit-hole-hook.md`.
