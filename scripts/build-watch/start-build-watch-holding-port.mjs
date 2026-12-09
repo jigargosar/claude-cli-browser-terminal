@@ -23,4 +23,5 @@ try {
   }
   process.exit(1);
 }
-await build({ build: { watch: {} } });
+// Only the page source in web/ triggers a rebuild, not the bundled libraries in node_modules/.
+await build({ build: { watch: { include: "web/**" } } });
