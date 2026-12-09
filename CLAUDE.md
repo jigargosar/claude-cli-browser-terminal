@@ -27,7 +27,7 @@
 - `docs/writing-sources/`: dated captures, kept as written. Look here for direction when writing a README, `CLAUDE.md`, a pitch or a forum post.
 - `docs/mockups/`: HTML mockups, approved before the page implements them.
 - `docs/vendor-library-documentation/`: downloaded Claude Code docs.
-- `CHANGELOG.md`: the only release notes, no GitHub Release.
+- `CHANGELOG.md`: the only release notes, no GitHub Release. A released section is never modified, not even for a typo.
 - `docs/workbox.md`: what we work on now.
 - `docs/icebox.md`: tasks set aside for later. An entry Claude adds is 3 lines at most.
 
@@ -56,7 +56,7 @@ Run the following steps in order. If a step fails or can't run in order, stop an
 3. Of those, find the ones without a `CHANGELOG.md` `[Unreleased]` entry.
 4. Draft their entries.
 5. Commit the entries after user approval.
-6. Ensure the working tree is clean.
+6. Check that the working tree is clean.
 7. Run `pnpm release`.
 
 # Laws of UX when designing UI

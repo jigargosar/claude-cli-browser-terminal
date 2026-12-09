@@ -8,10 +8,9 @@
 - Before starting work, Claude restates the task and lists the steps.
 - Before handing over for review, Claude:
   - tests and reviews the change.
-  - adds an `[Unreleased]` entry in `CHANGELOG.md` for each change to the code or to user-facing docs, whether or not a user can notice it.
+  - adds an `[Unreleased]` entry in `CHANGELOG.md` for each change to app code or user-facing docs, whether or not a user can notice it.
     - A comment-only change: Claude asks the user whether it gets an entry.
     - Dev tooling, tests and their scripts get no entry.
-    - The rule starts on 2026-12-09. Earlier changes followed the older rule, and get no entries now.
   - lists manual test steps, only for what it can't test itself.
 - When the task passes the user's review, Claude deletes the task and commits the change with its changelog entry `[offer]`.
 - An incomplete task is never deleted. It moves to the icebox, so it is never lost.
