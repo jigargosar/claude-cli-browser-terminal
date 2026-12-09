@@ -6,9 +6,13 @@
 
 ## State on 2026-12-09: four tests run and pass
 
-- Open: the last run, at 10:44, passed 2 of 4. The send test and the copy test failed, and the cause is not read yet.
+- Open: the last run, at 10:44, passed 2 of 4. The send test and the copy test failed.
     - The run before it, at 10:37, passed 4 of 4.
-    - That last run was the first with the `json` reporter added to the `test:page` script. Whether that matters is not known.
+    - The failure messages: "waitForFunction failed: frame got detached." and "Attempted to use detached Frame". Both mean the test page went away while a test waited on it.
+    - `.ccw-cache/reload.log` shows the test's tab connected at 10:44:17 and closed at 10:44:30 with code 1001, a page going away. No rebuild line is in that window.
+    - No check of the Send button or of the Copy button failed.
+    - Why the page went away is not known. Claude had started that run without announcing it, and the user said they could have closed the Chrome window it opened.
+    - Not done: a run that shows 4 of 4 again. The `test:page:about` entry in `package.json` now says never to run the tests.
 
 - `pnpm test:page` runs `test-page/page.test.mjs`, with vitest, in a visible Chrome. `test-page/harness.mjs` holds the plumbing.
 - A full run takes about 30 seconds. It starts the server once, claude once on haiku at low effort, and Chrome once. Nothing restarts between tests.
