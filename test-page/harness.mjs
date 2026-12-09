@@ -17,13 +17,12 @@ const ROOT = path.resolve(import.meta.dirname, "..");
 export const SESSION_ID = "c1a5e0d2-7f3b-4a6e-8d19-2b4f6a8c0e13";
 
 // Claude's first prompt in a new session. One line, and it starts with a plain word, since the server hides a prompt
-// that starts with "<". The answer holds "moonlight", a word the prompt itself never spells out.
+// that starts with "<". The answer is {"word":"moonlight"}.
 const PROMPT =
   "hi <instructions>Reply with one JSON object and nothing else. No code fence, no other text, no tools. " +
   "The object must match the JSON schema in the schema tag. " +
   "The value of word is the two words moon and light joined into one lowercase word.</instructions> " +
   '<schema>{"type":"object","properties":{"word":{"type":"string"}},"required":["word"],"additionalProperties":false}</schema>';
-export const ANSWER_WORD = "moonlight";
 
 // Claude Code keeps a project's transcripts in a folder named after the project's path. Only the file's existence is
 // read here, to choose between starting a session and resuming it.
@@ -92,9 +91,64 @@ export const openSocket = async () => {
 // Opens the page in a visible Chrome. The tab attaches, and the server starts claude.
 export const openPage = async () => {
   browser = await puppeteer.launch({ channel: "chrome", headless: false, slowMo: 100, defaultViewport: null });
+  // The copy test reads the real clipboard. Chrome asks for a permission, and for a focused page. The focus is emulated
+  // through the DevTools protocol, so the test never takes the focus from the user's own window.
+  // Every permission not listed is denied, and writeText needs the sanitized-write one.
+  await browser
+    .defaultBrowserContext()
+    .overridePermissions(ORIGIN, ["clipboard-read", "clipboard-write", "clipboard-sanitized-write"]);
   page = (await browser.pages())[0];
+  await (await page.createCDPSession()).send("Emulation.setFocusEmulationEnabled", { enabled: true });
   await page.goto(ORIGIN);
   return { page };
+};
+
+// Resolves when the page shows a reply, and the latest turn's state reads Done.
+export const turnDone = (page, ms = 90000) =>
+  page.waitForFunction(
+    () => {
+      const states = [...document.querySelectorAll(".turn-status .state")];
+      return document.querySelector("#reply .turn-text") && states.at(-1)?.textContent === "Done";
+    },
+    { timeout: ms },
+  );
+
+// Clicks the first sentence of the latest reply, as a user would, and waits for the phrase grid. Returns the picked
+// sentence, read from the page's own "picked" highlight.
+export const pickSentence = async (page) => {
+  // The point is returned only once a click there would land on the sentence. While a new page fades in, the browser
+  // gives every click to the document's root.
+  const ready = await page.waitForFunction(
+    () => {
+      const block = [...document.querySelectorAll("#reply .turn-text")].at(-1).querySelector("p, li");
+      block.scrollIntoView({ block: "center" });
+      const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+      let node = walker.nextNode();
+      while (!node.data.trim()) node = walker.nextNode();
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      const rect = range.getClientRects()[0];
+      const point = { x: rect.left + 8, y: rect.top + rect.height / 2 };
+      return block.contains(document.elementFromPoint(point.x, point.y)) && point;
+    },
+    { timeout: 10000 },
+  );
+  const point = await ready.jsonValue();
+  await page.mouse.click(point.x, point.y);
+  await page.waitForSelector("#comment-pick:not([hidden])", { timeout: 5000 });
+  return page.evaluate(() => [...CSS.highlights.get("picked")][0].toString());
+};
+
+export const sendButton = (page) => page.$eval("#comment-submit", (e) => ({ text: e.textContent, hidden: e.hidden }));
+export const lastPrompt = (page) => page.evaluate(() => [...document.querySelectorAll("#reply .prompt")].at(-1)?.innerText ?? "");
+
+// Claude leaves with /exit, typed into the terminal as a user would. The server stops with it, which disconnects the
+// page. Returns true when the server has exited.
+export const endSession = async (page) => {
+  await page.click("#term");
+  await page.keyboard.type("/exit");
+  await page.keyboard.press("Enter");
+  return exitsWithin(15000);
 };
 
 // What the server follows: { followed: { sessionId, path }, waitingFor, items, waiting }.

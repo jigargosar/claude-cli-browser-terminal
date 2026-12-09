@@ -4,12 +4,22 @@
 - Solution: `pnpm test:page` drives the real page, the real server and a real claude through `puppeteer-core`.
 - One phase at a time. Every decision in a phase needs the user's approval.
 
-## State on 2026-12-09: two tests run and pass
+## State on 2026-12-09: four tests run and pass
 
-- `pnpm test:page` runs the tests in `test-page/`, with vitest, in a visible Chrome. `test-page/harness.mjs` holds the plumbing.
-- Test "the server reports an unknown message type and keeps the socket open": no claude, no Chrome. Passed.
-- Test "claude's reply reaches the reply pane": the real server, claude on haiku at low effort, and the page. Passed on a new session, and again on the resumed session.
-- What the runs showed:
+- `pnpm test:page` runs `test-page/page.test.mjs`, with vitest, in a visible Chrome. `test-page/harness.mjs` holds the plumbing.
+- A full run takes about a minute, and starts claude three times on haiku at low effort, always resuming the one session.
+- Test "the server reports an unknown message type and keeps the socket open": no claude, no Chrome.
+- Test "claude's reply reaches the reply pane": the reply pane shows a finished reply, and the server follows the test's session id.
+- Test "a comment sent from the page reaches claude as a prompt": a click on a sentence, the "Explain" phrase, then Send. The new prompt on the page quotes the sentence and holds "explain".
+- Test "after a disconnect, the Send button becomes Copy and the comment stays": a comment, then `/exit` in the terminal, which stops the server. The button reads "Copy 1 comment · Alt+Enter", a click fills the clipboard, and the button stays.
+- What writing the last two tests showed:
+    - A click made while a new page fades in lands on nothing. The harness waits until a click at the sentence would hit the sentence.
+    - Chrome under puppeteer denies every permission that is not granted. `writeText` needs `clipboard-sanitized-write`. Without it the page showed its red error banner and kept the comment.
+    - The copy test writes to the real clipboard, so a run replaces what the user had copied.
+    - The page's focus is emulated through the DevTools protocol, so a run does not take the focus from the user's window.
+    - The session grows by one turn per run, since the send test sends a real comment. No test relies on a reply's wording.
+    - Not done: the copy test was never seen failing against a page without the fix.
+- What the first runs showed:
     - A claude started by a test from inside Claude Code does save its transcript, and its reply reaches the page.
     - One session id serves every run. The first start uses `--session-id` with a first prompt, and later starts use `--resume`.
     - Cleanup after each test types `/exit` into the test terminal. The server stops by itself, and no process is left over.
@@ -22,7 +32,6 @@
     - Ideally a check reads the page, since that tests what the user sees.
     - The terminal draws on a canvas, so its text is not on the page. It can be read from the socket's `o` messages through the DevTools protocol. The first commit of the harness holds that reader.
     - The transcript is a fallback, for a cue or a truth that the page can't give.
-- Next: send while connected, then copy after a disconnect. Both need a script that clicks a sentence, which is not proven yet.
 
 ## Phase 0: the user starts a test server, and Claude reads the reply
 
