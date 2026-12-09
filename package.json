@@ -31,7 +31,7 @@
     "test:about": "echo starts a real claude session. Never run it without approval from the user. Offer it when a plan would gain from it.",
     "test:unit": "vitest run --root . --dir test",
     "test:page:about": "echo Drives the real page and server with a real claude on haiku, in a visible Chrome. Each run starts claude sessions. Never run it without approval from the user.",
-    "test:page": "vitest run --root . --dir test-page --reporter=verbose",
+    "test:page": "vitest run --root . --dir test-page --reporter=verbose --reporter=json --outputFile.json=.vitest/page-tests.json",
     "test": "vite build && cross-env CC_WEB_PORT=7682 node server.mjs --model haiku",
     "preversion": "kacl prerelease",
     "version": "kacl release && node scripts/readme-version.mjs && pnpm pack --pack-destination published-versions && git add CHANGELOG.md README.md published-versions"

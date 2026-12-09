@@ -69,3 +69,4 @@
     - Related: the icebox entry on manual testing in two worktrees, where the fixed build-watch port allows one `pnpm watch`.
 - Review `pnpm watch`: does it rebuild on changes outside `web/`, such as docs, so the page reloads for no reason?
     - Known: the server tells the tab to reload only when `dist/index.html` changes. Not read: what triggers a rebuild.
+- Conflict: instructions pull apart, and Claude picks a side unseen. Idea: a skill that shows what drove a reply. Context: `docs/icebox-task-references/conflict.md`.

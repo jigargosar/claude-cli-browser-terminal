@@ -4,6 +4,7 @@ node_modules
 .claude/settings.local.json
 .claude/worktrees/
 dist
+.vitest
 
 .misc
 *.local.md
