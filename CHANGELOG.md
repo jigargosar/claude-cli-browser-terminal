@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - The disconnect message no longer says to restart the server when a reload alone is enough.
 - File links in Claude's replies are a few words inside the sentence, never a whole sentence or quote.
 - Claude's replies link every file and task they mention, give back-to-back lines one range, and number their lists.
+- Claude's replies are self-contained. Each one carries quoted content inline instead of pointing to an earlier
+  message.
 
 ## [0.1.23] - 2026-12-06
 ### Changed
