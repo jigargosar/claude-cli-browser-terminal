@@ -51,7 +51,7 @@ Release only on user request.
 Run the following steps in order. If a step fails or can't run in order, stop and report.
 
 1. Read commits since the last release tag.
-   - This step may read git history.
+   - Git history permission override: only back to the last release tag.
 2. Among them, find those that change app code or user-facing docs.
 3. Of those, find the ones without a `CHANGELOG.md` `[Unreleased]` entry.
 4. Draft their entries.
