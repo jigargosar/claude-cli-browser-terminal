@@ -46,8 +46,12 @@
 
 # Releases
 
-- `pnpm release` commits, tags and pushes. Run it only when the user asks.
-- Before a release, check that every commit since the last release tag that needs a changelog entry has one.
+- A release runs these steps in order. Claude never skips a step or starts from the middle, unless it asks the user in ALL CAPS and gets a yes.
+    1. The user asks for a release.
+    2. Claude finds the last release tag. Git history is allowed in steps 2 to 4 only.
+    3. Claude lists the commits since that tag that change code or user-facing docs. Commits before 2026-12-09, and dev tooling, tests and their scripts, don't count.
+    4. Claude checks that each listed commit also changes `CHANGELOG.md`. On a miss, Claude stops and shows the user the commit.
+    5. Claude runs `pnpm release`. It builds, commits, tags and pushes.
 
 # Laws of UX when designing UI
 
