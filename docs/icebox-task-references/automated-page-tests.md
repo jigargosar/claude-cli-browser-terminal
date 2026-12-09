@@ -6,6 +6,10 @@
 
 ## State on 2026-12-09: four tests run and pass
 
+- Open: the last run, at 10:44, passed 2 of 4. The send test and the copy test failed, and the cause is not read yet.
+    - The run before it, at 10:37, passed 4 of 4.
+    - That last run was the first with the `json` reporter added to the `test:page` script. Whether that matters is not known.
+
 - `pnpm test:page` runs `test-page/page.test.mjs`, with vitest, in a visible Chrome. `test-page/harness.mjs` holds the plumbing.
 - A full run takes about 30 seconds. It starts the server once, claude once on haiku at low effort, and Chrome once. Nothing restarts between tests.
 - The tests run in order in that one session. The copy test is last, since its disconnect is claude leaving with `/exit`, which stops the server.
