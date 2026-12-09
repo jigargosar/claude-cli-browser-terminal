@@ -23,19 +23,14 @@
 
 # Task list (max 3)
 
-- Socket drops sends silently: `send` in `web/socket.js` skips a message while the socket isn't open.
-  - Done, not tested in a browser: after a disconnect the comments stay, and Send becomes Copy.
-  - Done, not tested in a browser: an unknown message type shows in the red error banner, from the page and from the server.
-  - Done by the user on 2026-12-09: the manual test of the Copy button.
-  - Done: `pnpm test:page` passes four tests: the unknown message type, a reply reaching the page, send while connected, and copy after a disconnect.
-  - State and findings: `docs/icebox-task-references/automated-page-tests.md`.
-  - Pending: the user's review of the task.
 - High priority. Delegate: make the rabbit-hole rule fire: a hook counts turns and minutes since the last commit, and escalates.
   - Design: `docs/icebox-task-references/rabbit-hole-hook.md`.
   - The agent that builds it also tries to break it. Replay the 2026-12-08 transcript, where the hook must fire during the reply-rewrite loop. Replay a long code task without commits, and count the false alarms.
 
 # Done, recent (an experiment: recent work stays in view)
 
+- 2026-12-09 Socket drops sends silently: after a disconnect the comments stay, and Send becomes Copy. An unknown message type shows in the red error banner.
+  - Page tests and their findings: `docs/icebox-task-references/automated-page-tests.md`. Their open item is in the icebox.
 - 2026-12-08 Data loss: pending comments are no longer lost when a message is sent from the terminal. The new turn joins the page below them.
   - Design and findings: `docs/icebox-task-references/comment-delivery.md`. The rest of that work is in the icebox.
 - 2026-12-08 Workbox rules: the rules now follow a task's life, with confirmation steps marked `[offer]`. The remaining parts went to the icebox, and the clashes to the Rules not in effect task.
