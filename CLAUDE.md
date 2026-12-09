@@ -44,10 +44,12 @@
 - Before deleting anything, or any change that can't be undone, ask the user in ALL CAPS and wait. Git can't undo changes to a git-ignored file or a file outside the repo.
 - The server does not hot reload. A change to `server.mjs` or `follow-jsonl.mjs` needs a restart, which also ends the claude session. Ask the user to restart.
 
-# Releases
+# Release steps
 
-- `pnpm release` commits, tags and pushes. Run it only when the user asks.
-- Before a release, check that every commit since the last release tag that needs a changelog entry has one.
+- Release only when the user asks for a release.
+- That request also permits reading the git history since the last release tag.
+- First, check that each commit since the last release tag has the changelog entry it needs. If one is missing, list the commit, draft the entry, and wait for the user's approval.
+- Then run `pnpm release`. It commits, tags and pushes.
 
 # Laws of UX when designing UI
 
