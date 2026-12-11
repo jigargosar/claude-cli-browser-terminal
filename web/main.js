@@ -160,10 +160,14 @@ document.addEventListener("focusout", () =>
   }),
 );
 
-// Session overlay, mock: a fixed name for now. The real name comes from the transcript later.
-const SESSION_NAME_MOCK = "Mock session · claude-cli-browser-terminal";
+// Session overlay: the session's name. The /rename name, else Claude Code's automatic title. Both are transcript lines
+// the page gets as raw items, "custom-title" with customTitle and "ai-title" with aiTitle.
 const sessionOverlay = document.getElementById("session-overlay");
-sessionOverlay.textContent = SESSION_NAME_MOCK;
+const titleOf = (type, field) => {
+  const line = items.findLast((i) => i.kind === "raw" && i.type === type);
+  return line && JSON.parse(line.json)[field];
+};
+const sessionName = () => titleOf("custom-title", "customTitle") ?? titleOf("ai-title", "aiTitle") ?? "Unnamed session";
 let sessionOverlayTimer = null;
 // It shows only on a switch from another ccw session. Each session has its own localhost port, and a cookie is shared
 // across ports (RFC 6265, section 8.5), so the cookie holds the port of the last ccw window focused. A desktop switch, or
@@ -180,6 +184,7 @@ markSession();
 window.addEventListener("blur", markSession);
 window.addEventListener("focus", () => {
   if (lastSession() !== thisSession) {
+    sessionOverlay.textContent = sessionName();
     sessionOverlay.classList.add("show");
     clearTimeout(sessionOverlayTimer);
     sessionOverlayTimer = setTimeout(() => sessionOverlay.classList.remove("show"), 1200);
