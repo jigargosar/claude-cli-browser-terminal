@@ -1,5 +1,9 @@
 # Icebox
 
+- Critical, easy-to-miss parts of a reply stand out at once, so the eye can't pass over them. Example: "from memory" or "unverified" went unnoticed before a recommendation.
+    - Related: the CAPS warnings in red entry below.
+- Banner time is taken only when a prompt is sent, so Claude's work time in a long turn never shows. Count it too.
+    - Unverified idea: a `PostToolUse` hook adds the updated banner mid-turn, or a `Stop` hook logs the time a reply ends.
 - Banner shown twice in one response when a task starts: the opening rule and the task start rule both fire in `docs/workbox.md`.
     - Proposed: "Claude opens every reply with that banner, as given, unless the same response already showed it."
 - Every session in the same project gets the same task banner, which is too obtrusive. Figure out a solution.
@@ -17,7 +21,6 @@
 - Code blocks in the reply pane are hard to read, because of poor CSS.
     - Fix: placement and icons of code block
     - Fix: Poor syntax hilighting.
-- Resize the panes to their min or max by keyboard.
 - Navigate the reply page's sections easily by keyboard. First identify which sections to cover.
 - The file peek (`web/refs.js`) is very hard to read for markdown documents. Figure out what might help.
     - The user: improve the peek's rendering in general. It is absolutely unreadable.
@@ -49,9 +52,10 @@
 - Comment traversal: a next control jumps from one comment to the next across the page.
 - Comment list: the bottom of the page links to every comment.
 - The comment box size fix was lost in a revert. Redo it.
-- Kitchen-sink event logger: a mod plus every hook, logging every event to a file, in an isolated session, not ccw.
-    - Learn what mods can see and control: dialog open, UI state, full prompts. Feeds the misfire and comment delivery
-      work. Mods docs: `docs/reference/mods-*.md`.
+- Kitchen-sink mod log, in a worktree: a mod logs every event, with full information, to a file. Why: figure out what is available, and how it compares to the transcript file.
+    - References: `docs/reference/mods-*.md`, and the newer mods and hooks pages in `docs/vendor-library-documentation/claude-code-docs-2026-11-10/pages/`.
+- Parked: Detect the current mode, and whether the input box is visible. Waits on the kitchen-sink mod log above.
+    - Found: the terminal's last lines show the `❯` prompt and the mode line, such as "⏵⏵ auto mode on (shift+tab to cycle)". Hook input has `permission_mode`, updated only when a hook fires.
 - Privacy: transcript excerpts and results kept in the project are committed and pushed with it.
     - Example: the transcript evidence in `docs/icebox-task-references/comment-delivery.md`.
 - Show Claude's CAPS warnings, such as an ask before an irreversible change, in red in the reply pane.

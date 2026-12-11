@@ -52,10 +52,11 @@
 
 # Task slot
 
-idle since: 2026-12-11 11:25
+idle since: 2026-12-11 12:49
 
 # Done, recent (an experiment: recent work stays in view)
 
+- 2026-12-11 Pane sizes by keyboard: P in the reply pane moves the divider back and forth through 20%, 50% and 80%. Both panes can shrink to 10% of the window.
 - 2026-12-11 Fix auto mode push seriousness: the global `CLAUDE.md` says never push unless the user's message says push or cnp, and every push uses `--follow-tags`. Auto mode's classifier reads that file.
 - 2026-12-11 Stop at time-up: Claude stops all work at time-up and gives short hints. The workflow can be frozen. Everything is a task.
 - 2026-12-11 Finish banner: the time reads like "2hrs 10m left", and the bold task sits on its own line between two dividers.

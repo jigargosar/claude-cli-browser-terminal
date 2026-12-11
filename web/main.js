@@ -11,7 +11,7 @@ import { tabbable } from "tabbable";
 
 const status = document.getElementById("reply-status");
 
-initDivider({ onDragEnd: terminal.refit });
+const divider = initDivider({ onDragEnd: terminal.refit });
 
 // The conversation as the server read it from claude's transcript. Views are functions of this list.
 let items = [];
@@ -71,6 +71,7 @@ settings.onSave(server.saveSettings);
 // Comments go to claude as one pasted message, then Enter, as if typed in the terminal. Focus stays where it is: the
 // reply pane is where reading and commenting go on.
 comments.init({
+  cycleDivider: divider.cycle,
   send: (text) => {
     terminal.paste(text);
     server.input("\r");
