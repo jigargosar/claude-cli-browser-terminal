@@ -23,6 +23,8 @@
     - Seen 2026-12-11 13:40: "19m left" above "Closed and committed, not pushed", then again above "Today nothing on the page names the session".
     - Trigger, from Claude's own replies today: a turn that starts a task and also runs tools. The task start rule puts the current task in the text before the first tool call, and the opening rule puts it again in the final text. Seen at 11:41, 12:18 and 13:40. Turns without text before a tool call showed it once.
     - Possible fix: one current task banner per turn, in its first text only. Not checked: how the reply page joins a turn's texts.
+- The current task banner wastes vertical space on the reply page: each queued task is its own paragraph with a wide gap, and the dividers add more.
+    - Seen 2026-12-11 19:43: three queued tasks and the dividers took about a third of the pane's height.
 - Every session in the same project gets the same current task banner, which is too obtrusive. Figure out a solution.
     - The current task banner comes from the UserPromptSubmit hook `.claude/hooks/task-banner.local.mjs`, registered in `.claude/settings.local.json`. It runs in every Claude session in this repo.
     - Per-session task tracking: each session should have its own task and clock. Today every session shares one task slot, and its clock counts time away, even with no session open, as over.
