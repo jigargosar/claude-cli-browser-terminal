@@ -114,3 +114,29 @@
     - Design: `docs/icebox-task-references/rabbit-hole-hook.md`. Overlaps the task timer in the workbox.
     - Builder tries to break it: replay the 2026-12-08 reply-rewrite loop, count false alarms on a long code task.
 - Organize personal files.
+- Parked: Output style trial: make the basic reply rules stick.
+  - start: 2026-12-11 19:46
+  - budget: 20m
+  - Merged, parked on 2026-12-11: One single reply rule, taken from live examples, as one line in an output style file.
+    - start: 2026-12-11 21:22
+    - budget: 10m
+    - Next time: start from recorded examples, such as `docs/icebox-task-references/communication-gap.md`, not from rules Claude writes.
+  - Problem first: the rules in the system prompt at session start don't take effect. Try A, B, C. A is an output style. B and C aren't chosen yet.
+  - Basic rules to start with: numbering, headings, one sentence per line, no paragraphs, inline links.
+  - Continuous: every reply-format problem goes here, and the output style grows from it.
+  - The user's 15 session rules: `docs/icebox-task-references/session-rules-2026-12-11.md`.
+  - Rules Claude collected from five sources, not yet chosen by the user: `docs/icebox-task-references/reply-rules.md`.
+  - Merged from the queue: Recover the reply format: no paragraphs, short sentences, numbered bullets.
+  - Brought in from the icebox: An output style that makes Claude's replies understood the first time.
+    - Why: unclear replies make the user repeat the same correction again and again. That delays everything, and it is the most severe problem.
+  - The user never wants "Lead with the result". The active Concise output style says it, so the two clash.
+  - Any rule list must be approved by the user before it is written anywhere.
+  - Reply problems the user named on 2026-12-11:
+    - Claude's replies mix facts, opinions, inferences and corrections in one neutral tone, so the user can't tell them apart.
+    - Linking doesn't work well.
+    - Sentences: at most two clauses that support each other, and a sentence of limited length.
+    - Numbering is inconsistent: sometimes numbered, sometimes not.
+    - The current task is sometimes missing from a reply.
+    - Replies are too long and explanatory. The user could read one sentence per item.
+    - Claude spoke on the user's behalf and guessed what the user wanted. The user asked never to do that.
+    - Claude called a file "your session rules" although Claude wrote it and the user never reviewed it.
