@@ -55,7 +55,6 @@ idle since: 2026-12-11 10:46
 # Done, recent (an experiment: recent work stays in view)
 
 - 2026-12-11 Stop at time-up: Claude stops all work at time-up and gives short hints. The workflow can be frozen. Everything is a task.
-
 - 2026-12-11 Finish banner: the time reads like "2hrs 10m left", and the bold task sits on its own line between two dividers.
 - 2026-12-11 Banner grabs attention in the reply: one emoji, the time left with no space, the whole banner in capitals, as a heading.
 - 2026-12-11 Task timer: the workbox holds one task, and a local hook opens every reply with a banner of the task and its time left.
