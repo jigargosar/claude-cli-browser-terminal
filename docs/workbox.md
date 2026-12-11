@@ -74,7 +74,7 @@
 
 # Task slot
 
-idle since: 2026-12-11 14:59
+idle since: 2026-12-11 15:35
 
 # Done, recent (an experiment: recent work stays in view)
 
