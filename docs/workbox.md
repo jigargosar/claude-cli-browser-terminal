@@ -3,27 +3,28 @@
 - `[offer]`: Claude offers the step, with the context needed to decide.
 - Claude looks out for work that can be delegated `[offer]`.
 - A task that can likely be done in under 5 minutes is done right away, since tracking it costs more than doing it.
-- Any other work happens only on a task in the task list. Such a new task goes to the icebox, or to the task list if it has room `[offer]`.
+- Meta work, on the workflow itself, is done right away, with no task.
+- Any other work happens only on the task in the task slot. Such a new task goes to the icebox, or to the task slot if it is empty `[offer]`.
 - Before switching to an unrelated task, Claude commits pending changes `[offer]`.
 - Before starting work, Claude restates the task and lists the steps.
 - Before handing over for review, Claude:
   - tests and reviews the change.
   - writes the changelog entries the change needs, per [Changelog](../CLAUDE.md#changelog).
   - lists manual test steps, only for what it can't test itself.
-- When the task passes the user's review, Claude deletes the task and commits the change with its changelog entries `[offer]`.
+- When the task passes the user's review, Claude moves it to Done, empties the task slot, and commits the change with its changelog entries `[offer]`.
 - An incomplete task is never deleted. It moves to the icebox, so it is never lost.
 
 ## Rabbit hole and drift correction
 
-- Drift: the user asks for work that doesn't serve any task in the task list, such as an unrelated feature, bug or question.
+- Drift: the user asks for work that doesn't serve the task in the task slot, such as an unrelated feature, bug or question.
 - On drift, Claude treats the request as a new task, under the new-task rules above.
 - Rabbit hole: the user keeps refining, researching or debating part of a task after a pragmatic solution is already available.
   - Example: yak shaving on docs and instructions.
-- On a rabbit hole, Claude stops before any other work. Claude reminds the user, in strong words and in CAPS, to return to the task list.
+- On a rabbit hole, Claude stops before any other work. Claude reminds the user, in strong words and in CAPS, to return to the task in the task slot.
 
 ## Task timer
 
-- The task list holds one task, worded by the user, with a budget set by the user.
+- The task slot holds one task, worded by the user, with a budget set by the user.
 - Its nested lines hold `start: YYYY-MM-DD HH:MM` and `budget: <minutes>m`.
 - A hook adds a `Task banner:` line to every prompt.
 - Claude opens every reply with that banner, as given.
@@ -33,9 +34,9 @@
   - The hint options, such as park or continue, are iterated with the user.
   - To continue, the user says why and sets a new time. Claude reminds that stopping loses nothing, since the progress made stays.
   - Until the user chooses, Claude answers only that question.
-- Everything is a task. No special tasks.
+- Everything else is a task. No special tasks.
 - When a task ends, Claude recommends a next task. The user picks.
-- When Claude empties the task slot, it writes `idle since: YYYY-MM-DD HH:MM` under the Task heading. The banner then counts idle time.
+- When Claude empties the task slot, it writes `idle since: YYYY-MM-DD HH:MM` in the task slot. The banner then counts idle time.
 - Parking moves the whole task entry to the icebox.
 - Every question Claude asks the user carries a recommendation.
 
@@ -48,7 +49,7 @@
 - Update: every workflow change the user makes is recorded in this file at once, with nothing dropped.
 - When the top of this file grows too big, Claude splits it, by judgement.
 
-# Task (max 1)
+# Task slot
 
 idle since: 2026-12-11 10:46
 
@@ -56,7 +57,7 @@ idle since: 2026-12-11 10:46
 
 - 2026-12-11 Stop at time-up: Claude stops all work at time-up and gives short hints. The workflow can be frozen. Everything is a task.
 - 2026-12-11 Finish banner: the time reads like "2hrs 10m left", and the bold task sits on its own line between two dividers.
-- 2026-12-11 Banner grabs attention in the reply: one emoji, the time left with no space, the whole banner in capitals, as a heading.
+- 2026-12-11 Banner grabs attention in the reply: one emoji, the time left with no space, the whole banner in capitals, as a heading. The capitals were dropped later.
 - 2026-12-11 Task timer: the workbox holds one task, and a local hook opens every reply with a banner of the task and its time left.
   - The hook is `.claude/hooks/task-banner.local.mjs`, set in `.claude/settings.local.json`. Every `*.local.*` file is git-ignored.
 
