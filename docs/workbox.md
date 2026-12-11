@@ -94,6 +94,7 @@
 
 # Done, recent (an experiment: recent work stays in view)
 
+- 2026-12-11 Freeze concept removed, and `docs/handoff.md` deleted after its unique items moved to the workbox and the icebox. Commit `4df0595`.
 - 2026-12-11 Header renamed to current task, and to current task banner where that isn't clear.
 - 2026-12-11 Banner renamed to the current task header, in the rules, the icebox and the hook.
 - 2026-12-11 Banner shows the queued tasks under the active one, one per line, in small text.
