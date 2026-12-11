@@ -28,19 +28,33 @@
 - A hook adds a `Task banner:` line to every prompt.
 - Claude opens every reply with that banner, as given.
 - On WRAP UP, Claude finishes the current step and starts no new one.
-- On TIME IS UP, Claude's reply is the evaluation:
-  - the steps taken, split into done and pending.
-  - the rough share of time spent on the task versus other work.
-  - a question to the user: done, extend once, or park.
+- On TIME IS UP, Claude stops all work. The reply is a short evaluation and a few short hint options, with a recommendation. No essay.
+  - The evaluation: done and pending, in one line each.
+  - The hint options, such as park or continue, are iterated with the user.
+  - To continue, the user says why and sets a new time. Claude reminds that stopping loses nothing, since the progress made stays.
+  - Until the user chooses, Claude answers only that question.
+- When a task ends, picking the next one is a task of its own: "Pick next task", 15m. The same time-up rules apply.
 - Parking moves the whole task entry to the icebox.
 - Every question Claude asks the user carries a recommendation.
 
+## Workflow
+
+- Freeze: the user can freeze the workflow. Claude adds a `frozen: YYYY-MM-DD HH:MM` line to the task.
+  - While frozen, the clock stops, no workflow rule applies, and Claude uses its own judgement.
+  - Unfreezing removes the line. The task's start moves later by the frozen time.
+- Update: every workflow change the user makes is recorded in this file at once, with nothing dropped.
+- When the top of this file grows too big, Claude splits it, by judgement.
+
 # Task (max 1)
+
+- At time-up, Claude stops and asks: done, park, or new time.
+  - start: 2026-12-11 10:07
+  - budget: 15m
+  - frozen: 2026-12-11 10:20
 
 # Done, recent (an experiment: recent work stays in view)
 
 - 2026-12-11 Finish banner: the time reads like "2hrs 10m left", and the bold task sits on its own line between two dividers.
-
 - 2026-12-11 Banner grabs attention in the reply: one emoji, the time left with no space, the whole banner in capitals, as a heading.
 - 2026-12-11 Task timer: the workbox holds one task, and a local hook opens every reply with a banner of the task and its time left.
   - The hook is `.claude/hooks/task-banner.local.mjs`, set in `.claude/settings.local.json`. Every `*.local.*` file is git-ignored.

@@ -1,6 +1,14 @@
 # Icebox
 
-- Bug: comments sent to the terminal misfire while a Claude Code dialog is open.
+- Communication gap: replies mixed today's behavior with proposals, used short names across two tasks, and buried the decision.
+    - Turns and the user's replies: `docs/icebox-task-references/communication-gap.md`.
+- Parked: Split no comment loss into small tasks. The three parts below are drafted, their discussion is pending.
+    - Today's comment flow: `docs/icebox-task-references/comment-flow.md`.
+- No comment loss 1 of 3, 20m: live test. Does the `<!-- ccw:ID -->` marker reach the UserPromptSubmit hook's `prompt` intact, queued sends included?
+- No comment loss 2 of 3, 45m: send log and receipt. The server logs each comment send by ID, and the hook marks it received.
+- No comment loss 3 of 3, 30m: sent comments stay on the page until their receipt arrives. Unreceived ones can be sent again.
+    - Design for 1 to 3: `docs/icebox-task-references/comment-delivery.md`, section "hooks instead of transcript matching".
+- Misfire prevention, after no comment loss 3, 20m to find how to detect an open dialog: comments sent to the terminal misfire while a Claude Code dialog is open.
     - Potential fix: parse the terminal output, and warn when our assumptions are wrong.
     - Idea: Send is disabled unless a status line in the terminal shows it is safe. The green waiting light covers only blocking dialogs.
 - Code blocks in the reply pane are hard to read, because of poor CSS.
@@ -9,6 +17,7 @@
 - Navigate the reply page's sections easily by keyboard. First identify which sections to cover.
 - The file peek (`web/refs.js`) is very hard to read for markdown documents. Figure out what might help.
     - The user: improve the peek's rendering in general. It is absolutely unreadable.
+- File peek: its header path is navigable, and any file or folder can be opened from it.
 - Manual testing in two worktrees at once. The build-watch port 7689 is fixed, so only one `pnpm watch` runs.
     - A worktree's `pnpm ccw` passes the start check on another folder's watch, then serves its own unbuilt `dist/`.
     - Task: the worktree adds a port override or picks a new port, and the merge handles it. Recommended name:
@@ -32,9 +41,6 @@
     - `resolveRef` in `server.mjs` resolves against `ROOT`, which is `process.cwd()` at server start.
     - Possible fix: follow Claude's current folder. Every hook payload has a `cwd` field, and Claude Code has a
       `CwdChanged` hook. Unchecked: whether `/cd` fires `CwdChanged`.
-- Bug: a click on a reply link with a `~/` path to a file outside the project did nothing. The link was
-  `~/projects/claude-cli-browser-terminal/docs/icebox.md:56-57`, with ccw started in quick-notes-v2. Cause unknown.
-    - The same kind of link worked later, clicked in an earlier reply.
 - Bug: a link outside the project shows mixed bold, when its text holds inline code.
     - Claude sends no bold. Its link text mixes plain words and inline code, such as a link whose text is "its fixed
       `ROOT`".
@@ -42,12 +48,8 @@
     - The `.md code` rule in `web/reader.css` sets `font: 1em var(--sans)`. The `font` shorthand resets the weight to
       normal, so the code parts lose the bold.
     - With ccw started in another project, every link to a ccw file counts as outside, so the bug shows on most links.
-- Bug: the Clawd mascot does not render in the browser terminal.
-    - Try different font families.
 - Color comments in the reply pane to show their state.
 - The comment box size fix was lost in a revert. Redo it.
-- Comments survive a refresh and a misfired send: send log, ID marker, UserPromptSubmit hook.
-    - Design and findings: `docs/icebox-task-references/comment-delivery.md`.
 - Kitchen-sink event logger: a mod plus every hook, logging every event to a file, in an isolated session, not ccw.
     - Learn what mods can see and control: dialog open, UI state, full prompts. Feeds the misfire and comment delivery
       work. Mods docs: `docs/reference/mods-*.md`.
