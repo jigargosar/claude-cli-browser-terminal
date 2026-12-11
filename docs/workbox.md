@@ -84,6 +84,7 @@
   - The user's 15 session rules: `docs/icebox-task-references/session-rules-2026-12-11.md`.
 - Figure out next tasks.
   - budget: 10m
+- Try dimming the pane that doesn't have focus.
 
 # Done, recent (an experiment: recent work stays in view)
 
