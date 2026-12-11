@@ -14,14 +14,14 @@
   - Status: the overlay shows the session name on a switch from another ccw session, but looks too poor to use. Improve it, then enable it and test the hypothesis.
 - Critical, easy-to-miss parts of a reply stand out at once, so the eye can't pass over them. Example: "from memory" or "unverified" went unnoticed before a recommendation.
     - Related: the CAPS warnings in red entry below.
-- The current task header's time is taken only when a prompt is sent, so Claude's work time in a long turn never shows. Count it too.
-    - Unverified idea: a `PostToolUse` hook adds the updated header mid-turn, or a `Stop` hook logs the time a reply ends.
-- Problem: the current task header shows twice in one turn on the reply page.
+- The current task banner's time is taken only when a prompt is sent, so Claude's work time in a long turn never shows. Count it too.
+    - Unverified idea: a `PostToolUse` hook adds the updated current task mid-turn, or a `Stop` hook logs the time a reply ends.
+- Problem: the current task banner shows twice in one turn on the reply page.
     - Seen 2026-12-11 13:40: "19m left" above "Closed and committed, not pushed", then again above "Today nothing on the page names the session".
-    - Trigger, from Claude's own replies today: a turn that starts a task and also runs tools. The task start rule puts the header in the text before the first tool call, and the opening rule puts it again in the final text. Seen at 11:41, 12:18 and 13:40. Turns without text before a tool call showed one header.
-    - Possible fix: one header per turn, in its first text only. Not checked: how the reply page joins a turn's texts.
-- Every session in the same project gets the same current task header, which is too obtrusive. Figure out a solution.
-    - The header comes from the UserPromptSubmit hook `.claude/hooks/task-banner.local.mjs`, registered in `.claude/settings.local.json`. It runs in every Claude session in this repo.
+    - Trigger, from Claude's own replies today: a turn that starts a task and also runs tools. The task start rule puts the current task in the text before the first tool call, and the opening rule puts it again in the final text. Seen at 11:41, 12:18 and 13:40. Turns without text before a tool call showed it once.
+    - Possible fix: one current task banner per turn, in its first text only. Not checked: how the reply page joins a turn's texts.
+- Every session in the same project gets the same current task banner, which is too obtrusive. Figure out a solution.
+    - The current task banner comes from the UserPromptSubmit hook `.claude/hooks/task-banner.local.mjs`, registered in `.claude/settings.local.json`. It runs in every Claude session in this repo.
 - Communication gap: replies mixed today's behavior with proposals, used short names across two tasks, and buried the decision.
     - Turns and the user's replies: `docs/icebox-task-references/communication-gap.md`.
 - Parked: Split no comment loss into small tasks. The two parts below are drafted, their discussion is pending.
