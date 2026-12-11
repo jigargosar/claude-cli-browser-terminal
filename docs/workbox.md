@@ -29,11 +29,12 @@
 - Claude reports a workflow violation only when it is dangerous.
 - The active task's nested lines hold `start: YYYY-MM-DD HH:MM` and `budget: <minutes>m`.
 - A hook adds a `Task banner:` line to every prompt.
-- Banner format, fixed: line 1 is the emoji and the time, left, over or idle. Line 2 is the task in bold. Only the emoji changes.
+- Banner format, fixed: line 1 is the emoji and the time, left, over or idle. Line 2 is the task in bold. The queued tasks follow, one per line, in small text. Only the emoji changes.
 
   ```
   🟢 12m left
   Fix comment loss
+  Make the current session stand out
 
   🟡 2m left · wrap up
   Fix comment loss
@@ -73,12 +74,13 @@
 
 # Task slot
 
-- Scope: show which session a tab belongs to.
-  - start: 2026-12-11 13:31
+- Make the current session stand out, so no reply goes to the wrong session.
+  - start: 2026-12-11 13:40
   - budget: 20m
 
 # Done, recent (an experiment: recent work stays in view)
 
+- 2026-12-11 Banner shows the queued tasks under the active one, one per line, in small text.
 - 2026-12-11 Task queue: the first item is always active, quick fixes and meta work queue behind it, and each step is reviewed, committed and closed before the next.
 - 2026-12-11 Pane sizes by keyboard: P in the reply pane moves the divider back and forth through 20%, 50% and 80%. Both panes can shrink to 10% of the window.
 - 2026-12-11 Fix auto mode push seriousness: the global `CLAUDE.md` says never push unless the user's message says push or cnp, and every push uses `--follow-tags`. Auto mode's classifier reads that file.
