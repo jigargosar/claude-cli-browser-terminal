@@ -67,8 +67,8 @@
 # Task slot
 
 - One single reply rule, taken from live examples, as one line in an output style file.
-  - start: 2026-12-11 20:48
-  - budget: 20m
+  - start: 2026-12-11 21:22
+  - budget: 10m
 - Output style trial: make the basic reply rules stick.
   - start: 2026-12-11 19:46
   - budget: 20m
