@@ -78,6 +78,7 @@
   - start: 2026-12-11 15:14
   - budget: 20m
   - The user's 15 session rules: `docs/icebox-task-references/session-rules-2026-12-11.md`.
+  - Rules Claude collected from five sources, not yet chosen by the user: `docs/icebox-task-references/reply-rules.md`.
 - Recover the reply format: no paragraphs, short sentences, numbered bullets.
   - budget: 10m
   - The user's 15 session rules: `docs/icebox-task-references/session-rules-2026-12-11.md`.
