@@ -25,6 +25,8 @@
     - Possible fix: one current task banner per turn, in its first text only. Not checked: how the reply page joins a turn's texts.
 - Every session in the same project gets the same current task banner, which is too obtrusive. Figure out a solution.
     - The current task banner comes from the UserPromptSubmit hook `.claude/hooks/task-banner.local.mjs`, registered in `.claude/settings.local.json`. It runs in every Claude session in this repo.
+    - The clock should be per session: today it counts clock time since the task's start, so time away, even with no session open, counts as over.
+        - Added 2026-12-11 18:59. Seen 2026-12-11: the 1 h 24 m gap between two sessions, 17:24 to 18:48, counted as over.
 - Communication gap: replies mixed today's behavior with proposals, used short names across two tasks, and buried the decision.
     - Turns and the user's replies: `docs/icebox-task-references/communication-gap.md`.
 - Parked: Split no comment loss into small tasks. The two parts below are drafted, their discussion is pending.
