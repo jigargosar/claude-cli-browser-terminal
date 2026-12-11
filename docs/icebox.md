@@ -49,6 +49,8 @@
       normal, so the code parts lose the bold.
     - With ccw started in another project, every link to a ccw file counts as outside, so the bug shows on most links.
 - Color comments in the reply pane to show their state.
+- Comment traversal: a next control jumps from one comment to the next across the page.
+- Comment list: the bottom of the page links to every comment.
 - The comment box size fix was lost in a revert. Redo it.
 - Kitchen-sink event logger: a mod plus every hook, logging every event to a file, in an isolated session, not ccw.
     - Learn what mods can see and control: dialog open, UI state, full prompts. Feeds the misfire and comment delivery

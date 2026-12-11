@@ -35,6 +35,7 @@
   - Until the user chooses, Claude answers only that question.
 - Everything is a task. No special tasks.
 - When a task ends, Claude recommends a next task. The user picks.
+- When Claude empties the task slot, it writes `idle since: YYYY-MM-DD HH:MM` under the Task heading. The banner then counts idle time.
 - Parking moves the whole task entry to the icebox.
 - Every question Claude asks the user carries a recommendation.
 
@@ -48,6 +49,8 @@
 - When the top of this file grows too big, Claude splits it, by judgement.
 
 # Task (max 1)
+
+idle since: 2026-12-11 10:46
 
 # Done, recent (an experiment: recent work stays in view)
 
