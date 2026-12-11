@@ -1,21 +1,23 @@
 # Icebox
 
+- Banner shown twice in one response when a task starts: the opening rule and the task start rule both fire in `docs/workbox.md`.
+    - Proposed: "Claude opens every reply with that banner, as given, unless the same response already showed it."
 - Every session in the same project gets the same task banner, which is too obtrusive. Figure out a solution.
     - The banner comes from the UserPromptSubmit hook `.claude/hooks/task-banner.local.mjs`, registered in `.claude/settings.local.json`. It runs in every Claude session in this repo.
 - Communication gap: replies mixed today's behavior with proposals, used short names across two tasks, and buried the decision.
     - Turns and the user's replies: `docs/icebox-task-references/communication-gap.md`.
-- Parked: Split no comment loss into small tasks. The three parts below are drafted, their discussion is pending.
+- Parked: Split no comment loss into small tasks. The two parts below are drafted, their discussion is pending.
     - Today's comment flow: `docs/icebox-task-references/comment-flow.md`.
-- No comment loss 1 of 3, 20m: live test. Does the `<!-- ccw:ID -->` marker reach the UserPromptSubmit hook's `prompt` intact, queued sends included?
-- No comment loss 2 of 3, 45m: send log and receipt. The server logs each comment send by ID, and the hook marks it received.
-- No comment loss 3 of 3, 30m: sent comments stay on the page until their receipt arrives. Unreceived ones can be sent again.
-    - Design for 1 to 3: `docs/icebox-task-references/comment-delivery.md`, section "hooks instead of transcript matching".
-- Misfire prevention, after no comment loss 3, 20m to find how to detect an open dialog: comments sent to the terminal misfire while a Claude Code dialog is open.
+- No comment loss 1 of 2, 20m: live test. Does the `<!-- ccw:ID -->` marker reach the UserPromptSubmit hook's `prompt` intact, queued sends included?
+- No comment loss 2 of 2, 30m: sent comments stay on the page until their receipt arrives. Unreceived ones can be sent again.
+    - Design for 1 and 2: `docs/icebox-task-references/comment-delivery.md`, section "hooks instead of transcript matching".
+- Misfire prevention, after no comment loss 2, 20m to find how to detect an open dialog: comments sent to the terminal misfire while a Claude Code dialog is open.
     - Potential fix: parse the terminal output, and warn when our assumptions are wrong.
     - Idea: Send is disabled unless a status line in the terminal shows it is safe. The green waiting light covers only blocking dialogs.
 - Code blocks in the reply pane are hard to read, because of poor CSS.
     - Fix: placement and icons of code block
     - Fix: Poor syntax hilighting.
+- Resize the panes to their min or max by keyboard.
 - Navigate the reply page's sections easily by keyboard. First identify which sections to cover.
 - The file peek (`web/refs.js`) is very hard to read for markdown documents. Figure out what might help.
     - The user: improve the peek's rendering in general. It is absolutely unreadable.
