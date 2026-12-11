@@ -4,8 +4,9 @@
     - Related: the CAPS warnings in red entry below.
 - Banner time is taken only when a prompt is sent, so Claude's work time in a long turn never shows. Count it too.
     - Unverified idea: a `PostToolUse` hook adds the updated banner mid-turn, or a `Stop` hook logs the time a reply ends.
-- Banner shown twice in one response when a task starts: the opening rule and the task start rule both fire in `docs/workbox.md`.
-    - Proposed: "Claude opens every reply with that banner, as given, unless the same response already showed it."
+- Problem: the task banner shows twice in one turn on the reply page.
+    - Seen 2026-12-11 13:40: "19m left" above "Closed and committed, not pushed", then again above "Today nothing on the page names the session".
+    - Possible cause, not checked in the page code: Claude wrote the banner in its text before a tool call and again in its final text. Possible fix: one banner per turn, in its first text only.
 - Every session in the same project gets the same task banner, which is too obtrusive. Figure out a solution.
     - The banner comes from the UserPromptSubmit hook `.claude/hooks/task-banner.local.mjs`, registered in `.claude/settings.local.json`. It runs in every Claude session in this repo.
 - Communication gap: replies mixed today's behavior with proposals, used short names across two tasks, and buried the decision.
