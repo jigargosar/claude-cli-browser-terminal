@@ -34,6 +34,7 @@
   - To continue, the user says why and sets a new time. Claude reminds that stopping loses nothing, since the progress made stays.
   - Until the user chooses, Claude answers only that question.
 - When a task ends, picking the next one is a task of its own: "Pick next task", 15m. The same time-up rules apply.
+  - When Claude finishes or parks a task, it puts "Pick next task" in the task slot, with start now and budget 15m.
 - Parking moves the whole task entry to the icebox.
 - Every question Claude asks the user carries a recommendation.
 
