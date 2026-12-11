@@ -32,18 +32,18 @@
   - the steps taken, split into done and pending.
   - the rough share of time spent on the task versus other work.
   - a question to the user: done, extend once, or park.
-- A task may be extended once. At the next TIME IS UP, it is done or parked.
 - Parking moves the whole task entry to the icebox.
-- The next task is picked within 2 m. After that, the banner shows how long there has been no task.
 - Every question Claude asks the user carries a recommendation.
 
 # Task (max 1)
 
-- Banner grabs attention in the reply. Extension 1 of 1 of the banner task.
-  - start: 2026-12-11 08:44
-  - budget: 15m
-
 # Done, recent (an experiment: recent work stays in view)
+
+- 2026-12-11 Finish banner: the time reads like "2hrs 10m left", and the bold task sits on its own line between two dividers.
+
+- 2026-12-11 Banner grabs attention in the reply: one emoji, the time left with no space, the whole banner in capitals, as a heading.
+- 2026-12-11 Task timer: the workbox holds one task, and a local hook opens every reply with a banner of the task and its time left.
+  - The hook is `.claude/hooks/task-banner.local.mjs`, set in `.claude/settings.local.json`. Every `*.local.*` file is git-ignored.
 
 - 2026-12-09 Socket drops sends silently: after a disconnect the comments stay, and Send becomes Copy. An unknown message type shows in the red error banner.
   - Page tests and their findings: `docs/icebox-task-references/automated-page-tests.md`. Their open item is in the icebox.
