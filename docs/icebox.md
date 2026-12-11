@@ -43,13 +43,6 @@
     - `resolveRef` in `server.mjs` resolves against `ROOT`, which is `process.cwd()` at server start.
     - Possible fix: follow Claude's current folder. Every hook payload has a `cwd` field, and Claude Code has a
       `CwdChanged` hook. Unchecked: whether `/cd` fires `CwdChanged`.
-- Bug: a link outside the project shows mixed bold, when its text holds inline code.
-    - Claude sends no bold. Its link text mixes plain words and inline code, such as a link whose text is "its fixed
-      `ROOT`".
-    - The `.file-ref.outside` rule in `web/reader.css` bolds the whole link.
-    - The `.md code` rule in `web/reader.css` sets `font: 1em var(--sans)`. The `font` shorthand resets the weight to
-      normal, so the code parts lose the bold.
-    - With ccw started in another project, every link to a ccw file counts as outside, so the bug shows on most links.
 - Color comments in the reply pane to show their state.
 - Comment traversal: a next control jumps from one comment to the next across the page.
 - Comment list: the bottom of the page links to every comment.
