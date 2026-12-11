@@ -18,7 +18,8 @@
     - Unverified idea: a `PostToolUse` hook adds the updated banner mid-turn, or a `Stop` hook logs the time a reply ends.
 - Problem: the task banner shows twice in one turn on the reply page.
     - Seen 2026-12-11 13:40: "19m left" above "Closed and committed, not pushed", then again above "Today nothing on the page names the session".
-    - Possible cause, not checked in the page code: Claude wrote the banner in its text before a tool call and again in its final text. Possible fix: one banner per turn, in its first text only.
+    - Trigger, from Claude's own replies today: a turn that starts a task and also runs tools. The task start rule puts the banner in the text before the first tool call, and the opening rule puts it again in the final text. Seen at 11:41, 12:18 and 13:40. Turns without text before a tool call showed one banner.
+    - Possible fix: one banner per turn, in its first text only. Not checked: how the reply page joins a turn's texts.
 - Every session in the same project gets the same task banner, which is too obtrusive. Figure out a solution.
     - The banner comes from the UserPromptSubmit hook `.claude/hooks/task-banner.local.mjs`, registered in `.claude/settings.local.json`. It runs in every Claude session in this repo.
 - Communication gap: replies mixed today's behavior with proposals, used short names across two tasks, and buried the decision.
