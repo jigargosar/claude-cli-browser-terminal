@@ -74,8 +74,13 @@
 
 # Task slot
 
-- Reply rules aren't followed. Try A: an output style with the basic reply rules.
-  - start: 2026-12-11 19:25
+- One single reply rule, taken from live examples, as one line in an output style file.
+  - start: 2026-12-11 20:31
+  - budget: 20m
+  - frozen: 2026-12-11 20:31
+  - Read `docs/handoff.md` first, then delete it.
+- Output style trial: make the basic reply rules stick.
+  - start: 2026-12-11 19:46
   - budget: 20m
   - Problem first: the rules in the system prompt at session start don't take effect. Try A, B, C. A is an output style. B and C aren't chosen yet.
   - Basic rules to start with: numbering, headings, one sentence per line, no paragraphs, inline links.
