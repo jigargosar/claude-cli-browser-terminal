@@ -181,8 +181,11 @@ const markSession = () => {
 markSession();
 // Focus, not visibility: two ccw windows side by side both stay visible, and only focus moves between them. A tab
 // switch moves focus too.
+// Disabled until the overlay looks good enough to use (docs/icebox.md, the session overlay hypothesis).
+const SESSION_OVERLAY_ENABLED = false;
 window.addEventListener("blur", markSession);
 window.addEventListener("focus", () => {
+  if (!SESSION_OVERLAY_ENABLED) return;
   if (lastSession() !== thisSession) {
     sessionOverlay.textContent = sessionName();
     sessionOverlay.classList.add("show");

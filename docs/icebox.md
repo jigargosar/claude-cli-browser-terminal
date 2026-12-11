@@ -1,5 +1,17 @@
 # Icebox
 
+- Parked, disabled in the code: Hypothesis: a transparent, click-through overlay with the session name, shown when the tab becomes visible, tells the user which session they're in.
+  - Model: the user's desktop switch overlay. A large translucent label over the screen, such as the desktop number, that fades on its own.
+  - Why: so no reply goes to the wrong session.
+  - Manual test, in daily use: right after a tab switch, the user can name the session without looking anywhere else.
+  - Steps, about 15m each:
+    1. Done: Mock: the overlay in the page code, with a fixed mock name. No separate mock file. When the tab becomes visible, a large translucent, click-through label appears and fades.
+    2. Try the mock: switch tabs, and tune size and fade.
+    3. Done: Real name: replace the mock with the session's name from the transcript, the `/rename` name or else the automatic title.
+  - Notes go below this line.
+  - A desktop switch also makes the tab visible, so the desktop overlay and ours showed together. The user disabled the desktop one for now.
+  - Once the overlay is built, this task moves to the icebox with the status "Testing the hypothesis". It comes back when the manual test passes or fails.
+  - Status: the overlay shows the session name on a switch from another ccw session, but looks too poor to use. Improve it, then enable it and test the hypothesis.
 - Critical, easy-to-miss parts of a reply stand out at once, so the eye can't pass over them. Example: "from memory" or "unverified" went unnoticed before a recommendation.
     - Related: the CAPS warnings in red entry below.
 - Banner time is taken only when a prompt is sent, so Claude's work time in a long turn never shows. Count it too.
