@@ -28,8 +28,8 @@
 - With no active task, Claude nags the user to pick one.
 - Claude reports a workflow violation only when it is dangerous.
 - The active task's nested lines hold `start: YYYY-MM-DD HH:MM` and `budget: <minutes>m`.
-- A hook adds a `Task banner:` line to every prompt.
-- Banner format, fixed: line 1 is the emoji and the time, left, over or idle. Line 2 is the task in bold. The queued tasks follow, one per line, in small text. Only the emoji changes.
+- A hook adds a `Current task:` header to every prompt.
+- Header format, fixed: line 1 is the emoji and the time, left, over or idle. Line 2 is the task in bold. The queued tasks follow, one per line, in small text. Only the emoji changes.
 
   ```
   🟢 12m left
@@ -49,8 +49,8 @@
   ⚪ 3m idle
   Workflow violation: Active task REQUIRED.
   ```
-- Claude opens every reply with that banner, as given. Claude never computes a banner of its own.
-- When Claude starts a task, it shows the new task's banner before any other work.
+- Claude opens every reply with that header, as given. Claude never computes one of its own.
+- When Claude starts a task, it shows the new task's header before any other work.
 - On WRAP UP, Claude finishes the current step and starts no new one.
 - On TIME IS UP, Claude stops all work. The reply is a short evaluation and a few short hint options, with a recommendation. No essay.
   - The evaluation: done and pending, in one line each.
@@ -59,7 +59,7 @@
   - Until the user chooses, Claude answers only that question.
 - Everything else is a task. No special tasks.
 - When a task ends, Claude recommends a next task. The user picks.
-- When Claude empties the task slot, it writes `idle since: YYYY-MM-DD HH:MM` in the task slot. The banner then counts idle time.
+- When Claude empties the task slot, it writes `idle since: YYYY-MM-DD HH:MM` in the task slot. The header then counts idle time.
 - Parking moves the whole task entry to the icebox.
 - Every question Claude asks the user carries a recommendation.
 
@@ -67,17 +67,18 @@
 
 - Freeze: the user can freeze the workflow. Claude adds a `frozen: YYYY-MM-DD HH:MM` line to the task.
   - While frozen, the clock stops, no workflow rule applies, and Claude uses its own judgement.
-  - The banner stays as it was at the freeze, with "Frozen" on a separate line.
+  - The header stays as it was at the freeze, with "Frozen" on a separate line.
   - Unfreezing removes the line. The task's start moves later by the frozen time.
 - Update: every workflow change the user makes is recorded in this file at once, with nothing dropped.
 - When the top of this file grows too big, Claude splits it, by judgement.
 
 # Task slot
 
-idle since: 2026-12-11 14:35
+idle since: 2026-12-11 14:56
 
 # Done, recent (an experiment: recent work stays in view)
 
+- 2026-12-11 Banner renamed to the current task header, in the rules, the icebox and the hook.
 - 2026-12-11 Banner shows the queued tasks under the active one, one per line, in small text.
 - 2026-12-11 Task queue: the first item is always active, quick fixes and meta work queue behind it, and each step is reviewed, committed and closed before the next.
 - 2026-12-11 Pane sizes by keyboard: P in the reply pane moves the divider back and forth through 20%, 50% and 80%. Both panes can shrink to 10% of the window.
