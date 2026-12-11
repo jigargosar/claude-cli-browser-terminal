@@ -22,6 +22,8 @@
     - Fix: placement and icons of code block
     - Fix: Poor syntax hilighting.
 - Navigate the reply page's sections easily by keyboard. First identify which sections to cover.
+    - Key chords: pick a library. Unchecked candidates: tinykeys, Mousetrap, hotkeys-js.
+    - Done 2026-12-11: P in the reply pane cycles the pane divider. Its entry moved to Done in `docs/workbox.md`.
 - The file peek (`web/refs.js`) is very hard to read for markdown documents. Figure out what might help.
     - The user: improve the peek's rendering in general. It is absolutely unreadable.
 - File peek: its header path is navigable, and any file or folder can be opened from it.
