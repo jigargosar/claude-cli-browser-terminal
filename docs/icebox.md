@@ -74,3 +74,7 @@
 - Conflict: instructions pull apart, and Claude picks a side unseen. Idea: a skill that shows what drove a reply. Context: `docs/icebox-task-references/conflict.md`.
 - Indented wrap when viewing code: a wrapped line continues at its own indent.
     - Applies to both the file peek (`web/refs.js`) and code blocks in the reply pane's markdown.
+
+- Delegate: make the rabbit-hole rule fire: a hook counts turns and minutes since the last commit, and escalates.
+    - Design: `docs/icebox-task-references/rabbit-hole-hook.md`. Overlaps the task timer in the workbox.
+    - Builder tries to break it: replay the 2026-12-08 reply-rewrite loop, count false alarms on a long code task.

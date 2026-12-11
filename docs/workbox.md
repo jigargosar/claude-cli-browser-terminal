@@ -21,11 +21,27 @@
   - Example: yak shaving on docs and instructions.
 - On a rabbit hole, Claude stops before any other work. Claude reminds the user, in strong words and in CAPS, to return to the task list.
 
-# Task list (max 3)
+## Task timer
 
-- Delegate: make the rabbit-hole rule fire: a hook counts turns and minutes since the last commit, and escalates.
-  - Design: `docs/icebox-task-references/rabbit-hole-hook.md`.
-  - The agent that builds it also tries to break it. Replay the 2026-12-08 transcript, where the hook must fire during the reply-rewrite loop. Replay a long code task without commits, and count the false alarms.
+- The task list holds one task, worded by the user, with a budget set by the user.
+- Its nested lines hold `start: YYYY-MM-DD HH:MM` and `budget: <minutes>m`.
+- A hook adds a `Task banner:` line to every prompt.
+- Claude opens every reply with that banner, as given.
+- On WRAP UP, Claude finishes the current step and starts no new one.
+- On TIME IS UP, Claude's reply is the evaluation:
+  - the steps taken, split into done and pending.
+  - the rough share of time spent on the task versus other work.
+  - a question to the user: done, extend once, or park.
+- A task may be extended once. At the next TIME IS UP, it is done or parked.
+- Parking moves the whole task entry to the icebox.
+- The next task is picked within 2 m. After that, the banner shows how long there has been no task.
+- Every question Claude asks the user carries a recommendation.
+
+# Task (max 1)
+
+- Banner grabs attention in the reply. Extension 1 of 1 of the banner task.
+  - start: 2026-12-11 08:44
+  - budget: 15m
 
 # Done, recent (an experiment: recent work stays in view)
 
