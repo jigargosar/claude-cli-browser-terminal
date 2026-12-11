@@ -1,5 +1,7 @@
 # Icebox
 
+- Current task as a sticky header at the top of the reply pane, 30m. The user approved it on 2026-12-11. It stays in view while scrolling, and the page can tick every second.
+    - Data: the task slot in `docs/workbox.md`. Format: the current task format rule there, and the hook `.claude/hooks/task-banner.local.mjs`. Place: the reply pane's top bar in `web/index.html`.
 - Parked, disabled in the code: Hypothesis: a transparent, click-through overlay with the session name, shown when the tab becomes visible, tells the user which session they're in.
   - Model: the user's desktop switch overlay. A large translucent label over the screen, such as the desktop number, that fades on its own.
   - Why: so no reply goes to the wrong session.
@@ -10,6 +12,7 @@
     3. Done: Real name: replace the mock with the session's name from the transcript, the `/rename` name or else the automatic title.
   - Notes go below this line.
   - A desktop switch also makes the tab visible, so the desktop overlay and ours showed together. The user disabled the desktop one for now.
+  - Next data: the project folder, shown with the name. The page doesn't get it today. Route: the server sends it, then a ccw restart, about 3 seconds. Unverified alternative: the transcript path in the server's status message.
   - Once the overlay is built, this task moves to the icebox with the status "Testing the hypothesis". It comes back when the manual test passes or fails.
   - Status: the overlay shows the session name on a switch from another ccw session, but looks too poor to use. Improve it, then enable it and test the hypothesis.
 - Critical, easy-to-miss parts of a reply stand out at once, so the eye can't pass over them. Example: "from memory" or "unverified" went unnoticed before a recommendation.

@@ -74,7 +74,14 @@
 
 # Task slot
 
-idle since: 2026-12-11 14:59
+- Collect all the important reply rules.
+  - start: 2026-12-11 15:14
+  - budget: 20m
+  - The user's 15 session rules: `docs/icebox-task-references/session-rules-2026-12-11.md`.
+- Recover the reply format: no paragraphs, short sentences, numbered bullets.
+  - budget: 10m
+- Figure out next tasks.
+  - budget: 10m
 
 # Done, recent (an experiment: recent work stays in view)
 
