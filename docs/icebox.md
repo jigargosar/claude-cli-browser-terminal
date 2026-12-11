@@ -25,7 +25,7 @@
     - Possible fix: one current task banner per turn, in its first text only. Not checked: how the reply page joins a turn's texts.
 - Every session in the same project gets the same current task banner, which is too obtrusive. Figure out a solution.
     - The current task banner comes from the UserPromptSubmit hook `.claude/hooks/task-banner.local.mjs`, registered in `.claude/settings.local.json`. It runs in every Claude session in this repo.
-    - The clock should be per session: today it counts clock time since the task's start, so time away, even with no session open, counts as over.
+    - Per-session task tracking: each session should have its own task and clock. Today every session shares one task slot, and its clock counts time away, even with no session open, as over.
         - Added 2026-12-11 18:59. Seen 2026-12-11: the 1 h 24 m gap between two sessions, 17:24 to 18:48, counted as over.
 - Communication gap: replies mixed today's behavior with proposals, used short names across two tasks, and buried the decision.
     - Turns and the user's replies: `docs/icebox-task-references/communication-gap.md`.
@@ -81,10 +81,14 @@
     - Example: the transcript evidence in `docs/icebox-task-references/comment-delivery.md`.
 - Show Claude's CAPS warnings, such as an ask before an irreversible change, in red in the reply pane.
     - Today red marks only links to files outside the project, in the `.file-ref.outside` rule in `web/reader.css`.
-- An output style that makes Claude's replies understood the first time.
-    - Why: unclear replies make the user repeat the same correction again and again. That delays everything, and it is the most severe problem.
 - Rules in effect: when this task starts, copy every rule in effect into one list here, word for word. Then decide each rule's fate.
     - Places to copy from, and look for more: `~/.claude/CLAUDE.md`, the project `CLAUDE.md`, this file's rules, `REPLY_PROMPT` in `server.mjs`, the Concise output style, the tickler's guidance in its `register.js`, the `:about` entries in `package.json`, rule-like code comments, skills, hooks and settings files.
+    - Continuous: collect every local rule that isn't uniform into one list file, and leave it. Then remove rules one by one, logging each in that file, as work shows what to do with them.
+    - Parked: Collect all the important reply rules.
+      - start: 2026-12-11 15:14
+      - budget: 20m
+      - The user's 15 session rules: `docs/icebox-task-references/session-rules-2026-12-11.md`.
+      - Rules Claude collected from five sources, not yet chosen by the user: `docs/icebox-task-references/reply-rules.md`.
 - Server restart that keeps the work: today a `server.mjs` change needs a manual restart, which ends the claude session.
     - Wanted: tell the user, restart, and open a tab again for the sessions that were alive. No reconnect code.
     - Unchecked idea: `node --watch server.mjs` restarts the server on a change, and claude starts with `--continue`.
@@ -98,9 +102,12 @@
 - Page tests: the run of 2026-12-09 at 10:44 passed 2 of 4, since the test page went away mid-run. No run has confirmed 4 of 4 since.
     - Everything about the page tests, this run included: `docs/icebox-task-references/automated-page-tests.md`.
 - Conflict: instructions pull apart, and Claude picks a side unseen. Idea: a skill that shows what drove a reply. Context: `docs/icebox-task-references/conflict.md`.
+    - Idea: an instruction makes Claude say when a rule stopped a reply or two rules clashed, and which rules, to debug rules that don't take effect.
 - Indented wrap when viewing code: a wrapped line continues at its own indent.
     - Applies to both the file peek (`web/refs.js`) and code blocks in the reply pane's markdown.
 
+- The user's own long messages, such as a batch of comments, take too much space on the reply page.
+- Later, not now: pick the next task with a lightweight version of Mark Forster's FVP, since comparing a long inline list is hard.
 - Delegate: make the rabbit-hole rule fire: a hook counts turns and minutes since the last commit, and escalates.
     - Design: `docs/icebox-task-references/rabbit-hole-hook.md`. Overlaps the task timer in the workbox.
     - Builder tries to break it: replay the 2026-12-08 reply-rewrite loop, count false alarms on a long code task.

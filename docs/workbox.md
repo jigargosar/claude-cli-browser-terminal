@@ -3,7 +3,7 @@
 - `[offer]`: Claude offers the step, with the context needed to decide.
 - Claude looks out for work that can be delegated `[offer]`.
 - Any other work happens only on the task in the task slot. Such a new task goes to the icebox, or to the task slot if it is empty `[offer]`.
-- Before switching to an unrelated task, Claude commits pending changes `[offer]`.
+- Before starting any new work, Claude announces what is uncommitted and will be committed, then commits it without waiting. Git can revert it.
 - Before starting work, Claude restates the task and lists the steps.
 - Before handing over for review, Claude:
   - tests and reviews the change.
@@ -60,7 +60,7 @@
 - Everything else is a task. No special tasks.
 - When a task ends, Claude recommends a next task. The user picks.
 - When Claude empties the task slot, it writes `idle since: YYYY-MM-DD HH:MM` in the task slot. The current task banner then counts idle time.
-- Parking moves the whole task entry to the icebox.
+- Parking a task, or picking one up, moves its whole entry with every nested line, so nothing is lost.
 - Every question Claude asks the user carries a recommendation.
 
 ## Workflow
@@ -74,17 +74,17 @@
 
 # Task slot
 
-- Collect all the important reply rules.
-  - start: 2026-12-11 15:14
+- Reply rules aren't followed. Try A: an output style with the basic reply rules.
+  - start: 2026-12-11 19:25
   - budget: 20m
+  - Problem first: the rules in the system prompt at session start don't take effect. Try A, B, C. A is an output style. B and C aren't chosen yet.
+  - Basic rules to start with: numbering, headings, one sentence per line, no paragraphs, inline links.
+  - Continuous: every reply-format problem goes here, and the output style grows from it.
   - The user's 15 session rules: `docs/icebox-task-references/session-rules-2026-12-11.md`.
   - Rules Claude collected from five sources, not yet chosen by the user: `docs/icebox-task-references/reply-rules.md`.
-- Recover the reply format: no paragraphs, short sentences, numbered bullets.
-  - budget: 10m
-  - The user's 15 session rules: `docs/icebox-task-references/session-rules-2026-12-11.md`.
-- Figure out next tasks.
-  - budget: 10m
-- Try dimming the pane that doesn't have focus.
+  - Merged from the queue: Recover the reply format: no paragraphs, short sentences, numbered bullets.
+  - Brought in from the icebox: An output style that makes Claude's replies understood the first time.
+    - Why: unclear replies make the user repeat the same correction again and again. That delays everything, and it is the most severe problem.
 
 # Done, recent (an experiment: recent work stays in view)
 
