@@ -42,10 +42,6 @@
   🔴 5m over
   Fix comment loss
 
-  ⏸️ Frozen
-  🟢 5m left
-  Fix comment loss
-
   ⚪ 3m idle
   Workflow violation: Active task REQUIRED.
   ```
@@ -65,20 +61,14 @@
 
 ## Workflow
 
-- Freeze: the user can freeze the workflow. Claude adds a `frozen: YYYY-MM-DD HH:MM` line to the task.
-  - While frozen, the clock stops, no workflow rule applies, and Claude uses its own judgement.
-  - The current task stays as it was at the freeze, with "Frozen" on a separate line.
-  - Unfreezing removes the line. The task's start moves later by the frozen time.
 - Update: every workflow change the user makes is recorded in this file at once, with nothing dropped.
 - When the top of this file grows too big, Claude splits it, by judgement.
 
 # Task slot
 
 - One single reply rule, taken from live examples, as one line in an output style file.
-  - start: 2026-12-11 20:31
+  - start: 2026-12-11 20:48
   - budget: 20m
-  - frozen: 2026-12-11 20:31
-  - Read `docs/handoff.md` first, then delete it.
 - Output style trial: make the basic reply rules stick.
   - start: 2026-12-11 19:46
   - budget: 20m
@@ -90,6 +80,17 @@
   - Merged from the queue: Recover the reply format: no paragraphs, short sentences, numbered bullets.
   - Brought in from the icebox: An output style that makes Claude's replies understood the first time.
     - Why: unclear replies make the user repeat the same correction again and again. That delays everything, and it is the most severe problem.
+  - The user never wants "Lead with the result". The active Concise output style says it, so the two clash.
+  - Any rule list must be approved by the user before it is written anywhere.
+  - Reply problems the user named on 2026-12-11:
+    - Claude's replies mix facts, opinions, inferences and corrections in one neutral tone, so the user can't tell them apart.
+    - Linking doesn't work well.
+    - Sentences: at most two clauses that support each other, and a sentence of limited length.
+    - Numbering is inconsistent: sometimes numbered, sometimes not.
+    - The current task is sometimes missing from a reply.
+    - Replies are too long and explanatory. The user could read one sentence per item.
+    - Claude spoke on the user's behalf and guessed what the user wanted. The user asked never to do that.
+    - Claude called a file "your session rules" although Claude wrote it and the user never reviewed it.
 
 # Done, recent (an experiment: recent work stays in view)
 
