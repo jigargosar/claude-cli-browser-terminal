@@ -1,5 +1,7 @@
 # Icebox
 
+- Every session in the same project gets the same task banner, which is too obtrusive. Figure out a solution.
+    - The banner comes from the UserPromptSubmit hook `.claude/hooks/task-banner.local.mjs`, registered in `.claude/settings.local.json`. It runs in every Claude session in this repo.
 - Communication gap: replies mixed today's behavior with proposals, used short names across two tasks, and buried the decision.
     - Turns and the user's replies: `docs/icebox-task-references/communication-gap.md`.
 - Parked: Split no comment loss into small tasks. The three parts below are drafted, their discussion is pending.

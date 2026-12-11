@@ -27,7 +27,8 @@
 - The task slot holds one task, worded by the user, with a budget set by the user.
 - Its nested lines hold `start: YYYY-MM-DD HH:MM` and `budget: <minutes>m`.
 - A hook adds a `Task banner:` line to every prompt.
-- Claude opens every reply with that banner, as given.
+- Claude opens every reply with that banner, as given. Claude never computes a banner of its own.
+- When Claude starts a task, it shows the new task's banner before any other work.
 - On WRAP UP, Claude finishes the current step and starts no new one.
 - On TIME IS UP, Claude stops all work. The reply is a short evaluation and a few short hint options, with a recommendation. No essay.
   - The evaluation: done and pending, in one line each.
@@ -51,10 +52,11 @@
 
 # Task slot
 
-idle since: 2026-12-11 10:46
+idle since: 2026-12-11 11:20
 
 # Done, recent (an experiment: recent work stays in view)
 
+- 2026-12-11 Fix auto mode push seriousness: the global `CLAUDE.md` says never push unless the user's message says push or cnp, and every push uses `--follow-tags`. Auto mode's classifier reads that file.
 - 2026-12-11 Stop at time-up: Claude stops all work at time-up and gives short hints. The workflow can be frozen. Everything is a task.
 - 2026-12-11 Finish banner: the time reads like "2hrs 10m left", and the bold task sits on its own line between two dividers.
 - 2026-12-11 Banner grabs attention in the reply: one emoji, the time left with no space, the whole banner in capitals, as a heading. The capitals were dropped later.
