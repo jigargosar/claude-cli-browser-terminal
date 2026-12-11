@@ -33,8 +33,8 @@
   - The hint options, such as park or continue, are iterated with the user.
   - To continue, the user says why and sets a new time. Claude reminds that stopping loses nothing, since the progress made stays.
   - Until the user chooses, Claude answers only that question.
-- When a task ends, picking the next one is a task of its own: "Pick next task", 15m. The same time-up rules apply.
-  - When Claude finishes or parks a task, it puts "Pick next task" in the task slot, with start now and budget 15m.
+- Everything is a task. No special tasks.
+- When a task ends, Claude recommends a next task. The user picks.
 - Parking moves the whole task entry to the icebox.
 - Every question Claude asks the user carries a recommendation.
 
@@ -42,18 +42,16 @@
 
 - Freeze: the user can freeze the workflow. Claude adds a `frozen: YYYY-MM-DD HH:MM` line to the task.
   - While frozen, the clock stops, no workflow rule applies, and Claude uses its own judgement.
+  - The banner stays as it was at the freeze, with "Frozen" on a separate line.
   - Unfreezing removes the line. The task's start moves later by the frozen time.
 - Update: every workflow change the user makes is recorded in this file at once, with nothing dropped.
 - When the top of this file grows too big, Claude splits it, by judgement.
 
 # Task (max 1)
 
-- At time-up, Claude stops and asks: done, park, or new time.
-  - start: 2026-12-11 10:07
-  - budget: 15m
-  - frozen: 2026-12-11 10:20
-
 # Done, recent (an experiment: recent work stays in view)
+
+- 2026-12-11 Stop at time-up: Claude stops all work at time-up and gives short hints. The workflow can be frozen. Everything is a task.
 
 - 2026-12-11 Finish banner: the time reads like "2hrs 10m left", and the bold task sits on its own line between two dividers.
 - 2026-12-11 Banner grabs attention in the reply: one emoji, the time left with no space, the whole banner in capitals, as a heading.
