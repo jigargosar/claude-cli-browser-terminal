@@ -159,3 +159,30 @@ document.addEventListener("focusout", () =>
     else terminal.focus();
   }),
 );
+
+// Session overlay, mock: a fixed name for now. The real name comes from the transcript later.
+const SESSION_NAME_MOCK = "Mock session · claude-cli-browser-terminal";
+const sessionOverlay = document.getElementById("session-overlay");
+sessionOverlay.textContent = SESSION_NAME_MOCK;
+let sessionOverlayTimer = null;
+// It shows only on a switch from another ccw session. Each session has its own localhost port, and a cookie is shared
+// across ports (RFC 6265, section 8.5), so the cookie holds the port of the last ccw window focused. A desktop switch, or
+// a return from a tab or window that isn't ccw, finds this tab's own port there and shows nothing.
+const SESSION_COOKIE = "ccw-last-session";
+const thisSession = location.port;
+const lastSession = () => document.cookie.split("; ").find((c) => c.startsWith(`${SESSION_COOKIE}=`))?.slice(SESSION_COOKIE.length + 1);
+const markSession = () => {
+  document.cookie = `${SESSION_COOKIE}=${thisSession}; path=/; SameSite=Strict`;
+};
+markSession();
+// Focus, not visibility: two ccw windows side by side both stay visible, and only focus moves between them. A tab
+// switch moves focus too.
+window.addEventListener("blur", markSession);
+window.addEventListener("focus", () => {
+  if (lastSession() !== thisSession) {
+    sessionOverlay.classList.add("show");
+    clearTimeout(sessionOverlayTimer);
+    sessionOverlayTimer = setTimeout(() => sessionOverlay.classList.remove("show"), 1200);
+  }
+  markSession();
+});

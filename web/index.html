@@ -10,6 +10,8 @@
 <link rel="stylesheet" href="./turn.css">
 </head>
 <body>
+<!-- The session overlay: the session name, shown when the tab becomes visible (main.js). Clicks pass through. -->
+<div id="session-overlay" aria-hidden="true"></div>
 <main id="terminal-pane"><div id="term"></div></main>
 <div id="divider" role="separator" aria-orientation="vertical" aria-label="Resize panes" tabindex="0">
   <!-- Points into the pane that gets the keys (main.js); a diamond when nothing has focus. -->
