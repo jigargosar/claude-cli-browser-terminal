@@ -74,7 +74,7 @@
 - Rule clash: the drift rule in `docs/workbox.md` stops all work on drift, with no exception for parallel work that fits a free task slot.
 - Delegate test work to an agent in a worktree: figure out how.
     - Related: the icebox entry on manual testing in two worktrees, where the fixed build-watch port allows one `pnpm watch`.
-- Review `pnpm watch`: does it rebuild on changes outside `web/`, such as docs, so the page reloads for no reason?
+- We want to restrict the files that need watching in `pnpm watch`. It has nothing to do with the double reload.
     - Known: the server tells the tab to reload only when `dist/index.html` changes. Not read: what triggers a rebuild.
 - Page tests: the run of 2026-12-09 at 10:44 passed 2 of 4, since the test page went away mid-run. No run has confirmed 4 of 4 since.
     - Everything about the page tests, this run included: `docs/icebox-task-references/automated-page-tests.md`.

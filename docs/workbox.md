@@ -24,9 +24,30 @@
 
 ## Task timer
 
-- The task slot holds one task, worded by the user, with a budget set by the user.
-- Its nested lines hold `start: YYYY-MM-DD HH:MM` and `budget: <minutes>m`.
+- The task slot is a queue. Its first item is always the active task, worded by the user, with a budget set by the user.
+- Quick fixes and other work the user wants are queued behind it, in order. Sometimes the user sets the order.
+- With no active task, Claude nags the user to pick one.
+- The active task's nested lines hold `start: YYYY-MM-DD HH:MM` and `budget: <minutes>m`.
 - A hook adds a `Task banner:` line to every prompt.
+- Banner format, fixed: line 1 is the emoji and the time, left, over or idle. Line 2 is the task in bold. Only the emoji changes.
+
+  ```
+  🟢 12m left
+  Fix comment loss
+
+  🟡 2m left · wrap up
+  Fix comment loss
+
+  🔴 5m over
+  Fix comment loss
+
+  ⏸️ Frozen
+  🟢 5m left
+  Fix comment loss
+
+  ⚪ 3m idle
+  Workflow violation: Active task REQUIRED.
+  ```
 - Claude opens every reply with that banner, as given. Claude never computes a banner of its own.
 - When Claude starts a task, it shows the new task's banner before any other work.
 - On WRAP UP, Claude finishes the current step and starts no new one.
