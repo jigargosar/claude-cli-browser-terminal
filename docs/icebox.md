@@ -46,8 +46,6 @@
     - Try different font families.
 - Color comments in the reply pane to show their state.
 - The comment box size fix was lost in a revert. Redo it.
-- Comments survive a refresh and a misfired send: send log, ID marker, UserPromptSubmit hook.
-    - Design and findings: `docs/icebox-task-references/comment-delivery.md`.
 - Kitchen-sink event logger: a mod plus every hook, logging every event to a file, in an isolated session, not ccw.
     - Learn what mods can see and control: dialog open, UI state, full prompts. Feeds the misfire and comment delivery
       work. Mods docs: `docs/reference/mods-*.md`.
