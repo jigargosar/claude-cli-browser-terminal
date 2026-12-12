@@ -1,53 +1,14 @@
 # Icebox
 
-- Current task as a sticky header at the top of the reply pane, 30m. The user approved it on 2026-12-11. It stays in view while scrolling, and the page can tick every second.
-    - Data: the task slot in `docs/workbox.md`. Format: the current task format rule there, and the hook `.claude/hooks/task-banner.local.mjs`. Place: the reply pane's top bar in `web/index.html`.
-- Parked, disabled in the code: Hypothesis: a transparent, click-through overlay with the session name, shown when the tab becomes visible, tells the user which session they're in.
-  - Model: the user's desktop switch overlay. A large translucent label over the screen, such as the desktop number, that fades on its own.
-  - Why: so no reply goes to the wrong session.
-  - Manual test, in daily use: right after a tab switch, the user can name the session without looking anywhere else.
-  - Steps, about 15m each:
-    1. Done: Mock: the overlay in the page code, with a fixed mock name. No separate mock file. When the tab becomes visible, a large translucent, click-through label appears and fades.
-    2. Try the mock: switch tabs, and tune size and fade.
-    3. Done: Real name: replace the mock with the session's name from the transcript, the `/rename` name or else the automatic title.
-  - Notes go below this line.
-  - A desktop switch also makes the tab visible, so the desktop overlay and ours showed together. The user disabled the desktop one for now.
-  - Next data: the project folder, shown with the name. The page doesn't get it today. Route: the server sends it, then a ccw restart, about 3 seconds. Unverified alternative: the transcript path in the server's status message.
-  - Once the overlay is built, this task moves to the icebox with the status "Testing the hypothesis". It comes back when the manual test passes or fails.
-  - Status: the overlay shows the session name on a switch from another ccw session, but looks too poor to use. Improve it, then enable it and test the hypothesis.
-- Critical, easy-to-miss parts of a reply stand out at once, so the eye can't pass over them. Example: "from memory" or "unverified" went unnoticed before a recommendation.
-    - Related: the CAPS warnings in red entry below.
-- The current task banner's time is taken only when a prompt is sent, so Claude's work time in a long turn never shows. Count it too.
-    - Unverified idea: a `PostToolUse` hook adds the updated current task mid-turn, or a `Stop` hook logs the time a reply ends.
-- Problem: the current task banner shows twice in one turn on the reply page.
-    - Seen 2026-12-11 13:40: "19m left" above "Closed and committed, not pushed", then again above "Today nothing on the page names the session".
-    - Trigger, from Claude's own replies today: a turn that starts a task and also runs tools. The task start rule puts the current task in the text before the first tool call, and the opening rule puts it again in the final text. Seen at 11:41, 12:18 and 13:40. Turns without text before a tool call showed it once.
-    - Possible fix: one current task banner per turn, in its first text only. Not checked: how the reply page joins a turn's texts.
-- The current task banner wastes vertical space on the reply page: each queued task is its own paragraph with a wide gap, and the dividers add more.
-    - Seen 2026-12-11 19:43: three queued tasks and the dividers took about a third of the pane's height.
-- Every session in the same project gets the same current task banner, which is too obtrusive. Figure out a solution.
-    - The current task banner comes from the UserPromptSubmit hook `.claude/hooks/task-banner.local.mjs`, registered in `.claude/settings.local.json`. It runs in every Claude session in this repo.
-    - Per-session task tracking: each session should have its own task and clock. Today every session shares one task slot, and its clock counts time away, even with no session open, as over.
-        - Added 2026-12-11 18:59. Seen 2026-12-11: the 1 h 24 m gap between two sessions, 17:24 to 18:48, counted as over.
-- Communication gap: replies mixed today's behavior with proposals, used short names across two tasks, and buried the decision.
-    - Turns and the user's replies: `docs/icebox-task-references/communication-gap.md`.
-- Parked: Split no comment loss into small tasks. The two parts below are drafted, their discussion is pending.
-    - Today's comment flow: `docs/icebox-task-references/comment-flow.md`.
-- No comment loss 1 of 2, 20m: live test. Does the `<!-- ccw:ID -->` marker reach the UserPromptSubmit hook's `prompt` intact, queued sends included?
-- No comment loss 2 of 2, 30m: sent comments stay on the page until their receipt arrives. Unreceived ones can be sent again.
-    - Design for 1 and 2: `docs/icebox-task-references/comment-delivery.md`, section "hooks instead of transcript matching".
-- Misfire prevention, after no comment loss 2, 20m to find how to detect an open dialog: comments sent to the terminal misfire while a Claude Code dialog is open.
+- Bug: comments sent to the terminal misfire while a Claude Code dialog is open.
     - Potential fix: parse the terminal output, and warn when our assumptions are wrong.
     - Idea: Send is disabled unless a status line in the terminal shows it is safe. The green waiting light covers only blocking dialogs.
 - Code blocks in the reply pane are hard to read, because of poor CSS.
     - Fix: placement and icons of code block
     - Fix: Poor syntax hilighting.
 - Navigate the reply page's sections easily by keyboard. First identify which sections to cover.
-    - Key chords: pick a library. Unchecked candidates: tinykeys, Mousetrap, hotkeys-js.
-    - Done 2026-12-11: P in the reply pane cycles the pane divider. Its entry moved to Done in `docs/workbox.md`.
 - The file peek (`web/refs.js`) is very hard to read for markdown documents. Figure out what might help.
     - The user: improve the peek's rendering in general. It is absolutely unreadable.
-- File peek: its header path is navigable, and any file or folder can be opened from it.
 - Manual testing in two worktrees at once. The build-watch port 7689 is fixed, so only one `pnpm watch` runs.
     - A worktree's `pnpm ccw` passes the start check on another folder's watch, then serves its own unbuilt `dist/`.
     - Task: the worktree adds a port override or picks a new port, and the merge handles it. Recommended name:
@@ -71,26 +32,33 @@
     - `resolveRef` in `server.mjs` resolves against `ROOT`, which is `process.cwd()` at server start.
     - Possible fix: follow Claude's current folder. Every hook payload has a `cwd` field, and Claude Code has a
       `CwdChanged` hook. Unchecked: whether `/cd` fires `CwdChanged`.
+- Bug: a click on a reply link with a `~/` path to a file outside the project did nothing. The link was
+  `~/projects/claude-cli-browser-terminal/docs/icebox.md:56-57`, with ccw started in quick-notes-v2. Cause unknown.
+    - The same kind of link worked later, clicked in an earlier reply.
+- Bug: a link outside the project shows mixed bold, when its text holds inline code.
+    - Claude sends no bold. Its link text mixes plain words and inline code, such as a link whose text is "its fixed
+      `ROOT`".
+    - The `.file-ref.outside` rule in `web/reader.css` bolds the whole link.
+    - The `.md code` rule in `web/reader.css` sets `font: 1em var(--sans)`. The `font` shorthand resets the weight to
+      normal, so the code parts lose the bold.
+    - With ccw started in another project, every link to a ccw file counts as outside, so the bug shows on most links.
+- Bug: the Clawd mascot does not render in the browser terminal.
+    - Try different font families.
 - Color comments in the reply pane to show their state.
-- Comment traversal: a next control jumps from one comment to the next across the page.
-- Comment list: the bottom of the page links to every comment.
 - The comment box size fix was lost in a revert. Redo it.
-- Kitchen-sink mod log, in a worktree: a mod logs every event, with full information, to a file. Why: figure out what is available, and how it compares to the transcript file.
-    - References: `docs/reference/mods-*.md`, and the newer mods and hooks pages in `docs/vendor-library-documentation/claude-code-docs-2026-11-10/pages/`.
-- Parked: Detect the current mode, and whether the input box is visible. Waits on the kitchen-sink mod log above.
-    - Found: the terminal's last lines show the `❯` prompt and the mode line, such as "⏵⏵ auto mode on (shift+tab to cycle)". Hook input has `permission_mode`, updated only when a hook fires.
+- Comments survive a refresh and a misfired send: send log, ID marker, UserPromptSubmit hook.
+    - Design and findings: `docs/icebox-task-references/comment-delivery.md`.
+- Kitchen-sink event logger: a mod plus every hook, logging every event to a file, in an isolated session, not ccw.
+    - Learn what mods can see and control: dialog open, UI state, full prompts. Feeds the misfire and comment delivery
+      work. Mods docs: `docs/reference/mods-*.md`.
 - Privacy: transcript excerpts and results kept in the project are committed and pushed with it.
     - Example: the transcript evidence in `docs/icebox-task-references/comment-delivery.md`.
 - Show Claude's CAPS warnings, such as an ask before an irreversible change, in red in the reply pane.
     - Today red marks only links to files outside the project, in the `.file-ref.outside` rule in `web/reader.css`.
+- An output style that makes Claude's replies understood the first time.
+    - Why: unclear replies make the user repeat the same correction again and again. That delays everything, and it is the most severe problem.
 - Rules in effect: when this task starts, copy every rule in effect into one list here, word for word. Then decide each rule's fate.
     - Places to copy from, and look for more: `~/.claude/CLAUDE.md`, the project `CLAUDE.md`, this file's rules, `REPLY_PROMPT` in `server.mjs`, the Concise output style, the tickler's guidance in its `register.js`, the `:about` entries in `package.json`, rule-like code comments, skills, hooks and settings files.
-    - Continuous: collect every local rule that isn't uniform into one list file, and leave it. Then remove rules one by one, logging each in that file, as work shows what to do with them.
-    - Parked: Collect all the important reply rules.
-      - start: 2026-12-11 15:14
-      - budget: 20m
-      - The user's 15 session rules: `docs/icebox-task-references/session-rules-2026-12-11.md`.
-      - Rules Claude collected from five sources, not yet chosen by the user: `docs/icebox-task-references/reply-rules.md`.
 - Server restart that keeps the work: today a `server.mjs` change needs a manual restart, which ends the claude session.
     - Wanted: tell the user, restart, and open a tab again for the sessions that were alive. No reconnect code.
     - Unchecked idea: `node --watch server.mjs` restarts the server on a change, and claude starts with `--continue`.
@@ -99,44 +67,12 @@
 - Rule clash: the drift rule in `docs/workbox.md` stops all work on drift, with no exception for parallel work that fits a free task slot.
 - Delegate test work to an agent in a worktree: figure out how.
     - Related: the icebox entry on manual testing in two worktrees, where the fixed build-watch port allows one `pnpm watch`.
-- We want to restrict the files that need watching in `pnpm watch`. It has nothing to do with the double reload.
+- Review `pnpm watch`: does it rebuild on changes outside `web/`, such as docs, so the page reloads for no reason?
     - Known: the server tells the tab to reload only when `dist/index.html` changes. Not read: what triggers a rebuild.
 - Page tests: the run of 2026-12-09 at 10:44 passed 2 of 4, since the test page went away mid-run. No run has confirmed 4 of 4 since.
     - Everything about the page tests, this run included: `docs/icebox-task-references/automated-page-tests.md`.
 - Conflict: instructions pull apart, and Claude picks a side unseen. Idea: a skill that shows what drove a reply. Context: `docs/icebox-task-references/conflict.md`.
-    - Idea: an instruction makes Claude say when a rule stopped a reply or two rules clashed, and which rules, to debug rules that don't take effect.
-- Indented wrap when viewing code: a wrapped line continues at its own indent.
-    - Applies to both the file peek (`web/refs.js`) and code blocks in the reply pane's markdown.
-
-- The user's own long messages, such as a batch of comments, take too much space on the reply page.
-- Later, not now: pick the next task with a lightweight version of Mark Forster's FVP, since comparing a long inline list is hard.
-- Delegate: make the rabbit-hole rule fire: a hook counts turns and minutes since the last commit, and escalates.
-    - Design: `docs/icebox-task-references/rabbit-hole-hook.md`. Overlaps the task timer in the workbox.
-    - Builder tries to break it: replay the 2026-12-08 reply-rewrite loop, count false alarms on a long code task.
-- Organize personal files.
-- Parked: Output style trial: make the basic reply rules stick.
-  - start: 2026-12-11 19:46
-  - budget: 20m
-  - Merged, parked on 2026-12-11: One single reply rule, taken from live examples, as one line in an output style file.
-    - start: 2026-12-11 21:22
-    - budget: 10m
-    - Next time: start from recorded examples, such as `docs/icebox-task-references/communication-gap.md`, not from rules Claude writes.
-  - Problem first: the rules in the system prompt at session start don't take effect. Try A, B, C. A is an output style. B and C aren't chosen yet.
-  - Basic rules to start with: numbering, headings, one sentence per line, no paragraphs, inline links.
-  - Continuous: every reply-format problem goes here, and the output style grows from it.
-  - The user's 15 session rules: `docs/icebox-task-references/session-rules-2026-12-11.md`.
-  - Rules Claude collected from five sources, not yet chosen by the user: `docs/icebox-task-references/reply-rules.md`.
-  - Merged from the queue: Recover the reply format: no paragraphs, short sentences, numbered bullets.
-  - Brought in from the icebox: An output style that makes Claude's replies understood the first time.
-    - Why: unclear replies make the user repeat the same correction again and again. That delays everything, and it is the most severe problem.
-  - The user never wants "Lead with the result". The active Concise output style says it, so the two clash.
-  - Any rule list must be approved by the user before it is written anywhere.
-  - Reply problems the user named on 2026-12-11:
-    - Claude's replies mix facts, opinions, inferences and corrections in one neutral tone, so the user can't tell them apart.
-    - Linking doesn't work well.
-    - Sentences: at most two clauses that support each other, and a sentence of limited length.
-    - Numbering is inconsistent: sometimes numbered, sometimes not.
-    - The current task is sometimes missing from a reply.
-    - Replies are too long and explanatory. The user could read one sentence per item.
-    - Claude spoke on the user's behalf and guessed what the user wanted. The user asked never to do that.
-    - Claude called a file "your session rules" although Claude wrote it and the user never reviewed it.
+- Delegate: make the rabbit-hole rule fire.
+  - A hook counts turns and minutes since the last commit, and escalates.
+  - Design: `docs/icebox-task-references/rabbit-hole-hook.md`.
+  - The agent that builds it also tries to break it. Replay the 2026-12-08 transcript, where the hook must fire during the reply-rewrite loop. Replay a long code task without commits, and count the false alarms.
