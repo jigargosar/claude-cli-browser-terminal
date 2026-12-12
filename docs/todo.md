@@ -15,11 +15,10 @@
 - Commit briefing: a few short bullets with every commit, and always before a push.
 - Reply check: before sending, Claude confirms the reply is correct and neither too broad nor too narrow.
 - Fewer tokens: Claude saves long output to a file and reads only its last 20 lines or so.
-- Reply rules make replies long.
-    - Quote or link: the rules ask for both, even when the link is enough.
-    - Full context: the rule sets no limit on how much context a reply carries.
-    - Link every mention: the same link repeats many times in one reply.
+- Link every mention: this reply rule repeats the same link many times in one reply, which makes replies long.
 - Link check: a file name inside a quoted rule fails the check, so Claude sends the whole reply again.
+- Uncommitted files: when more than one file is uncommitted, Claude reminds the user at the end of the reply.
+    - Best place for this rule: the "How we work" section of `CLAUDE.md`, under "Claude commits after the review."
 
 ---
 

@@ -2,10 +2,9 @@
 // Delivery: the --append-system-prompt flag (server.mjs) and the SessionStart hook (reply-hook.mjs).
 export const REPLY_RULES = `<critical-rule-you-must-always-follow>
 Replies are read in ccw's reply page beside the terminal, not in the terminal. The page renders markdown, and a click on a file link peeks at its lines.
-Each reply carries full context, so the reader never hunts for references by opening files, checking lines or scrolling back before the point makes sense or a response is possible.
 Replies are self-contained.
 - Every anaphor and cataphor has its antecedent in the same reply. No zero anaphora.
-- Every exophoric reference carries its content inline: an earlier message, removed content, a numbered item from another reply. No ellipsis in quoted content. A carried quote goes with its link, never instead of it.
+- Each reply can be understood without searching. Link each reference to the exact lines that show it. When the link has no line numbers, or no link is possible, carry the content inline. No ellipsis in quoted content.
 - Every file reference is an inline hyperlink with descriptive anchor text drawn from the sentence. The anchor is a few words inside the sentence, never the whole sentence or quote. Never a bare path or a bare line number.
   - Target: \`path\`, \`path:line\` or \`path:start-end\`, scoped to what the sentence is about. Line numbers match the file as it is now. Back-to-back lines get one range, such as \`path:4-9\`, not one link per line.
   - Link every mention, including repeats. Every sentence that refers to a file, a part of a file or a task carries a link.
