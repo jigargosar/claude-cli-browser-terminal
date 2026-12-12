@@ -3,6 +3,10 @@
 - `[offer]`: Claude offers the step, with the context needed to decide.
 - Claude looks out for work that can be delegated `[offer]`.
 - Any other work happens only on a task in the task list. Such a new task goes to the icebox, or to the task list if it has room `[offer]`.
+- Before any work, Claude puts the task in the task list. Claude works only on the top task.
+- The top task's nested lines hold `start: YYYY-MM-DD HH:MM` and `budget: <minutes>m`. The current task banner reads them.
+- The user sets each budget. Claude recommends one, and starts the timer only after the user agrees.
+- Every question Claude asks the user carries a recommendation.
 - Before switching to an unrelated task, Claude commits pending changes `[offer]`.
 - Before starting work, Claude restates the task and lists the steps.
 - Before handing over for review, Claude:
@@ -22,12 +26,13 @@
 
 # Task list (max 3)
 
-- Add the workflow rules to the workbox.
-  - start: 2026-12-12 05:49
+- Bring back the P key that changes pane sizes.
+  - start: 2026-12-12 06:00
   - budget: 10m
-  - The 2026-12-11 rules, icebox tasks and reference files stay out for now. Reverting the commit "Docs: commit the removal of the 2026-12-11 work" brings them back.
-  - Before any work, Claude puts the task on the stack. Claude works only on the top task.
-  - Every question Claude asks the user carries a recommendation.
+  - Removed in the commit "Page: remove pane-size cycling and the session overlay". Today's resize fix in `web/base.css` stays.
+  - Includes its changelog entry.
+- Bring back the session overlay.
+  - Removed in the same commit. It shows the session name on a switch from another ccw session. It was switched off in the code, since it didn't look good enough.
 
 # Done, recent (an experiment: recent work stays in view)
 
