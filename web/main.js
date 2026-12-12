@@ -11,7 +11,7 @@ import { tabbable } from "tabbable";
 
 const status = document.getElementById("reply-status");
 
-const divider = initDivider({ onDragEnd: terminal.refit });
+initDivider({ onDragEnd: terminal.refit });
 
 // The conversation as the server read it from claude's transcript. Views are functions of this list.
 let items = [];
@@ -71,7 +71,6 @@ settings.onSave(server.saveSettings);
 // Comments go to claude as one pasted message, then Enter, as if typed in the terminal. Focus stays where it is: the
 // reply pane is where reading and commenting go on.
 comments.init({
-  cycleDivider: divider.cycle,
   send: (text) => {
     terminal.paste(text);
     server.input("\r");
@@ -159,38 +158,3 @@ document.addEventListener("focusout", () =>
     else terminal.focus();
   }),
 );
-
-// Session overlay: the session's name. The /rename name, else Claude Code's automatic title. Both are transcript lines
-// the page gets as raw items, "custom-title" with customTitle and "ai-title" with aiTitle.
-const sessionOverlay = document.getElementById("session-overlay");
-const titleOf = (type, field) => {
-  const line = items.findLast((i) => i.kind === "raw" && i.type === type);
-  return line && JSON.parse(line.json)[field];
-};
-const sessionName = () => titleOf("custom-title", "customTitle") ?? titleOf("ai-title", "aiTitle") ?? "Unnamed session";
-let sessionOverlayTimer = null;
-// It shows only on a switch from another ccw session. Each session has its own localhost port, and a cookie is shared
-// across ports (RFC 6265, section 8.5), so the cookie holds the port of the last ccw window focused. A desktop switch, or
-// a return from a tab or window that isn't ccw, finds this tab's own port there and shows nothing.
-const SESSION_COOKIE = "ccw-last-session";
-const thisSession = location.port;
-const lastSession = () => document.cookie.split("; ").find((c) => c.startsWith(`${SESSION_COOKIE}=`))?.slice(SESSION_COOKIE.length + 1);
-const markSession = () => {
-  document.cookie = `${SESSION_COOKIE}=${thisSession}; path=/; SameSite=Strict`;
-};
-markSession();
-// Focus, not visibility: two ccw windows side by side both stay visible, and only focus moves between them. A tab
-// switch moves focus too.
-// Disabled until the overlay looks good enough to use (docs/icebox.md, the session overlay hypothesis).
-const SESSION_OVERLAY_ENABLED = false;
-window.addEventListener("blur", markSession);
-window.addEventListener("focus", () => {
-  if (!SESSION_OVERLAY_ENABLED) return;
-  if (lastSession() !== thisSession) {
-    sessionOverlay.textContent = sessionName();
-    sessionOverlay.classList.add("show");
-    clearTimeout(sessionOverlayTimer);
-    sessionOverlayTimer = setTimeout(() => sessionOverlay.classList.remove("show"), 1200);
-  }
-  markSession();
-});

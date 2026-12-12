@@ -236,8 +236,7 @@ const labelTargets = () => {
 // Every key checks the mode first, and each mode owns its keys. Only keys that reach the pane, so a focused terminal
 // keeps its keys. Box: the textarea owns every key (below). Labels: they show (views/hints.js). Grid: a sentence is
 // picked; each entry's key presses it, Shift with the key also sends all comments, and Esc closes the grid and drops
-// the pick. Reading: F shows the labels, Shift+F changes what F labels, P cycles the pane divider (divider.js). All
-// three work on older pages too.
+// the pick. Reading: F shows the labels, Shift+F changes what F labels. Both work on older pages too.
 pane.addEventListener("keydown", (event) => {
   if (!box.hidden || event.ctrlKey || event.altKey || event.metaKey) return;
   if (hints.active()) return hints.key(event);
@@ -259,10 +258,6 @@ pane.addEventListener("keydown", (event) => {
   if (key === "f" && event.shiftKey) {
     event.preventDefault();
     return nextMode();
-  }
-  if (key === "p" && !event.shiftKey) {
-    event.preventDefault();
-    return cycleDivider();
   }
   if (key !== "f") return;
   event.preventDefault();
@@ -313,8 +308,6 @@ export const setDisconnected = () => {
 
 // Sends every comment to claude as one message. Set by init.
 let send = null;
-// Moves the pane divider to its next stop. Set by init.
-let cycleDivider = null;
 const sendAll = async () => {
   if (readOnly || comments.length === 0) return;
   if (disconnected) {
@@ -329,7 +322,6 @@ const sendAll = async () => {
 
 export const init = (wiring) => {
   send = wiring.send;
-  cycleDivider = wiring.cycleDivider;
   submit.addEventListener("click", sendAll);
   // Alt+Enter or Ctrl+Enter anywhere in the reply pane sends. In the comment box it saves that comment first.
   // Alt+Enter, because right Ctrl is the speech-to-text key.

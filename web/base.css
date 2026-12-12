@@ -32,7 +32,9 @@
 html, body { margin: 0; height: 100%; overflow: hidden; background: var(--term-bg); }
 body { display: flex; }
 
-/* --split: terminal pane width, and --pane-min: the smallest either pane gets. Both are set by divider.js. */
+/* --split: terminal pane width, set by divider.js. --pane-min: the smallest either pane gets. Without it the terminal
+   pane can't get narrower than its canvas, so each refit resizes the pane again: a ResizeObserver loop. */
+body { --pane-min: 10%; }
 #terminal-pane { flex: 0 1 var(--split); min-width: var(--pane-min); padding: 14px 6px 14px 18px; box-sizing: border-box; position: relative; }
 #divider { flex: none; width: 8px; cursor: col-resize; background: var(--term-bg); position: relative; touch-action: none; }
 #divider::after { content: ""; position: absolute; inset: 0 3px; background: #2a2e36; transition: background 0.15s; }
