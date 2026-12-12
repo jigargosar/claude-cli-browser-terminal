@@ -49,7 +49,7 @@ const HOOK_SETTINGS = JSON.stringify({
 });
 
 // Usage: node server.mjs [claude args]. All args pass through to claude as is.
-// Port: CC_WEB_PORT if set (pnpm test uses 7682), else a free one.
+// Port: CC_WEB_PORT if set, else a free one.
 // Tells claude how to write references, so each one resolves on its own, and the page can link every file reference to its lines (web/refs.js).
 const REPLY_PROMPT = `<critical-rule-you-must-always-follow>
 Replies are read in ccw's reply page beside the terminal, not in the terminal. The page renders markdown, and a click on a file link peeks at its lines.

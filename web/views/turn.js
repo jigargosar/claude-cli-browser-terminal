@@ -1,4 +1,4 @@
-// One turn as a page: what Claude did, not only what it said. Approved mockup: docs/mockups/turn-insight.html.
+// One turn as a page: what Claude did, not only what it said.
 // The prompt and Claude's text show as is. Everything between two texts is one group, closed:
 //   level 1, the group line: tool count, time, failures, tool chips; or the tool running now.
 //   level 2, the open group: one row per item, in arrival order: tools, thoughts, and housekeeping (hooks, API
@@ -6,7 +6,7 @@
 //   level 3, an open row: a tool call's Request (its input as a table); a result's Response and Allowed by; or a
 //            housekeeping detail.
 // A type the filter hides (entry-filter.js) has no row in the group. "All", the group's last row, holds every entry
-// in arrival order, each with a checkbox that shows or hides its type. Approved mockup: docs/mockups/entry-filter.html.
+// in arrival order, each with a checkbox that shows or hides its type.
 // Rendering is generic: any object becomes a key/value table. Only an input with old_string and new_string gets a diff.
 // A page only appends or updates in place, so open folds stay open and comments on Claude's text survive.
 

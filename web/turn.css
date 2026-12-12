@@ -1,4 +1,4 @@
-/* What Claude did in a turn (views/turn.js). Approved mockup: docs/mockups/turn-insight.html. */
+/* What Claude did in a turn (views/turn.js). */
 /* Note: the CSS below is not idiomatic. Use your own judgment; do not infer conventions from it. */
 
 /* The turn's status, pinned at the top of the reply. -32px: #reply's top padding. */
@@ -48,7 +48,7 @@
 #reply .row.thinking.empty { color: #fff; background: #b3261e; font-weight: 600; font-style: normal; padding: 4px 8px; border-radius: 4px; }
 #reply .rows details .rows { margin: 6px 0 2px; }
 
-/* "All": every entry, with the checkbox for its type. Approved mockup: docs/mockups/entry-filter.html. */
+/* "All": every entry, with the checkbox for its type. */
 #reply .group .all { padding: 7px 12px; }
 #reply .all-row { display: grid; grid-template-columns: 17em minmax(0, 1fr); gap: 10px; align-items: baseline; }
 #reply .all-row > :not(label) { min-width: 0; }

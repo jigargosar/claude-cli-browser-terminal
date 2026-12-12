@@ -1,6 +1,6 @@
 // Labels: a key labels every target in view, a sentence or a link, and typing a label picks that target. A capital
-// last letter, typed with Shift, picks it for the secondary action. The same key, or Esc, ends it. Approved mockup:
-// docs/mockups/label-hints.html. Scrolling, or opening or closing a fold, also ends it: the targets move.
+// last letter, typed with Shift, picks it for the secondary action. The same key, or Esc, ends it.
+// Scrolling, or opening or closing a fold, also ends it: the targets move.
 // views/comments.js decides when a key belongs here and what the targets are.
 const reply = document.getElementById("reply");
 

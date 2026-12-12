@@ -1,5 +1,5 @@
-// The phrase grid's entries, in screen order: 6 on the top row, 5 on the bottom. Approved mockup:
-// docs/mockups/phrases.html. One key sends the entry's text as the comment; an entry with no text opens the box.
+// The phrase grid's entries, in screen order: 6 on the top row, 5 on the bottom.
+// One key sends the entry's text as the comment; an entry with no text opens the box.
 import { Check, CheckCheck, CircleCheck, CircleHelp, MessageSquare, Play, Search, Trash2, VolumeX, Wrench, X } from "lucide";
 
 export const PHRASES = [

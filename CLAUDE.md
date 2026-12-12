@@ -23,32 +23,34 @@
 - `follow-jsonl.mjs`: follows the transcript file and feeds the reply pane.
 - `web/`: the page source. Vite builds it into `dist/`, which the server serves.
 - `published-versions/`: release tarballs. The install command in `README.md` points here.
-- `docs/reference/`: research kept for reference.
+- `docs/reference/`: what the transcript file holds and how ccw follows it.
 - `docs/writing-sources/`: dated captures, kept as written. Look here for direction when writing a README, `CLAUDE.md`, a pitch or a forum post.
-- `docs/mockups/`: HTML mockups, approved before the page implements them.
-- `docs/vendor-library-documentation/`: downloaded Claude Code docs.
 - `CHANGELOG.md`: the only release notes.
-- `docs/workbox.md`: what we work on now.
-- `docs/icebox.md`: tasks set aside for later. An entry Claude adds is 3 lines at most.
+- `docs/todo.md`: bugs and ideas for the app, one line each.
 
-# Autoloaded files
+# How we work
 
-@docs/workbox.md
+- The user says what to work on, in chat. With nothing named, Claude picks from `docs/todo.md` and says which.
+- Claude works to the end without check-ins, and makes the small decisions itself.
+- The user reviews once, at the end. Concerns from the review are fixed next, in the same session.
+- Claude commits after the review.
+- A big task is split into commits, not into list entries.
+- `docs/todo.md` is the only list. A finished item's line is deleted in the commit that finishes it.
+- No status, dates, budgets, plans, handoffs or done lists in files. Git is the record.
+- No new process rules or process docs, unless the user asks.
 
 # Working in this repo
 
 - Run `pnpm watch` first, in its own terminal. It holds port 7689, and `pnpm ccw` refuses to start without it.
-- Tests: `pnpm test:unit`. Never run `pnpm test` without the user's approval, since it starts a real claude session. Offer it when a plan would gain from it.
 - To drive the page in a browser, start the server with `CC_WEB_NO_OPEN=1`. Only one tab can attach.
 - Browser libraries come from `node_modules`, not a CDN.
-- Before deleting anything, or any change that can't be undone, ask the user in ALL CAPS and wait. Git can't undo changes to a git-ignored file or a file outside the repo.
+- Before deleting anything, or any change that can't be undone, ask the user in ALL CAPS and wait. Git can't undo changes to a git-ignored file or a file outside the repo. Config files in use are never deleted.
 - The server does not hot reload. A change to `server.mjs` or `follow-jsonl.mjs` needs a restart, which also ends the claude session. Ask the user to restart.
 
 # Changelog
 
 - An entry is needed for each change to app code or user-facing docs, whether or not a user can notice it.
-  - A comment-only change: Claude asks the user whether it gets an entry.
-  - Dev tooling, tests and their scripts get no entry.
+  - Comment-only changes and dev tooling get no entry.
 - Entries go under `[Unreleased]`, in a Keep a Changelog group such as Added, Changed or Fixed.
 - Claude may write an entry any time, but never commits one without the user's acknowledgment.
 - A released section is never modified, not even for a typo.
