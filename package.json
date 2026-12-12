@@ -12,6 +12,9 @@
   "files": [
     "server.mjs",
     "follow-jsonl.mjs",
+    "file-ref-pattern.mjs",
+    "reply-hook.mjs",
+    "reply-rules.mjs",
     "dist",
     "README.md",
     "CHANGELOG.md"
@@ -52,6 +55,7 @@
     "get-port": "7.2.0",
     "globby": "16.2.4",
     "launch-editor": "2.14.2",
+    "marked": "18.1.1",
     "open": "11.0.4",
     "simple-git": "4.1.0",
     "sirv": "3.0.2",
@@ -79,7 +83,6 @@
     "dompurify": "3.4.17",
     "is-port-reachable": "4.0.0",
     "lucide": "1.70.0",
-    "marked": "18.1.1",
     "marked-highlight": "2.2.4",
     "prettier": "^3.9.10",
     "replace-in-file": "9.0.0",

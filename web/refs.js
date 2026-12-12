@@ -8,12 +8,8 @@ import { unifiedMergeView } from "@codemirror/merge";
 import { EditorSelection, EditorState, RangeSetBuilder, Text } from "@codemirror/state";
 import { oneDark } from "@codemirror/theme-one-dark";
 import { Decoration, EditorView, lineNumbers } from "@codemirror/view";
+import { REF } from "../file-ref-pattern.mjs";
 import { inView } from "./views/hints.js";
-
-// A path with an extension, with an optional drive, ./ or ~/ start, then an optional line or range: `:83`, `:83-90`,
-// `#L83`, `#L83-L90`. Not inside a longer word or a URL.
-const REF =
-  /(?<![\w@/\\.:-])((?:[A-Za-z]:[\\/]|\.{1,2}[\\/]|~[\\/])?(?:[\w@.-]+[\\/])*[\w@-][\w@.-]*\.[A-Za-z]\w{0,7})(?:(?::|#L)(\d+)(?:-L?(\d+))?)?(?![\w/\\])/g;
 
 const reply = document.getElementById("reply");
 const term = document.getElementById("term");

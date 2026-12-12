@@ -190,6 +190,9 @@ importers:
       launch-editor:
         specifier: 2.14.2
         version: 2.14.2
+      marked:
+        specifier: 18.1.1
+        version: 18.1.1
       open:
         specifier: 11.0.4
         version: 11.0.4
@@ -266,9 +269,6 @@ importers:
       lucide:
         specifier: 1.70.0
         version: 1.70.0
-      marked:
-        specifier: 18.1.1
-        version: 18.1.1
       marked-highlight:
         specifier: 2.2.4
         version: 2.2.4(marked@18.1.1)

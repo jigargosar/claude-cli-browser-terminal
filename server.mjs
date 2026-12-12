@@ -18,6 +18,7 @@ import sirv from "sirv";
 import writeFileAtomic from "write-file-atomic";
 import { WebSocketServer } from "ws";
 import { followJsonl } from "./follow-jsonl.mjs";
+import { REPLY_RULES } from "./reply-rules.mjs";
 
 // The page and its browser libraries, built by Vite from web/ into dist/.
 const DIST_DIR = `${import.meta.dirname}/dist`;
@@ -37,9 +38,13 @@ const hookScript = [
   "if (res.status >= 300) throw new Error(process.env.CC_WEB_SESSION_URL + ' responded ' + res.status);",
 ].join(" ");
 const hook = { type: "command", command: `node --input-type=module -e "${hookScript}"` };
+// Gives claude the reply rules at SessionStart, and checks the finished reply's file references at Stop.
+// A session opened from claude's agents list keeps --settings but loses --append-system-prompt, so the flag alone misses it.
+const replyHook = { type: "command", command: "node", args: [path.join(import.meta.dirname, "reply-hook.mjs")], timeout: 15 };
 const HOOK_SETTINGS = JSON.stringify({
   hooks: {
-    SessionStart: [{ hooks: [hook] }],
+    SessionStart: [{ hooks: [hook, replyHook] }],
+    Stop: [{ hooks: [replyHook] }],
     UserPromptSubmit: [{ hooks: [hook] }],
     PostToolUse: [{ matcher: "EnterWorktree|ExitWorktree", hooks: [hook] }],
     // Claude waits on the user: a permission dialog or a question. The page then says Waiting, not Running.
@@ -50,24 +55,7 @@ const HOOK_SETTINGS = JSON.stringify({
 
 // Usage: node server.mjs [claude args]. All args pass through to claude as is.
 // Port: CC_WEB_PORT if set, else a free one.
-// Tells claude how to write references, so each one resolves on its own, and the page can link every file reference to its lines (web/refs.js).
-const REPLY_PROMPT = `<critical-rule-you-must-always-follow>
-Replies are read in ccw's reply page beside the terminal, not in the terminal. The page renders markdown, and a click on a file link peeks at its lines.
-Each reply carries full context, so the reader never hunts for references by opening files, checking lines or scrolling back before the point makes sense or a response is possible.
-Replies are self-contained.
-- Every anaphor and cataphor has its antecedent in the same reply. No zero anaphora.
-- Every exophoric reference carries its content inline: an earlier message, removed content, a numbered item from another reply. No ellipsis in quoted content. A carried quote goes with its link, never instead of it.
-- Every file reference is an inline hyperlink with descriptive anchor text drawn from the sentence. The anchor is a few words inside the sentence, never the whole sentence or quote. Never a bare path or a bare line number.
-  - Target: \`path\`, \`path:line\` or \`path:start-end\`, scoped to what the sentence is about. Line numbers match the file as it is now. Back-to-back lines get one range, such as \`path:4-9\`, not one link per line.
-  - Link every mention, including repeats. Every sentence that refers to a file, a part of a file or a task carries a link.
-  - Name a task by its short name, linked to its line in the task list file.
-  - Link text never repeats the quote it carries. The quote holds the content, and the link names it in a few words.
-  - Bad: "line 19 could go", "\`docs/a.md:19\` could go". Good: "[the retry loop](docs/a.md:19) could go".
-  - A folder, a deleted file or a path with spaces can't be linked. Write its bare path in inline code.
-- Lists are numbered, so the reader can answer an item by its number.
-In files you write, no line-number references. They drift.
-</critical-rule-you-must-always-follow>`;
-const claudeArgs = ["--settings", HOOK_SETTINGS, "--append-system-prompt", REPLY_PROMPT, ...process.argv.slice(2)];
+const claudeArgs = ["--settings", HOOK_SETTINGS, "--append-system-prompt", REPLY_RULES, ...process.argv.slice(2)];
 const fixedPort = process.env.CC_WEB_PORT ? Number(process.env.CC_WEB_PORT) : null;
 
 if (!existsSync(HTML_PATH)) throw new Error(`${HTML_PATH} is missing: run pnpm watch`);
