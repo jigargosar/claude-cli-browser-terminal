@@ -41,8 +41,6 @@
 - No new process rules or process docs, unless the user asks.
 - `go` or `go ahead`, anywhere in a message -> do the work in the same turn, even when the message contains a question. Answer the question too. It wins over the rule to answer first and then stop.
 - When the user rejects multiple solutions, restate your understanding of the need and what was ruled out. Then recommend a direction and ask where it is off.
-- Digging deeper and deeper counts as drift, even inside a task.
-- The user confronting, teaching or getting frustrated with Claude counts as a rabbit hole.
 - Never change a file outside the project. Put the change on the clipboard, and say which file it goes in and why.
 - When the user has to do something by hand, offer a clip.
 - Never merge a branch. Squash it into one commit on main.
