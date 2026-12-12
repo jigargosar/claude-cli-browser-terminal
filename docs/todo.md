@@ -2,7 +2,7 @@
 
 ## Focus
 
-- Focus header: the page always shows the current task, the number of parked issues and the number of open conflicts.
+- Focus header: the page always shows the current task, a timer of the time spent on it, the number of parked issues and the number of open conflicts.
 - Typing budget: show how much the user has typed on the current task, and nudge when it runs over.
 - Conversation limit: cap how long a conversation goes on without work done.
 - Session summary: across sessions, count the turns that were only talk and the turns that did work.
@@ -19,6 +19,11 @@
 - Link check: a file name inside a quoted rule fails the check, so Claude sends the whole reply again.
 - Uncommitted files: when more than one file is uncommitted, Claude reminds the user at the end of the reply.
     - Best place for this rule: the "How we work" section of `CLAUDE.md`, under "Claude commits after the review."
+- Known rules to clean up. The originals stay as they are until then.
+    - Ask in ALL CAPS before deleting (project `CLAUDE.md`): don't ask again when the user named the exact thing to delete.
+    - Offer a clip when the user has to do something by hand (project `CLAUDE.md`): decide whether to keep it, and where.
+    - Answer first, then stop (global `CLAUDE.md`): stop only when the message asks for no work.
+    - Label guesses and recall (global `CLAUDE.md`): use a word or two, not an extra sentence.
 
 ---
 
