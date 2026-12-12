@@ -26,13 +26,10 @@
 
 # Task list (max 3)
 
-- Bring back the P key that changes pane sizes.
-  - start: 2026-12-12 06:00
-  - budget: 10m
-  - Removed in the commit "Page: remove pane-size cycling and the session overlay". Today's resize fix in `web/base.css` stays.
-  - Includes its changelog entry.
 - Bring back the session overlay.
-  - Removed in the same commit. It shows the session name on a switch from another ccw session. It was switched off in the code, since it didn't look good enough.
+  - start: 2026-12-12 06:02
+  - budget: 10m
+  - Removed in the commit "Page: remove pane-size cycling and the session overlay". It shows the session name on a switch from another ccw session. It was switched off in the code, since it didn't look good enough.
 
 # Done, recent (an experiment: recent work stays in view)
 
