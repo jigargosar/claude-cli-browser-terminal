@@ -14,7 +14,7 @@
 # Next: other apps
 
 - Use ccw daily to build other apps.
-- Current app: quick notes (QN), the `quick-notes-v2` project.
+- Current app: [Quickie Notes](C:/Users/jigar/projects/quick-notes-collection/quick-notes-v2) (QN).
 
 # Files
 
