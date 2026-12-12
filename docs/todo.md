@@ -7,6 +7,7 @@
 - Conversation limit: cap how long a conversation goes on without work done.
 - Session summary: across sessions, count the turns that were only talk and the turns that did work.
 - Rabbit holes and drift: add one tight rule that covers both.
+- Bring over DCDCDC.
 
 ---
 
@@ -16,7 +17,6 @@
 - Reply check: before sending, Claude confirms the reply is correct and neither too broad nor too narrow.
 - Fewer tokens: Claude saves long output to a file and reads only its last 20 lines or so.
 - Link every mention: this reply rule repeats the same link many times in one reply, which makes replies long.
-- Link check: a file name inside a quoted rule fails the check, so Claude sends the whole reply again.
 - Uncommitted files: when more than one file is uncommitted, Claude reminds the user at the end of the reply.
     - Best place for this rule: the "How we work" section of `CLAUDE.md`, under "Claude commits after the review."
 - Known rules to clean up. The originals stay as they are until then.
@@ -62,3 +62,4 @@
 - Run ccw from two worktrees at once. The build-watch port 7689 is fixed.
 - On a tab switch, show clearly which project and session this is. Declutter the top bar with it.
 - The Clawd mascot doesn't render in the browser terminal.
+- Auto mod: explore this new feature.

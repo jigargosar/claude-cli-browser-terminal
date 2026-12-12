@@ -37,23 +37,52 @@ const linkProblem = (href) => {
   return last > count ? `The link target ${href} is past the end of the file, which has ${count} lines.` : null;
 };
 
+// The text and inline code of one block, in order. Link text is linked already, so links are left out.
+const leavesOf = (tokens) =>
+  tokens.flatMap((t) => {
+    if (t.type === "link" || t.type === "image") return [];
+    if (t.tokens) return leavesOf(t.tokens);
+    return t.type === "text" || t.type === "codespan" ? [t] : [];
+  });
+
+// The files one block names without a link. Text in quotation marks is someone else's words, so it is left alone.
+// A quote can span several tokens, e.g. inline code inside it, so quotes are found in the block's whole text.
+const QUOTE = /"[^"]*"|“[^”]*”/g;
+const unlinkedIn = (tokens) => {
+  const leaves = leavesOf(tokens);
+  // Quotation marks inside inline code are code. The blanks keep every position the same.
+  const prose = leaves.map((t) => (t.type === "codespan" ? t.text.replace(/["“”]/g, " ") : t.text)).join("");
+  const quotes = [...prose.matchAll(QUOTE)].map((m) => ({ from: m.index, to: m.index + m[0].length }));
+  const found = [];
+  let start = 0;
+  for (const leaf of leaves) {
+    for (const m of leaf.text.matchAll(REF)) {
+      const at = start + m.index;
+      // Inline code with more than the path is a command or code, not a reference.
+      if (leaf.type === "codespan" && m[0] !== leaf.text) continue;
+      if (quotes.some((q) => q.from <= at && at < q.to)) continue;
+      if (findFile(m[1])) found.push(m[0]);
+    }
+    start += leaf.text.length;
+  }
+  return found;
+};
+
+// The inline content a block holds, one list per table cell. Containers such as lists hold blocks instead.
+const inlineOf = (token) => {
+  if (token.type === "table") return [...token.header, ...token.rows.flat()].map((cell) => cell.tokens);
+  return token.tokens && ["paragraph", "heading", "text"].includes(token.type) ? [token.tokens] : [];
+};
+
 const problemsOf = (reply) => {
   const problems = new Set();
   const skipped = new Set();
   marked.walkTokens(marked.lexer(reply), (token) => {
     if (skipped.has(token)) return;
-    // Link text is linked already. A block quote is someone else's words.
-    if (token.type === "link" || token.type === "blockquote" || token.type === "image") {
-      marked.walkTokens(token.tokens ?? [], (inner) => skipped.add(inner));
-      if (token.type === "link") problems.add(linkProblem(token.href));
-      return;
-    }
-    if (token.tokens || (token.type !== "text" && token.type !== "codespan")) return;
-    for (const m of token.text.matchAll(REF)) {
-      // Inline code with more than the path is a command or code, not a reference.
-      if (token.type === "codespan" && m[0] !== token.text) continue;
-      if (findFile(m[1])) problems.add(`${m[0]} is not a link.`);
-    }
+    // A block quote is someone else's words.
+    if (token.type === "blockquote") marked.walkTokens(token.tokens, (inner) => skipped.add(inner));
+    else if (token.type === "link") problems.add(linkProblem(token.href));
+    else for (const ref of inlineOf(token).flatMap(unlinkedIn)) problems.add(`${ref} is not a link.`);
   });
   problems.delete(null);
   return [...problems];

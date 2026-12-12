@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
   panes, and so on.
 - Either pane can shrink to a tenth of the window. The terminal used to stop at 480px and the reply pane at 380px.
 - A finished reply is checked for files it names without a link, and for links to missing files or lines. Claude then
-  sends the reply once more, corrected.
+  sends the reply once more, corrected. File names inside quotation marks are left alone.
 
 ### Changed
 - Claude's replies link to the exact lines they refer to, and repeat the content only when a link can't show it.
