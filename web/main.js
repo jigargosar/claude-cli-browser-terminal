@@ -6,6 +6,7 @@ import { connect } from "./socket.js";
 import "./reader.js";
 import * as settings from "./settings.js";
 import * as last from "./views/last.js";
+import * as currentTask from "./current-task.js";
 import * as comments from "./views/comments.js";
 import { tabbable } from "tabbable";
 
@@ -36,9 +37,11 @@ const server = connect({
     comments.clear();
     last.reset();
     last.show(items);
+    currentTask.show(items);
   },
   onItem: (item) => {
     items.push(item);
+    if (item.kind === "hook") currentTask.show(items);
     // Comments live on the latest page. A growing turn only appends. A new turn joins the page while comments are
     // pending, so they clear only when a new turn replaces the page, with none pending.
     if (last.show(items)) {

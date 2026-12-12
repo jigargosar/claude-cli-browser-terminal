@@ -65,6 +65,20 @@ body[data-focus="none"] #focus-mark {
 #reply-pane {
   flex: 1 1 0; min-width: var(--pane-min); display: flex; flex-direction: column; position: relative;  background: var(--paper); color: var(--ink);
 }
+/* Goal + timer (current-task.js): one row over the reply. It slides open when a task gets its timer, and the turn
+   bar and the gear move down with it. */
+#reply-pane { --task-height: 0px; }
+#reply-pane.has-task { --task-height: 38px; }
+#task-bar {
+  --task-ink: var(--ink-muted);
+  flex: none; height: var(--task-height); overflow: hidden; transition: height 0.25s; box-sizing: border-box;
+  display: flex; align-items: center; gap: 8px; padding: 0 18px; background: var(--tint); font: 14px/1.4 var(--sans); white-space: nowrap;
+}
+#task-bar small { font-size: 11px; color: var(--ink-muted); }
+#task-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+#task-time { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--task-ink); }
+#task-bar[data-state="wrap-up"] { --task-ink: var(--code-ink); }
+#task-bar[data-state="over"] { --task-ink: var(--outside); }
 .bar-button {
   font: 13px/1.4 var(--sans); color: var(--ink-muted); background: none; border: 1px solid transparent; border-radius: 6px;
   padding: 5px 10px; cursor: pointer;
@@ -72,10 +86,10 @@ body[data-focus="none"] #focus-mark {
 .bar-button:hover { color: var(--ink); background: var(--tint); }
 .bar-button:focus-visible, .seg button:focus-visible { outline: 2px solid var(--link); outline-offset: 1px; }
 /* The gear floats over the top right corner of the reply text, so the pane has no bar. */
-#settings-button { position: absolute; top: 8px; right: 10px; z-index: 1; font-size: 17px; line-height: 1; padding: 6px 8px; anchor-name: --settings; }
+#settings-button { position: absolute; top: calc(8px + var(--task-height)); transition: top 0.25s; right: 10px; z-index: 1; font-size: 17px; line-height: 1; padding: 6px 8px; anchor-name: --settings; }
 
 /* Back and forward through the turns, left of the gear (views/last.js). "new": newer output while an older page is open. */
-#turn-nav { position: absolute; top: 8px; right: 48px; z-index: 1; display: flex; align-items: center; gap: 2px;
+#turn-nav { position: absolute; top: calc(8px + var(--task-height)); transition: top 0.25s; right: 48px; z-index: 1; display: flex; align-items: center; gap: 2px;
   font: 13px/1.4 var(--sans); color: var(--ink-muted); }
 #turn-nav .bar-button { font-size: 17px; line-height: 1; padding: 4px 8px; }
 #turn-nav .bar-button:disabled { opacity: 0.35; cursor: default; background: none; }

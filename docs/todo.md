@@ -1,6 +1,6 @@
 # Todo
 
-- Goal + timer: find and fix the regression.
+- Goal + timer: fix the regression [step 2/2, start 2026-12-12 20:37, budget 35m]
 - Reply length: Claude's replies are too long.
 - P shortcut, which moves the pane divider: figure it out and make it ergonomic.
 - Focus header: the page always shows the current task, a timer of the time spent on it, the number of parked issues and the number of open conflicts.

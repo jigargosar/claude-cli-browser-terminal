@@ -5,6 +5,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 ### Added
+- A bar over the reply shows the current task, its step, and a live countdown of its time budget. It shows only in a
+  project whose hook prints the task, as `.claude/hooks/current-task.mjs` does here.
 - P in the reply pane moves the pane divider back and forth: a small terminal, equal panes, a small reply pane, equal
   panes, and so on.
 - Either pane can shrink to a tenth of the window. The terminal used to stop at 480px and the reply pane at 380px.
