@@ -6,6 +6,7 @@
 - Typing budget: show how much the user has typed on the current task, and nudge when it runs over.
 - Conversation limit: cap how long a conversation goes on without work done.
 - Session summary: across sessions, count the turns that were only talk and the turns that did work.
+- Global `CLAUDE.md`: fix the section "How we work and guardrails", which lost its main task line.
 
 ---
 
@@ -14,6 +15,7 @@
 - Commit briefing: a few short bullets with every commit, and always before a push.
 - Reply check: before sending, Claude confirms the reply is correct and neither too broad nor too narrow.
 - Fewer tokens: Claude saves long output to a file and reads only its last 20 lines or so.
+- Quote or link: the reply rules ask for both, and none lets Claude skip the quote when the link is enough. One cause of long replies.
 
 ---
 
