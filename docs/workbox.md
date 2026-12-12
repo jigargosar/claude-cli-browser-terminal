@@ -22,17 +22,10 @@
 
 # Task list (max 3)
 
-- Settle the uncommitted changes.
-  - start: 2026-12-12 05:36
-  - budget: 10m
-  - Show the user both groups before committing. Commit each on its own, so either can be reverted alone.
-  - Group 1: edits that look like an undo of the 2026-12-11 work. Pane-size cycling, the session overlay, the task timer rules and four reference files.
-  - Group 2: the resize fix in `web/base.css` with its changelog entry, and the 2026-12-12 workbox changes.
-- Review the banner hook.
-  - Recommended budget: 5m. It starts when this task reaches the top.
-  - The hook is `.claude/hooks/current-task-banner.mjs`, committed. The user reviews the result and the name "current task banner".
 - Add the workflow rules to the workbox.
-  - First the user decides: bring back the 2026-12-11 rules, icebox tasks and reference files, or not. Reverting the commit "Docs: commit the removal of the 2026-12-11 work" brings them back.
+  - start: 2026-12-12 05:49
+  - budget: 10m
+  - The 2026-12-11 rules, icebox tasks and reference files stay out for now. Reverting the commit "Docs: commit the removal of the 2026-12-11 work" brings them back.
   - Before any work, Claude puts the task on the stack. Claude works only on the top task.
   - Every question Claude asks the user carries a recommendation.
 
