@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Added
 - P in the reply pane moves the pane divider back and forth: a small terminal, equal panes, a small reply pane, equal
   panes, and so on.
+- A session name overlay, for switching between ccw sessions. It is switched off for now, so nothing changes on the page.
 - Either pane can shrink to a tenth of the window. The terminal used to stop at 480px and the reply pane at 380px.
 
 ### Fixed

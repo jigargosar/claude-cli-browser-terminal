@@ -26,11 +26,6 @@
 
 # Task list (max 3)
 
-- Bring back the session overlay.
-  - start: 2026-12-12 06:02
-  - budget: 10m
-  - Removed in the commit "Page: remove pane-size cycling and the session overlay". It shows the session name on a switch from another ccw session. It was switched off in the code, since it didn't look good enough.
-
 # Done, recent (an experiment: recent work stays in view)
 
 - 2026-12-09 Socket drops sends silently: after a disconnect the comments stay, and Send becomes Copy. An unknown message type shows in the red error banner.
