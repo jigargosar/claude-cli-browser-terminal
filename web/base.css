@@ -70,15 +70,11 @@ body[data-focus="none"] #focus-mark {
 #reply-pane { --task-height: 0px; }
 #reply-pane.has-task { --task-height: 38px; }
 #task-bar {
-  --task-ink: var(--ink-muted);
   flex: none; height: var(--task-height); overflow: hidden; transition: height 0.25s; box-sizing: border-box;
   display: flex; align-items: center; gap: 8px; padding: 0 18px; background: var(--tint); font: 14px/1.4 var(--sans); white-space: nowrap;
 }
-#task-bar small { font-size: 11px; color: var(--ink-muted); }
 #task-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
-#task-time { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--task-ink); }
-#task-bar[data-state="wrap-up"] { --task-ink: var(--code-ink); }
-#task-bar[data-state="over"] { --task-ink: var(--outside); }
+#task-time { font-variant-numeric: tabular-nums; color: var(--ink-muted); }
 .bar-button {
   font: 13px/1.4 var(--sans); color: var(--ink-muted); background: none; border: 1px solid transparent; border-radius: 6px;
   padding: 5px 10px; cursor: pointer;

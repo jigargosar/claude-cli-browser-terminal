@@ -1,5 +1,5 @@
 // The current task's clock, shared by the page (current-task.js) and the hook (.claude/hooks/current-task.mjs).
-// A task is { task, step, startedAt, budgetMs }.
+// A task is { task, startedAt, budgetMs }.
 import prettyMs from "pretty-ms";
 
 export const minutes = (ms) => (ms < 60_000 ? "<1m" : prettyMs(ms, { hideSeconds: true }));

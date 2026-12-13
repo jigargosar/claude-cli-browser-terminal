@@ -1,7 +1,6 @@
 // Goal + timer. Reads the current task, the first item in docs/todo.md, and prints it for the reply page
 // (web/current-task.js) and for claude. The item ends with its timer:
-//   - Fix the login bug. [step 2/2, start 2026-12-12 20:35, budget 35m]
-// step is optional.
+//   - Fix the login bug. [start 2026-12-12 20:35, budget 35m]
 // Runs on SessionStart, on each prompt, and after claude edits the list, so the page follows at once.
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -32,13 +31,12 @@ const currentTask = () => {
   const fields = Object.fromEntries(timed[2].split(",").map((f) => f.trim().split(/ (.*)/, 2)));
   return {
     task: timed[1],
-    step: fields.step ?? null,
     startedAt: dateIn(fields.start),
     budgetMs: minutesIn(fields.budget),
   };
 };
 
-const FORMAT = "`[step 1/2, start YYYY-MM-DD HH:MM, budget 35m]` at the end of the first item in docs/todo.md";
+const FORMAT = "`[start YYYY-MM-DD HH:MM, budget 35m]` at the end of the first item in docs/todo.md";
 const adviceFor = (task) => {
   if (!task) return `No timed task. When the user picks one, recommend a budget. Once they agree, put ${FORMAT}.`;
   const { state, time } = readClock(task);

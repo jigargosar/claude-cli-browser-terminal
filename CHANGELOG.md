@@ -5,8 +5,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 ### Added
-- A bar over the reply shows the current task, its step, and a live countdown of its time budget. An emoji shows whether
-  the task is running, in the last fifth of its budget, or over it. The bar shows only in a project whose hook prints the
+- A bar over the reply shows the time left for the current task, live, and then the task. An emoji shows whether the
+  task is running, in the last fifth of its budget, or over it. The bar shows only in a project whose hook prints the
   task, as `.claude/hooks/current-task.mjs` does here.
 - P in the reply pane moves the pane divider back and forth: a small terminal, equal panes, a small reply pane, equal
   panes, and so on.
