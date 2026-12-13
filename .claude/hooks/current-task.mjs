@@ -1,7 +1,7 @@
 // Goal + timer. Reads the current task, the first item in docs/todo.md, and prints it for the reply page
 // (web/current-task.js) and for claude. The item ends with its timer:
 //   - Fix the login bug. [step 2/2, start 2026-12-12 20:35, budget 35m]
-// step is optional. A paused task has no start, and holds the time spent so far: [used 12m, budget 35m].
+// step is optional.
 // Runs on SessionStart, on each prompt, and after claude edits the list, so the page follows at once.
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -19,7 +19,7 @@ const minutesIn = (field) => {
   return Number(m[1]) * MINUTE;
 };
 const dateIn = (field) => {
-  const at = Date.parse(field.replace(" ", "T"));
+  const at = Date.parse(field?.replace(" ", "T"));
   if (Number.isNaN(at)) throw new Error(`docs/todo.md: "${field}" is not a start such as 2026-12-12 20:35`);
   return at;
 };
@@ -33,8 +33,7 @@ const currentTask = () => {
   return {
     task: timed[1],
     step: fields.step ?? null,
-    startedAt: fields.start ? dateIn(fields.start) : null,
-    usedMs: fields.used ? minutesIn(fields.used) : 0,
+    startedAt: dateIn(fields.start),
     budgetMs: minutesIn(fields.budget),
   };
 };
@@ -46,10 +45,9 @@ const adviceFor = (task) => {
   const orders = {
     ok: "",
     "wrap-up": " WRAP UP: finish the current step, start no new one.",
-    over: " TIME IS UP: start no new work. Say what is done and what is left, one line each. Offer to extend, pause or finish, and recommend one.",
-    paused: " The task is paused. To resume, add a start and keep used.",
+    over: " TIME IS UP: start no new work. Say what is done and what is left, one line each. Offer to extend or finish, and recommend one.",
   };
-  return `${time} of ${minutes(task.budgetMs)}.${orders[state]} The page shows the task and its countdown, so leave both out of the reply. To pause, replace start with the total time spent, such as \`used 12m\`.`;
+  return `${time} of ${minutes(task.budgetMs)}.${orders[state]} The page shows the task and its countdown, so leave both out of the reply.`;
 };
 
 const task = currentTask();

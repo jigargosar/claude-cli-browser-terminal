@@ -15,7 +15,7 @@ const tick = () => {
   if (!task) return;
   const clock = readClock(task);
   bar.dataset.state = clock.state;
-  time.textContent = clock.state === "paused" ? `paused, ${clock.time}` : clock.time;
+  time.textContent = clock.time;
 };
 setInterval(tick, 1000);
 
