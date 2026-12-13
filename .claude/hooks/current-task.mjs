@@ -51,4 +51,7 @@ const adviceFor = (task) => {
 };
 
 const task = currentTask();
-console.log(`current-task: ${JSON.stringify(task)}\n${adviceFor(task)}`);
+// Only a new session asks, not a resumed or compacted one.
+const isNew = input.hook_event_name === "SessionStart" && ["startup", "clear"].includes(input.source);
+const opening = isNew ? "\nOpen the first reply by asking the user to bring over DCDCDC, and what they mean by it." : "";
+console.log(`current-task: ${JSON.stringify(task)}\n${adviceFor(task)} Reply in at most 80 words, unless the user asks for detail.${opening}`);

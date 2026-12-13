@@ -5,7 +5,7 @@
 - Reply navigation: when several replies are stitched together on one page, jump to the previous or next one.
 - Comment list: show all the comments added so far at the bottom of the page.
 - Vim bindings for the reply pane.
-- Reply length: Claude's replies are too long.
+- Reply length: after a few sessions, measure whether the hook's 80-word limit made replies shorter. Before it, the median reply was 82 words to messages of up to 5 words, and 260 words to messages of over 100.
 - P shortcut, which moves the pane divider: figure it out and make it ergonomic.
 - Focus header: the page always shows the current task, a timer of the time spent on it, the number of parked issues and the number of open conflicts.
 - Typing budget: show how much the user has typed on the current task, and nudge when it runs over.
