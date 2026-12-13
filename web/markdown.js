@@ -40,3 +40,5 @@ DOMPurify.addHook("afterSanitizeAttributes", (node) => {
 });
 
 export const render =(md) => DOMPurify.sanitize(marked.parse(md));
+// One line without a paragraph around it, such as a task's name.
+export const renderInline = (md) => DOMPurify.sanitize(marked.parseInline(md));

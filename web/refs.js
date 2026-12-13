@@ -11,6 +11,7 @@ import { Decoration, EditorView, lineNumbers } from "@codemirror/view";
 import { REF } from "../file-ref-pattern.mjs";
 import { inView } from "./views/hints.js";
 
+const pane = document.getElementById("reply-pane");
 const reply = document.getElementById("reply");
 const term = document.getElementById("term");
 
@@ -175,17 +176,18 @@ export const edit = (link) => {
 // Link labels (views/hints.js, started in views/comments.js): the reply's links in view.
 export const linksInView = () => [...reply.querySelectorAll(".file-ref.ok")].filter((link) => inView(link, reply));
 
-// A click follows a link once the double-click window has passed, so a double click only opens the editor.
+// A click follows a link once the double-click window has passed, so a double click only opens the editor. The pane
+// listens, not the reply, so the link in the task bar (current-task.js) works too.
 const DOUBLE_CLICK_MS = 250;
 let pendingClick = null;
-reply.addEventListener("click", (event) => {
+pane.addEventListener("click", (event) => {
   const link = event.target.closest(".file-ref.ok");
   // A drag that ends on a reference selects text. Only a plain click follows it.
   if (!link || event.detail !== 1 || !getSelection().isCollapsed) return;
   clearTimeout(pendingClick);
   pendingClick = setTimeout(() => follow(link), DOUBLE_CLICK_MS);
 });
-reply.addEventListener("dblclick", (event) => {
+pane.addEventListener("dblclick", (event) => {
   const link = event.target.closest(".file-ref.ok");
   if (!link) return;
   clearTimeout(pendingClick);
