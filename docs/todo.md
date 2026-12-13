@@ -42,3 +42,4 @@
 - The Clawd mascot doesn't render in the browser terminal.
 - Play with code mode: set `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1` in the shell before starting claude. It works only in a new session, and not from local settings.
 - Direct reply: answer a reply directly on its page, without selecting a sentence and adding a comment first.
+- Hooks: read the explainer, `docs/explainers/2026-12-13-how-ccw-uses-hooks.html`.

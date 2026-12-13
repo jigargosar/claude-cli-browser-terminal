@@ -24,6 +24,7 @@
 - `reply-rules.mjs` and `reply-hook.mjs`: the rules Claude's replies follow, and the hook that delivers them and checks each reply's links.
 - `web/`: the page source. Vite builds it into `dist/`, which the server serves.
 - `published-versions/`: release tarballs. The install command in `README.md` points here.
+- `docs/explainers/`: dated snapshots that explain how a part of ccw works. Never updated.
 - `docs/writing-sources/`: dated captures, kept as written. Look here for direction when writing a README, `CLAUDE.md`, a pitch or a forum post.
 - `CHANGELOG.md`: the only release notes.
 - `docs/todo.md`: bugs and ideas for the app, one line each.
