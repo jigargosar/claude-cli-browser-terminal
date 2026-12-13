@@ -4,17 +4,20 @@ import { minutes, readClock } from "./task-clock.js";
 
 const pane = document.getElementById("reply-pane");
 const bar = document.getElementById("task-bar");
+const emoji = document.getElementById("task-emoji");
 const name = document.getElementById("task-name");
 const step = document.getElementById("task-step");
 const time = document.getElementById("task-time");
 const budget = document.getElementById("task-budget");
 const TASK_LINE = /^current-task: (.*)$/m;
+const EMOJI = { ok: "🟢", "wrap-up": "🟡", over: "🔴" };
 
 let task = null;
 const tick = () => {
   if (!task) return;
   const clock = readClock(task);
   bar.dataset.state = clock.state;
+  emoji.textContent = EMOJI[clock.state];
   time.textContent = clock.time;
 };
 setInterval(tick, 1000);
