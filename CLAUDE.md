@@ -22,9 +22,11 @@
 - `server.mjs`: runs claude in a pseudo-terminal and sends what claude prints to the one browser tab.
 - `follow-jsonl.mjs`: follows the transcript file and feeds the reply pane.
 - `reply-rules.mjs`: the rules Claude's replies follow.
+- `.claude/hooks/current-task.mjs`: the goal and timer hook. With each message, it tells Claude the first task in `docs/todo.md`, the time left and what to do.
+- Page sync hook, in `server.mjs`: tells the reply page which session to show, and when Claude is waiting for the user.
+- Date hook, in the user's global settings: gives Claude the date and time with each message.
 - `web/`: the page source. Vite builds it into `dist/`, which the server serves.
 - `published-versions/`: release tarballs. The install command in `README.md` points here.
-- `docs/explainers/`: dated snapshots that explain how a part of ccw works. Never updated.
 - `docs/writing-sources/`: dated captures, kept as written. Look here for direction when writing a README, `CLAUDE.md`, a pitch or a forum post.
 - `CHANGELOG.md`: the only release notes.
 - `docs/todo.md`: bugs and ideas for the app, one line each.
@@ -38,6 +40,7 @@
 - A big task is split into commits, not into list entries.
 - `docs/todo.md` is the only list. A finished item's line is deleted in the commit that finishes it.
 - No status, dates, budgets, plans, handoffs or done lists in files. Git is the record.
+  - Exception: the timer on the first item in `docs/todo.md`.
 - No new process rules or process docs, unless the user asks.
 - `go` or `go ahead`, anywhere in a message -> do the work in the same turn, even when the message contains a question. Answer the question too. It wins over the rule to answer first and then stop.
 - When the user rejects multiple solutions, restate your understanding of the need and what was ruled out. Then recommend a direction and ask where it is off.

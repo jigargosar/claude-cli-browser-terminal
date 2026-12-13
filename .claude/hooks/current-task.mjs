@@ -36,14 +36,16 @@ const currentTask = () => {
   };
 };
 
-const FORMAT = "`[start YYYY-MM-DD HH:MM, budget 35m]` at the end of the first item in docs/todo.md";
+// sv-SE prints local time as 2026-12-12 20:35:10.
+const now = new Date().toLocaleString("sv-SE").slice(0, 16);
 const adviceFor = (task) => {
-  if (!task) return `No timed task. When the user picks one, recommend a budget. Once they agree, put ${FORMAT}.`;
+  if (!task) return `No timed task. When a message names work, start its timer before the work, without asking: with the Edit tool, make it the first item in docs/todo.md, ending in \`[start ${now}, budget 35m]\`. Choose the budget yourself, and name it in the reply so the user can change it.`;
   const { state, time } = readClock(task);
+  const goal = ` The goal is "${task.task}". Work only on the goal. Anything else that comes up gets one line in docs/todo.md, then go back to the goal. Switch goals only when the user says so, and take the timer off the old one.`;
   const orders = {
-    ok: "",
-    "wrap-up": " WRAP UP: finish the current step, start no new one.",
-    over: " TIME IS UP: start no new work. Say what is done and what is left, one line each. Offer to extend or finish, and recommend one.",
+    ok: goal,
+    "wrap-up": `${goal} WRAP UP: finish the current step, start no new one.`,
+    over: " TIME IS UP: stop all work, and do nothing else until the user chooses. Say what is done and what is left, one line each. Offer to extend, park or finish, and recommend one.",
   };
   return `${time} of ${minutes(task.budgetMs)}.${orders[state]} The page shows the task and its countdown, so leave both out of the reply.`;
 };
