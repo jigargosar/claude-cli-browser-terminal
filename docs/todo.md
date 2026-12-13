@@ -1,7 +1,16 @@
 # Todo
 
-- Goal + timer: fix the regression [step 2/2, used 30m, budget 35m]
+- [Goal + timer](todo-ref/goal-timer.md): fix the regression [step 1/6, used 32m, budget 35m]
+    - Show only the current task, its budget and the time left.
+    - Show the number of subtasks, tiny.
+    - Keep the time next to the task.
+    - Show when no task is active (idle).
+    - Make it not feel dead.
+    - Count the subtasks for the step, instead of typing it by hand.
 - [Quickie Notes](C:/Users/jigar/projects/quick-notes-collection/quick-notes-v2): work on a feature.
+- Reply navigation: when several replies are stitched together on one page, jump to the previous or next one.
+- Comment list: show all the comments added so far at the bottom of the page.
+- Vim bindings for the reply pane.
 - Reply length: Claude's replies are too long.
 - P shortcut, which moves the pane divider: figure it out and make it ergonomic.
 - Focus header: the page always shows the current task, a timer of the time spent on it, the number of parked issues and the number of open conflicts.
@@ -38,3 +47,4 @@
 - Run ccw from two worktrees at once. The build-watch port 7689 is fixed.
 - On a tab switch, show clearly which project and session this is. Declutter the top bar with it.
 - The Clawd mascot doesn't render in the browser terminal.
+- Play with code mode: set `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1` in the shell before starting claude. It works only in a new session, and not from local settings.
