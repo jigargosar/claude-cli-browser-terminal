@@ -38,13 +38,9 @@ const hookScript = [
   "if (res.status >= 300) throw new Error(process.env.CC_WEB_SESSION_URL + ' responded ' + res.status);",
 ].join(" ");
 const hook = { type: "command", command: `node --input-type=module -e "${hookScript}"` };
-// Gives claude the reply rules at SessionStart, and checks the finished reply's file references at Stop.
-// A session opened from claude's agents list keeps --settings but loses --append-system-prompt, so the flag alone misses it.
-const replyHook = { type: "command", command: "node", args: [path.join(import.meta.dirname, "reply-hook.mjs")], timeout: 15 };
 const HOOK_SETTINGS = JSON.stringify({
   hooks: {
-    SessionStart: [{ hooks: [hook, replyHook] }],
-    Stop: [{ hooks: [replyHook] }],
+    SessionStart: [{ hooks: [hook] }],
     UserPromptSubmit: [{ hooks: [hook] }],
     PostToolUse: [{ matcher: "EnterWorktree|ExitWorktree", hooks: [hook] }],
     // Claude waits on the user: a permission dialog or a question. The page then says Waiting, not Running.

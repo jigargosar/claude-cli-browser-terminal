@@ -1,5 +1,5 @@
 // Tells claude how to write references, so each one resolves on its own, and the page can link every file reference to its lines (web/refs.js).
-// Delivery: the --append-system-prompt flag (server.mjs) and the SessionStart hook (reply-hook.mjs).
+// Delivery: the --append-system-prompt flag (server.mjs). A session opened from claude's agents list loses the flag.
 export const REPLY_RULES = `<critical-rule-you-must-always-follow>
 Replies are read in ccw's reply page beside the terminal, not in the terminal. The page renders markdown, and a click on a file link peeks at its lines.
 Replies are self-contained.

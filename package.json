@@ -13,7 +13,6 @@
     "server.mjs",
     "follow-jsonl.mjs",
     "file-ref-pattern.mjs",
-    "reply-hook.mjs",
     "reply-rules.mjs",
     "dist",
     "README.md",

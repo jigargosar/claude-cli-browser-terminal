@@ -21,7 +21,7 @@
 - `package.json`: each script is explained in its `<name>:about` entry.
 - `server.mjs`: runs claude in a pseudo-terminal and sends what claude prints to the one browser tab.
 - `follow-jsonl.mjs`: follows the transcript file and feeds the reply pane.
-- `reply-rules.mjs` and `reply-hook.mjs`: the rules Claude's replies follow, and the hook that delivers them and checks each reply's links.
+- `reply-rules.mjs`: the rules Claude's replies follow.
 - `web/`: the page source. Vite builds it into `dist/`, which the server serves.
 - `published-versions/`: release tarballs. The install command in `README.md` points here.
 - `docs/explainers/`: dated snapshots that explain how a part of ccw works. Never updated.
