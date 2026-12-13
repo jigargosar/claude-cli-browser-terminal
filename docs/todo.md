@@ -1,6 +1,7 @@
 # Todo
 
 - [Quickie Notes](C:/Users/jigar/projects/quick-notes-collection/quick-notes-v2): work on a feature.
+- Goal + timer: more animation in the bar, so the ticking timer stays in front of the user's eyes.
 - Reply navigation: when several replies are stitched together on one page, jump to the previous or next one.
 - Comment list: show all the comments added so far at the bottom of the page.
 - Vim bindings for the reply pane.

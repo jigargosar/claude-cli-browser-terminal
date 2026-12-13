@@ -47,7 +47,7 @@ const adviceFor = (task) => {
     "wrap-up": `${goal} WRAP UP: finish the current step, start no new one.`,
     over: " TIME IS UP: stop all work, and do nothing else until the user chooses. Say what is done and what is left, one line each. Offer to extend, park or finish, and recommend one.",
   };
-  return `${time} of ${minutes(task.budgetMs)}.${orders[state]} The page shows the task and its countdown, so leave both out of the reply.`;
+  return `${time} of ${minutes(task.budgetMs)}.${orders[state]} Before closing a task, show the user what changed, save any research worth keeping, and say where it is. The page shows the task and its countdown, so leave both out of the reply.`;
 };
 
 const task = currentTask();
