@@ -1,12 +1,10 @@
 # Todo
 
-- [Goal + timer](todo-ref/goal-timer.md): fix the regression [step 1/6, used 32m, budget 35m]
+- [Goal + timer](todo-ref/goal-timer.md): fix the regression [step 1/4, start 2026-12-13 10:19, budget 35m]
+    - Remove the paused state. We are always doing something, from the list or ad hoc.
+    - Use an emoji for each stage of a task.
     - Show only the current task, its budget and the time left.
-    - Show the number of subtasks, tiny.
-    - Keep the time next to the task.
     - Show when no task is active (idle).
-    - Make it not feel dead.
-    - Count the subtasks for the step, instead of typing it by hand.
 - [Quickie Notes](C:/Users/jigar/projects/quick-notes-collection/quick-notes-v2): work on a feature.
 - Reply navigation: when several replies are stitched together on one page, jump to the previous or next one.
 - Comment list: show all the comments added so far at the bottom of the page.
