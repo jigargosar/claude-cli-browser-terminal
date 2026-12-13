@@ -65,7 +65,7 @@ body[data-focus="none"] #focus-mark {
 #reply-pane {
   flex: 1 1 0; min-width: var(--pane-min); display: flex; flex-direction: column; position: relative;  background: var(--paper); color: var(--ink);
 }
-/* Goal + timer (current-task.js): one row over the reply. It slides open when a task gets its timer, and the turn
+/* Goal + timer (current-task.js): one row over the reply. It slides open on the task hook's first output, and the turn
    bar and the gear move down with it. */
 #reply-pane { --task-height: 0px; }
 #reply-pane.has-task { --task-height: 38px; }
