@@ -1,6 +1,6 @@
 # Todo
 
-- [Goal + timer](todo-ref/goal-timer.md): fix the regression [start 2026-12-13 11:28, budget 10m]
+- Goal + timer: fix the regression [start 2026-12-13 11:28, budget 10m]
     - ~~Remove the paused state. We are always doing something, from the list or ad hoc.~~
     - ~~Show only the current task, only time left.~~
     - ~~Show when no task is active (idle). idele for ...~~
