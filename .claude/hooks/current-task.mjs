@@ -39,9 +39,9 @@ const currentTask = () => {
 // sv-SE prints local time as 2026-12-12 20:35:10.
 const now = new Date().toLocaleString("sv-SE").slice(0, 16);
 const adviceFor = (task) => {
-  if (!task) return `No timed task. When a message names work, start its timer before the work, without asking: with the Edit tool, make it the first item in docs/todo.md, ending in \`[start ${now}, budget 35m]\`. Choose the budget yourself, and name it in the reply so the user can change it.`;
+  if (!task) return `No timed task. When a message names work, start its timer before the work. First ask the user for the budget with the AskUserQuestion tool, and recommend one. Never choose the budget yourself. Then, with the Edit tool, make it the first item in docs/todo.md, ending in \`[start ${now}, budget 35m]\`, with the user's budget in place of 35m.`;
   const { state, time } = readClock(task);
-  const goal = ` The goal is "${task.task}". Work only on the goal. Anything else that comes up gets one line in docs/todo.md, then go back to the goal. Switch goals only when the user says so, and take the timer off the old one.`;
+  const goal = ` The goal is "${task.task}". Work only on the goal. Anything else that comes up gets one line in docs/todo.md, then go back to the goal. Switch goals only when the user says so, and take the timer off the old one. Ask for the new goal's budget with the AskUserQuestion tool.`;
   const orders = {
     ok: goal,
     "wrap-up": `${goal} WRAP UP: finish the current step, start no new one.`,

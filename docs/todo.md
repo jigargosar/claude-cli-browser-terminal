@@ -1,5 +1,6 @@
 # Todo
 
+- Create html tool for managing todo.md.
 - [Quickie Notes](C:/Users/jigar/projects/quick-notes-collection/quick-notes-v2): work on a feature.
 - Goal + timer: more animation in the bar, so the ticking timer stays in front of the user's eyes.
 - Reply navigation: when several replies are stitched together on one page, jump to the previous or next one.
@@ -12,7 +13,6 @@
 - Conversation limit: cap how long a conversation goes on without work done.
 - Session summary: across sessions, count the turns that were only talk and the turns that did work.
 - Rabbit holes and drift: add one tight rule that covers both.
-- Bring over DCDCDC.
 - Auto mod: explore this new feature.
 - Commit briefing: a few short bullets with every commit, and always before a push.
 - Uncommitted files: when more than one file is uncommitted, Claude reminds the user at the end of the reply. Best place for this rule: the "How we work" section of `CLAUDE.md`, under "Claude commits after the review."
@@ -44,3 +44,6 @@
 - Play with code mode: set `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1` in the shell before starting claude. It works only in a new session, and not from local settings.
 - Direct reply: answer a reply directly on its page, without selecting a sentence and adding a comment first.
 - Line numbers after reads and edits: after each read or edit, a hook tells Claude the line numbers it read or changed, so its links point at the right lines.
+- Fix the header UX.
+- Fix the response UX.
+- Show thinking blocks through keyboard shortcuts.

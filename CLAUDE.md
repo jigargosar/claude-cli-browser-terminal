@@ -28,6 +28,7 @@
 - `web/`: the page source. Vite builds it into `dist/`, which the server serves.
 - `published-versions/`: release tarballs. The install command in `README.md` points here.
 - `docs/writing-sources/`: dated captures, kept as written. Look here for direction when writing a README, `CLAUDE.md`, a pitch or a forum post.
+- `README.md`, the Keys table: every keyboard shortcut.
 - `CHANGELOG.md`: the only release notes.
 - `docs/todo.md`: bugs and ideas for the app, one line each.
 
@@ -81,6 +82,7 @@ Run the following steps in order. If a step fails or can't run in order, stop an
 
 # Laws of UX when designing UI
 
+- Keyboard first. Every feature works from the keyboard, and the mouse is the alternative.
 - No data loss. Where a loss is possible, there needs to be an easy way to revert. At the very least there should be some kind of warning, double checking or as a last resort adding some other kind of friction.
 - Nothing should shift under the user's eyes, unless it is the result of a conscious and predictable user action.
 - Every change in page structure should be easy on the eyes, a smooth transition, and trackable by the user's eye, as opposed to jerky motion.
