@@ -1,9 +1,6 @@
-5. The user called the goal instructions bad. The task and budget menus replaced them.
-
-
 ## 1. Goals must end
 
-- Problem: a goal keeps running forever. The 
+- Problem: a goal keeps running forever.
 - Done: at the start, Claude asks for the task with a menu, then for the budget. After a finished task, it asks for the next one the same way.
 - Done: the hook's text was tested with and without a timer. The menus were not tried in a new session.
 - Left, the design the user agreed to:

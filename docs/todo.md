@@ -14,4 +14,3 @@
 - Show thinking blocks through keyboard shortcuts.
 - Double-click on a link in a reply: the link opens, but the pills show up too. Only the link should open.
     - Pills: after they are hidden, they can come back when the same line is selected again.
-    - Hidden pills can come back when the same line is selected again.
