@@ -83,9 +83,9 @@ comments.init({
 // An older page is read-only. The latest page, and its comments, wait hidden until the reader steps back to it.
 last.init({ readOnly: comments.setReadOnly, keep: comments.pending });
 
-// Focus: the reply pane has it from page load, a reload included. Alt+` is the only way between the panes (capture
-// phase, so xterm never sees the key). Into the reply pane, it lands on the pane's first stop, e.g. a button of the
-// open settings panel; with no stop, on the reply text, so the keys still scroll it.
+// Focus: the reply pane has it from page load, a reload included. Alt+` moves between the panes, and so does Tab
+// while its mode is on (both in the capture phase, so xterm never sees the key). Into the reply pane, it lands on the
+// pane's first stop, e.g. a button of the open settings panel; with no stop, on the reply text, so the keys still scroll it.
 // The terminal is xterm's container only. The peek (refs.js) also sits in #terminal-pane, and is not the terminal.
 const terminalPane = document.getElementById("term");
 const replyPane = document.getElementById("reply-pane");
@@ -104,29 +104,58 @@ reply.addEventListener("mousedown", (e) => {
 // The Send button never takes the focus. tabindex="-1" (index.html) keeps it out of Tab and Alt+`. A click on it
 // leaves the focus where it is.
 document.getElementById("comment-submit").addEventListener("mousedown", (e) => e.preventDefault());
+const switchPane = () => {
+  if (!terminalPane.contains(document.activeElement)) terminal.focus();
+  else (paneStops()[0] ?? reply).focus();
+};
 document.addEventListener(
   "keydown",
   (e) => {
     if (!(e.altKey && !e.ctrlKey && !e.shiftKey && e.code === "Backquote")) return;
     e.preventDefault();
     e.stopPropagation();
-    if (!terminalPane.contains(document.activeElement)) terminal.focus();
-    else (paneStops()[0] ?? reply).focus();
+    switchPane();
+  },
+  true,
+);
+// Ctrl+I, anywhere, toggles what Tab does: switch panes (the default), or go to claude. Saved per project, and shown
+// beside the F key's mode.
+const tabMode = document.getElementById("tab-mode");
+const tabSwitches = () => settings.get("tabSwitchesPanes") ?? true;
+const showTabMode = () => (tabMode.textContent = tabSwitches() ? "Tab: switches between panes" : "Tab: stays in its pane");
+settings.onLoad(showTabMode);
+showTabMode();
+document.addEventListener(
+  "keydown",
+  (e) => {
+    if (!e.ctrlKey || e.altKey || e.shiftKey || e.metaKey || e.key.toLowerCase() !== "i") return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.repeat) return;
+    settings.set("tabSwitchesPanes", !tabSwitches());
+    showTabMode();
   },
   true,
 );
 // Tab and Shift+Tab cycle the reply pane's stops and wrap at either end, so focus stays trapped in the pane. Nothing in
 // the reply is a stop. From it, or from nowhere, Tab picks the first stop and Shift+Tab the last. With no stop,
-// Tab does nothing. The terminal keeps Tab for claude.
+// Tab moves to the terminal, and from the terminal back, while its mode is on. A held Tab moves once. Otherwise the
+// terminal keeps Tab for claude. Shift+Tab in the terminal is always claude's.
 document.addEventListener(
   "keydown",
   (e) => {
     if (e.key !== "Tab" || e.ctrlKey || e.altKey || e.metaKey) return;
     const active = document.activeElement;
-    if (terminalPane.contains(active)) return;
+    const switches = tabSwitches() && !e.shiftKey;
+    const inTerminal = terminalPane.contains(active);
+    if (inTerminal && !switches) return;
     e.preventDefault();
     const stops = paneStops();
-    if (!stops.length) return;
+    if (inTerminal || !stops.length) {
+      e.stopPropagation();
+      if (switches && !e.repeat) switchPane();
+      return;
+    }
     const step = e.shiftKey ? -1 : 1;
     const at = stops.indexOf(active);
     const next = at < 0 ? (e.shiftKey ? stops.length - 1 : 0) : (at + step + stops.length) % stops.length;

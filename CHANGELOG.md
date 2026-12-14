@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - P in the reply pane moves the pane divider back and forth: a small terminal, equal panes, a small reply pane, equal
   panes, and so on.
 - Either pane can shrink to a tenth of the window. The terminal used to stop at 480px and the reply pane at 380px.
+- Tab moves between the terminal and the reply. Ctrl+I toggles this, and Tab in the terminal then goes to Claude. A label
+  by the turn arrows shows which one is on.
 
 ### Changed
 - Claude's replies link to the exact lines they refer to, and repeat the content only when a link can't show it.

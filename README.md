@@ -69,9 +69,19 @@ A browser tab opens with the session. Flags pass through to `claude`, for exampl
 |---|---|---|
 | Click | Reply | Pick a sentence and open the reply icons |
 | F | Reply | Label every sentence in view; type a label to pick it |
+| Shift+F | Reply | Change what F labels: sentences, links or both |
 | F, E, C, T, X, S, R, Y, N, G, D | Reply icons | Send that reply |
+| Shift+the icon's key | Reply icons | Send that reply and all comments |
 | ← → | Reply | Previous / next turn |
-| Ctrl+Enter, Alt+Enter | Anywhere | Send all comments |
+| P | Reply | Move the pane divider to its next stop |
+| ← → | Pane divider, after a click on it | Resize the panes |
+| Enter | Comment box | Save the comment |
+| Shift+Enter | Comment box, terminal | New line |
+| Ctrl+Enter, Alt+Enter | Reply, comment box | Send all comments |
+| Tab, Alt+` | Terminal, reply | Move to the other pane |
+| Ctrl+I | Anywhere | Toggle Tab: it switches between panes, or stays in its pane |
+| Ctrl+Backspace | Terminal | Delete the previous word |
+| Ctrl+V | Terminal | Paste text |
 | Click | File reference | Show the file over the terminal, lines marked |
 | Double click | File reference | Open the file in your editor at that line |
 | Esc | Popup / comment box / file view | Close / ask before discarding / close |
