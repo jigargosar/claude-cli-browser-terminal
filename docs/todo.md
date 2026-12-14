@@ -1,7 +1,6 @@
 # Todo
 
 - Goals must end: a "done when" line, a menu when time is up, and automatic parking at twice the budget. Design and everything else pending: [handover](handover.md).
-- Global `CLAUDE.md`: go through the five proposed edits and four open questions in the [prompt audit](handover-references/prompt-audit-2026-12-14.md), then run `/doctor prompt-audit ~/.claude/CLAUDE.md` again and compare.
 - Finish the `/doctor` checkup and decide which unused add-ons to turn off. Findings so far: [checkup notes](handover-references/doctor-checkup-2026-12-14.md).
 - Create html tool for managing todo.md. The removed prototype, its data and its package changes are in `C:/Windows/Temp/claude/C--Users-jigar-projects-claude-cli-browser-terminal/scratchpad/todo-tool/`.
 - [Quickie Notes](C:/Users/jigar/projects/quick-notes-collection/quick-notes-v2): work on a feature.
@@ -27,6 +26,7 @@
 - Double-click on a link in a reply: the link opens, but the pills show up too. Only the link should open.
 - Pills: after they are hidden, they can come back when the same line is selected again.
 - Tab key: add checks that turn Tab on automatically for moving between the panes, based on the state of the terminal.
+- Low priority, fix the instructions: review the new global [CLAUDE-v1.md](handover-references/CLAUDE-v1.md) with its [notes](handover-references/claude-md-handover-v1.md), and replace the current one. Then run `/doctor prompt-audit ~/.claude/CLAUDE.md` again and compare with the [first audit](handover-references/prompt-audit-2026-12-14.md).
 
 ## Deleted, to review
 
