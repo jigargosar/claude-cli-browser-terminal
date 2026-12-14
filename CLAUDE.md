@@ -34,7 +34,8 @@
 
 # How we work
 
-- The user says what to work on, in chat. With nothing named, Claude picks from `docs/todo.md` and says which.
+- The user says what to work on, in chat. With nothing named, Claude asks with a menu of the first four tasks in `docs/todo.md`, then asks for the budget.
+- When a task is done and reviewed, Claude asks for the next one with the same menu.
 - Claude works to the end without check-ins, and makes the small decisions itself.
 - The user reviews once, at the end. Concerns from the review are fixed next, in the same session.
 - Claude commits after the review.
