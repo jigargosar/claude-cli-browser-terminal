@@ -1,6 +1,5 @@
 # Todo
 
-- Loop tokens: find out why the reminder loops use so many tokens. [start 2026-12-14 08:13, budget 35m]
 - Create html tool for managing todo.md.
 - [Quickie Notes](C:/Users/jigar/projects/quick-notes-collection/quick-notes-v2): work on a feature.
 - Goal + timer: more animation in the bar, so the ticking timer stays in front of the user's eyes.
