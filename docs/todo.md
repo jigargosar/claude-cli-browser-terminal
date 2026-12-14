@@ -1,25 +1,41 @@
 # Todo
 
-- Create html tool for managing todo.md.
+- Goals must end: a "done when" line, a menu when time is up, and automatic parking at twice the budget. Design and everything else pending: [handover](handover.md).
+- Global `CLAUDE.md`: go through the five proposed edits and four open questions in the [prompt audit](handover-references/prompt-audit-2026-12-14.md), then run `/doctor prompt-audit ~/.claude/CLAUDE.md` again and compare.
+- Finish the `/doctor` checkup and decide which unused add-ons to turn off. Findings so far: [checkup notes](handover-references/doctor-checkup-2026-12-14.md).
+- Create html tool for managing todo.md. The removed prototype, its data and its package changes are in `C:/Windows/Temp/claude/C--Users-jigar-projects-claude-cli-browser-terminal/scratchpad/todo-tool/`.
 - [Quickie Notes](C:/Users/jigar/projects/quick-notes-collection/quick-notes-v2): work on a feature.
 - Goal + timer: more animation in the bar, so the ticking timer stays in front of the user's eyes.
 - Reply navigation: when several replies are stitched together on one page, jump to the previous or next one.
-- Comment list: show all the comments added so far at the bottom of the page.
 - Vim bindings for the reply pane.
 - Reply length: after a few sessions, measure whether the hook's 80-word limit made replies shorter. Before it, the median reply was 82 words to messages of up to 5 words, and 260 words to messages of over 100.
 - P shortcut, which moves the pane divider: figure it out and make it ergonomic.
 - Focus header: the page always shows the current task, a timer of the time spent on it, the number of parked issues and the number of open conflicts.
 - Typing budget: show how much the user has typed on the current task, and nudge when it runs over.
 - Conversation limit: cap how long a conversation goes on without work done.
-- Session summary: across sessions, count the turns that were only talk and the turns that did work.
 - Rabbit holes and drift: add one tight rule that covers both.
-- Auto mod: explore this new feature.
 - Commit briefing: a few short bullets with every commit, and always before a push.
-- Uncommitted files: when more than one file is uncommitted, Claude reminds the user at the end of the reply. Best place for this rule: the "How we work" section of `CLAUDE.md`, under "Claude commits after the review."
 - Reply check: before sending, Claude confirms the reply is correct and neither too broad nor too narrow.
+- Rule cleanup, ask in ALL CAPS before deleting (project `CLAUDE.md`): don't ask again when the user named the exact thing to delete.
+- Run ccw from two worktrees at once. The build-watch port 7689 is fixed.
+- On a tab switch, show clearly which project and session this is. Declutter the top bar with it.
+- Direct reply: answer a reply directly on its page, without selecting a sentence and adding a comment first.
+- Line numbers after reads and edits: after each read or edit, a hook tells Claude the line numbers it read or changed, so its links point at the right lines.
+- Fix the header UX.
+- Fix the response UX.
+- Show thinking blocks through keyboard shortcuts.
+- Double-click on a link in a reply: the link opens, but the pills show up too. Only the link should open.
+- Pills: after they are hidden, they can come back when the same line is selected again.
+- Tab key: add checks that turn Tab on automatically for moving between the panes, based on the state of the terminal.
+
+## Deleted, to review
+
+- Comment list: show all the comments added so far at the bottom of the page.
+- Session summary: across sessions, count the turns that were only talk and the turns that did work.
+- Auto mod: explore this new feature.
+- Uncommitted files: when more than one file is uncommitted, Claude reminds the user at the end of the reply. Best place for this rule: the "How we work" section of `CLAUDE.md`, under "Claude commits after the review."
 - Fewer tokens: Claude saves long output to a file and reads only its last 20 lines or so.
 - Link every mention: this reply rule repeats the same link many times in one reply, which makes replies long.
-- Rule cleanup, ask in ALL CAPS before deleting (project `CLAUDE.md`): don't ask again when the user named the exact thing to delete.
 - Rule cleanup, offer a clip when the user has to do something by hand (project `CLAUDE.md`): decide whether to keep it, and where.
 - Rule cleanup, answer first, then stop (global `CLAUDE.md`): stop only when the message asks for no work.
 - Rule cleanup, label guesses and recall (global `CLAUDE.md`): use a word or two, not an extra sentence.
@@ -38,12 +54,5 @@
 - Comments sent while a Claude Code dialog is open land in the dialog. Block Send, or warn.
 - The comment box size fix was lost in a revert.
 - Restart the server without losing the claude session.
-- Run ccw from two worktrees at once. The build-watch port 7689 is fixed.
-- On a tab switch, show clearly which project and session this is. Declutter the top bar with it.
 - The Clawd mascot doesn't render in the browser terminal.
 - Play with code mode: set `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1` in the shell before starting claude. It works only in a new session, and not from local settings.
-- Direct reply: answer a reply directly on its page, without selecting a sentence and adding a comment first.
-- Line numbers after reads and edits: after each read or edit, a hook tells Claude the line numbers it read or changed, so its links point at the right lines.
-- Fix the header UX.
-- Fix the response UX.
-- Show thinking blocks through keyboard shortcuts.
