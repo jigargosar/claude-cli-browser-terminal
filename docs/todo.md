@@ -2,6 +2,7 @@
 
 - Goals must end: a "done when" line, a menu when time is up, and automatic parking at twice the budget. Design and everything else pending: [handover](handover.md).
 - Line numbers after reads and edits: after each read or edit, a hook tells Claude the line numbers it read or changed, so its links point at the right lines.
+    - Fallback: when Claude can't find the line number, the instruction is to link to the section header instead.
 - Reply navigation: when several replies are stitched together on one page, jump to the previous or next one.
 - Vim bindings for the reply pane.
 - P shortcut, which moves the pane divider: figure it out and make it ergonomic.
