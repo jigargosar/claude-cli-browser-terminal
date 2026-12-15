@@ -4,6 +4,8 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.1.25] - 2026-12-15
 ### Added
 - A bar over the reply shows the time left for the current task, ticking every second, and then the task. Links in the
   task work as in a reply. An emoji shows whether the task is running, in the last fifth of its budget, or over it. With
@@ -146,7 +148,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - The terminal font is Atkinson Hyperlegible Mono at weight 300, with bold at 500. The font ships inside the package.
 - Links in a reply show as plain text, so a click can no longer leave the page and lose the comments.
 
-[Unreleased]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.24...HEAD
+[Unreleased]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.25...HEAD
+[0.1.25]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.24...v0.1.25
 [0.1.24]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.23...v0.1.24
 [0.1.23]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.22...v0.1.23
 [0.1.22]: https://github.com/jigargosar/claude-cli-browser-terminal/compare/v0.1.21...v0.1.22
