@@ -17,6 +17,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Changed
 - Claude's replies link to the exact lines they refer to, and repeat the content only when a link can't show it.
+- The reply rules live in their own file, `reply-rules.mjs`. The server and the page share one file reference pattern, in
+  `file-ref-pattern.mjs`.
 
 ### Fixed
 - Narrowing the terminal pane no longer fills the red error banner with "ResizeObserver loop completed with undelivered

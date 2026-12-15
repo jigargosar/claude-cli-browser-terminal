@@ -68,7 +68,9 @@
 
 # Release steps
 
-Release only on user request.
+Release after each finished feature, once its commit is in, without waiting for a request.
+- A finished feature is a todo item whose line was deleted in a commit that adds a changelog entry.
+- The user's acknowledgment of the entry at commit time covers the release.
 
 Run the following steps in order. If a step fails or can't run in order, stop and report.
 

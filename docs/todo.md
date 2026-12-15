@@ -15,3 +15,4 @@
 - Show thinking blocks through keyboard shortcuts.
 - Double-click on a link in a reply: the link opens, but the pills show up too. Only the link should open.
     - Pills: after they are hidden, they can come back when the same line is selected again.
+- Modes: remove plan mode, and give each mode its own shortcut.
